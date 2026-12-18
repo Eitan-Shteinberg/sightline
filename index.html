@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sightline · 3D Mountain Puzzles</title>
+<title>Sightline · Learn topography, one puzzle at a time</title>
 <meta name="description" content="Learn topography through 96 puzzles on 24 interactive 3D mountains. Read contour lines, match a view to a map and plot a route that keeps the beacon in sight.">
 <link rel="icon" sizes="16x16 32x32 48x48" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -414,14 +414,272 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:430px){.brand svg,.status svg{display:none}}
 @media(max-width:365px){.brand .wordmark{display:none}.brand svg{display:block}.homeLabel{border:0;padding:0;margin:0}.brand{gap:5px}}
+header .brand{gap:7px;min-height:44px}
+header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);stroke-width:2;fill:none}
+#home .wordmark,#home svg{display:block}
+#home:hover .homeArrow{stroke:var(--cp-accent)}
+#help{min-height:40px}
+#help svg{width:17px}
+#steps{max-width:890px;margin:0 auto;justify-content:center;padding:14px 0 0}
+.step{min-height:42px;padding:6px 12px;gap:8px;font-weight:600;border:1px solid transparent}
+.step.available{border-color:var(--cp-border-strong)}
+.join{height:1px;max-width:90px}
+#sceneTools{display:flex;align-items:center;gap:8px;flex:none}
+#sceneTools>.link{white-space:nowrap}
+#sceneTools .strong{font-weight:650;color:var(--cp-accent)}
+#sceneTools:empty,.foot:empty{display:none}
+#title{font-size:clamp(31px,2.75vw,44px);line-height:1.08;letter-spacing:-.043em}
+#copy{line-height:1.42}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}
+.ask button,.peekAgain{min-height:39px;padding:6px 10px;font-size:14px;border:1px solid var(--cp-border);background:var(--cp-bg-elevated)}
+.ask button{width:100%;justify-content:flex-start}
+.ask button svg,.peekAgain svg{width:17px}
+.ask .metric{margin-left:auto;white-space:nowrap;font-size:13px;color:var(--cp-text-muted)}
+.ask button:hover .metric{color:var(--cp-accent)}
+.peekAgain{color:var(--cp-accent)}
+.peekAgain .muted{font-weight:400;font-size:12px}
+#actions .primary{margin-top:11px}
+#body{margin-top:16px}
+#body .choices{gap:8px}
+#body .option{padding:10px 12px}
+.mastNote{color:var(--cp-text-muted);font-size:13px;margin:8px 0 0;line-height:1.35}
+.advice{line-height:1.36;margin:11px 0 0}
+.promptTop{display:flex;align-items:center;justify-content:space-between;gap:9px}
+#peekRow:empty,#feedback:empty,#metaActions:empty{display:none}
+#feedback .advice{margin-bottom:8px}
+#feedback button{margin-left:2px}
+.pinInfo{font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px}
+.pinInfo .metric{font-size:12px}
+.pinInfo button{height:33px;min-width:33px;width:33px}
+.nudge{margin-top:6px;padding:5px 9px}
+.nudge .metric{font:600 13px "Segoe UI",sans-serif}
+.nudge button{font-size:17px}
+.routeStats{gap:10px;margin:14px 0 8px}
+.routeStats .num{font-size:20px}
+.routeStats .tiny{font-size:11px;letter-spacing:.8px}
+.routeStats>div:last-child{text-align:right}
+.scoreInfo{border-top:1px solid var(--cp-border);padding-top:4px}
+.scoreInfo summary{padding:9px 0}
+.scoreInfo[open] summary{color:var(--cp-accent)}
+.verdictHead,.answer.verdict{grid-template-columns:28px 1fr 72px 76px 18px}
+.verdictHead{padding:0 11px 2px}
+.secondary{min-height:42px}
+.foot{border-top:none;justify-content:center;padding:0 0 12px;min-height:22px;font-size:13px}
+.foot .inline{justify-content:center}
+.foot:has(#note:empty){display:none}
+#modalBody .choices{grid-template-columns:repeat(2,1fr)}
+#modalBody .choices .option{padding:10px;gap:9px;white-space:nowrap}
+#modalBody .choices .option svg{margin-left:auto}
+#restart{width:100%;justify-content:flex-start;margin:14px 0 1px;padding-left:10px;border-top:1px solid var(--cp-border);border-radius:0;min-height:42px}
+#modalBody .launchItem small{line-height:1.32}
+.status{margin-right:8px}
+.tray{max-width:920px;margin:auto}
+#panel .legend strong{white-space:nowrap}
+#panel .verdict{min-height:41px}
+.fieldActions{display:flex;gap:9px;padding:3px 0 9px}
+.fieldActions button{flex:1;margin:0}
+.mapHint{margin:7px 0 0;font-size:13px;color:var(--cp-text-muted)}
+.board .contourToggle{display:inline-flex}
+.tagline{font-size:14px}
+#sceneTools button:focus-visible,.step:focus-visible,#panel button:focus-visible{outline-offset:1px}
+@media(min-width:901px) and (max-height:800px){
+ #steps{padding-top:7px}main{padding:10px 0 7px}
+ #body{margin-top:11px}#body .option{padding:8px 10px}.ask{margin-top:11px}
+ #view{height:clamp(436px,70vh,560px)}
+ #title{font-size:33px;margin:9px 0}
+ .scoreInfo{margin-top:7px}.scoreInfo summary{padding:4px 0}
+ header{min-height:60px}#panel .verdict{min-height:38px}
+ .foot{font-size:12.5px}
+}
+@media(max-width:1130px){
+ .tagline{display:none}
+ .meta{gap:5px;flex-wrap:wrap}
+ #sceneTools{margin-left:auto;gap:5px}
+ .peekAgain{padding:5px 7px}
+ #gesture .extra{display:none}
+}
+@media(max-width:900px){
+ .shell{width:min(95%,720px)}
+ header{padding:6px 0;min-height:55px}
+ #steps{padding-top:6px;gap:3px}
+ main{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 0}
+ #panel,#panel.revealed,#panel.cameraTask{display:contents}
+ #panel .prompt{order:-1;margin:0 4px 10px}
+ #panel #body,#panel.revealed #body,#panel.cameraTask #body{display:block;order:1;margin:8px 4px 0}
+ #panel #actions,#panel.revealed #actions,#panel.cameraTask #actions{display:block;order:3;margin:0 4px}
+ #feedback{order:2;margin:0 4px}
+ #panel.revealed .prompt{margin-bottom:9px}
+ #panel #peekRow{order:2;margin:0 4px}
+ #panel.revealed #actions>*{order:0}
+ .cameraTask #photo{width:min(100%,max(230px,31svh))}
+ #title{font-size:clamp(22px,5.65vw,30px);margin:2px 0 5px;line-height:1.13}
+ #copy{font-size:14px;line-height:1.35}
+ .promptTop .kicker,.promptTop .tag{font-size:11px;letter-spacing:.6px}
+ .meta{margin-top:5px;min-height:32px}
+ #body .option{padding:7px 10px;min-height:44px}
+ #view{height:clamp(275px,min(76vw,39svh),490px)}
+ main:has(.cameraTask) #view{height:clamp(204px,min(62vw,29svh),380px)}
+ #actions .primary,.ask{margin-top:8px}
+ .nudge{padding:4px 8px}
+ .nudge .ic{width:36px;height:35px}
+ .cameraTask .gallery{margin-top:0}
+ #field:has(.peekAgain) #gesture{display:none}
+ #field:has(.peekAgain) #sceneTools{width:100%;justify-content:space-between}
+ #field.expanded #sceneTools{width:auto}
+ .foot{margin:2px 4px 10px;padding:0;font-size:12px}
+ .routeStats{margin:7px 0 3px}
+ #panel .verdict{min-height:41px;padding:6px 9px}
+ .relayKey{margin-top:0}
+ .ask button{min-height:40px}
+ #field:has(#replayScene) .meta #gesture{display:none}
+ #field:has(#replayScene) #sceneTools{justify-content:space-between;width:100%}
+ #field.expanded #sceneTools{width:auto}
+ .pinInfo{margin:4px 0 0;gap:4px}
+ .pinInfo .metric{font-size:12px}
+ .mapHint,.moveTip{font-size:13px;margin-top:5px}
+}
+@media(max-width:640px){
+ #steps{padding:6px 0 1px;gap:2px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .step{gap:5px;flex-direction:row;font-size:13px;min-height:40px;padding:6px 0;min-width:0}
+ .step i{font-size:11px;width:19px;height:19px}
+ .step:not(:last-child)::after{display:none}
+ #steps:has(.step:nth-child(9)) .step{flex-direction:column;font-size:12px;min-height:49px;padding:4px 0;gap:2px}
+ #body .choices{gap:6px}#body .option{gap:6px;padding:6px}
+ #body .option .disc{width:27px;height:27px}
+ #home .wordmark{font-size:20px}#home{gap:4px}
+ #home svg:first-child{width:28px;height:31px}
+ #home .homeArrow{width:11px;height:11px}
+ header #help{font-size:13px;min-height:38px;padding:0 9px}
+ header .controls{gap:5px}
+ .brand svg,.status svg{display:block}
+ #score{gap:4px;margin-right:2px}
+ #atlas{font-size:13px;min-height:38px;padding:0 8px}
+ #mode .btn{padding:0 7px}
+ #mode .contourToggle{width:auto}
+ #mode .contourToggle span{display:inline;font-size:12px}
+ #mode .contourToggle svg{display:none}
+ #panel .verdictHead,#panel .answer.verdict{grid-template-columns:27px 1fr 60px 69px 16px;gap:5px}
+ .pinInfo .ic{height:35px}
+}
+@media(max-width:420px){
+ #home .homeArrow{display:none}
+ #score svg{display:none}
+ #score span::after{content:" pts";font-size:11px;font-weight:400;color:var(--cp-text-muted)}
+ .name{font-size:16px}
+ #mode .seg button{padding:0 7px}
+}
+@media(max-width:374px){
+ #home svg:first-child{width:24px}
+ #home .wordmark{font-size:18px}
+ header #help,#atlas{padding:0 6px;font-size:12px}
+ .step{font-size:12px;gap:4px}
+ #mode .contourToggle svg{display:block}
+ #mode .contourToggle span{display:none}
+ #view{height:clamp(235px,36svh,285px)}
+ main:has(.cameraTask) #view{height:clamp(198px,27svh,230px)}
+ .pinInfo .metric{font-size:11px}
+}
+@media(max-width:348px){#score span::after{content:""}#home svg:first-child{width:22px}#home .wordmark{display:none}.step{font-size:11px;gap:3px}}
+@media(min-width:700px) and (max-width:900px) and (max-height:540px){
+ .shell{max-width:none;width:96%}
+ header{min-height:46px;padding:2px 0}
+ #steps{padding-top:3px}
+ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(307px,42%);gap:17px;align-items:start}
+ #panel,#panel.revealed,#panel.cameraTask{display:block;margin:0}
+ #field{position:sticky;top:55px}
+ #view,main:has(.cameraTask) #view{height:clamp(214px,60svh,300px)}
+ #title{font-size:22px}#body .option{padding:4px;font-size:13px;min-height:40px}
+ #mode .contourToggle{width:36px}#mode .contourToggle span,.board .seg svg{display:none}
+ #panel #body,#panel #actions,#panel .prompt{margin-left:0;margin-right:0}
+ #actions .primary{min-height:42px}
+}
+.cameraCoords,.peekFact{font-size:13px;color:var(--cp-text-muted);font-variant-numeric:tabular-nums}
+.peekFact{margin-top:8px;padding:8px 12px;background:var(--cp-accent-soft);color:var(--cp-text);border-radius:10px}
+.cameraCoords{margin:1px 0 7px}
+#body .option .metric{white-space:nowrap}
+@media(max-width:900px){
+ #body .option .check{display:none}
+ #body .option[aria-pressed=true] .disc::after{content:"✓";font-size:11px;margin-left:1px}
+ #body .option[aria-pressed=true] .disc{display:flex;align-items:center;justify-content:center}
+ #body .option{justify-content:center}
+ .board .lighting{bottom:10px}
+ .step[aria-current=step]{font-weight:700}
+}
+@media(max-width:900px) and (min-height:541px), (max-width:699px){
+ .shell:has(#panel.revealed) #actions{display:contents}
+ .shell:has(#panel.revealed) #actions .primary{order:0;margin:7px 4px 4px;width:calc(100% - 8px)}
+ .shell:has(#panel.revealed) #actions .secondary{order:4;width:calc(100% - 8px);margin:6px 4px 0}
+ #panel.revealed #body{order:1}
+ #panel[data-puzzle="Results"] .prompt{margin:0 4px}
+ main:has([data-puzzle="Results"]) #field{order:5;margin-top:15px}
+ #panel[data-puzzle="Results"] #body{margin-top:2px}
+ #panel[data-puzzle="Results"] #actions{margin-bottom:6px}
+ #panel[data-puzzle="Results"] .summary{padding:10px 3px}
+ #panel[data-puzzle="Results"] .scoreBig{font-size:42px}
+ #panel[data-puzzle="Results"] .summary strong{gap:5px}
+ #field:has(#scoutAgain) #gesture.hasHidden,#field:has(#replayScene) .meta #gesture.hasHidden{display:flex}
+ .peekFact{margin:7px 0 0;line-height:1.3}
+ .routeStats{align-items:center;display:flex;justify-content:space-between;gap:10px;margin:8px 0 3px}
+ .routeStats>div{display:flex;gap:5px;align-items:baseline}
+ .routeStats .num{font-size:16px;margin:0}
+ .routeStats .tiny{font-size:11px;letter-spacing:.25px;text-transform:none}
+ .cameraCoords{margin:0;font-size:12px}
+ .ask{margin-top:6px}
+ .ask button{min-height:38px}
+ main:has(#panel[data-puzzle="Route"]:not(.revealed)) #view{height:clamp(221px,31svh,365px)}
+ main:has(#panel[data-puzzle="Camera"]:not(.revealed)) #view{height:clamp(209px,29svh,345px)}
+ main:has(#panel[data-puzzle="Camera"]:not(.revealed)) #photo{width:min(100%,max(222px,29svh))}
+ #body .gallery button{font-size:13px}
+ .meta{min-height:26px;margin-top:3px}
+ .bar.bends{padding:4px 8px;margin-top:4px}
+ #field:has(#scoutAgain) .meta{margin-top:5px}
+ .pinInfo{margin-top:2px}
+ .nudge{padding:3px 6px;margin-top:4px}
+ #panel:not(.revealed) #peekRow:not(:empty){margin-top:0}
+}
+@media(max-width:640px) and (max-height:800px){
+ #panel.cameraTask #body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}
+ #panel.cameraTask .gallery{grid-column:1;grid-row:1;flex-direction:column;align-self:stretch;gap:6px;margin:0}
+ #panel.cameraTask .gallery button{padding:6px 2px;font-size:12px;min-height:33px}
+ #panel.cameraTask #body #photo{grid-column:2;grid-row:1;width:100%;height:100%;max-height:85px}
+ #panel.cameraTask #photo img{height:100%;object-fit:contain}
+ #panel.cameraTask #photo .photoTag{bottom:2px;right:2px;padding:2px;font-size:0;gap:0}
+ #panel.cameraTask .pinInfo,#panel.cameraTask .cameraCoords,#panel.cameraTask .nudge{grid-column:1/-1;margin:0}
+ #panel.cameraTask .cameraCoords{display:block}
+ .ask button{min-height:37px}
+ #panel .prompt{margin-bottom:6px}
+ #title{font-size:21px}
+ main:has(#panel[data-puzzle="Route"]:not(.revealed)) #view{height:clamp(220px,30svh,275px)}
+}
+@media(max-width:540px){
+ .fieldActions{gap:6px}
+ .fieldActions button{font-size:13px;gap:6px;padding:7px 3px}
+ .fieldActions button svg{width:15px}
+ .dialogBar h2{text-align:center;font-size:17px}
+}
+@media(min-width:700px) and (max-width:900px) and (max-height:540px){
+ #panel .prompt{margin-bottom:5px}
+ .relayKey{margin:3px 0}
+ .pinInfo{margin-top:3px}
+ .pinInfo .ic{height:31px}
+ .ask{margin-top:6px}
+ .ask button{min-height:35px;padding:5px 8px}
+ .nudge{margin-top:3px;padding:2px 6px}
+ .nudge .ic{height:31px}
+ #panel #body{margin-top:5px}
+ .mapHint{margin-top:3px}
+ #panel #actions .primary{margin-top:6px}
+ #body .option .metric{font-size:13px}
+ .board .name{font-size:17px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
 <div class="shell">
 <header>
- <button class="brand" id="home" aria-label="Home" aria-haspopup="dialog"><svg viewBox="0 0 48 38" aria-hidden="true"><circle cx="34" cy="10" r="7.5"/><path d="M0 34 18 4l11 18 5-8 13 20H36l-3-5-3 5H19l-5-9-5 9Zm15-12 5-3 5 4-7-12Z" fill-rule="evenodd"/></svg><span class="wordmark">Sightline</span><span class="homeLabel">Home</span></button>
+ <button class="brand" id="home" aria-label="Sightline home" title="Sightline home" aria-haspopup="dialog"><svg viewBox="0 0 48 38" aria-hidden="true"><circle cx="34" cy="10" r="7.5"/><path d="M0 34 18 4l11 18 5-8 13 20H36l-3-5-3 5H19l-5-9-5 9Zm15-12 5-3 5 4-7-12Z" fill-rule="evenodd"/></svg><span class="wordmark">Sightline</span><svg viewBox="0 0 16 16" class="homeArrow" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
  <span class="tagline">Learn topography, one puzzle at a time.</span>
- <div class="controls"><div class="status" id="score" role="status"></div><button class="btn" id="atlas" aria-haspopup="dialog"></button><button class="ic" id="sound"></button><button class="ic" id="help" title="How to play" aria-label="How to play" aria-haspopup="dialog"></button></div>
+ <div class="controls"><div class="status" id="score" role="status"></div><button class="btn" id="atlas" aria-haspopup="dialog"></button><button class="ic" id="sound"></button><button class="btn" id="help" title="How to play" aria-label="How to play" aria-haspopup="dialog"></button></div>
 </header>
 <nav id="steps" aria-label="Mountain challenges"></nav>
 <main>
@@ -433,15 +691,15 @@ body:has(dialog[open]){overflow:hidden}
   <div class="lighting seg" id="lighting" role="group" aria-label="Sightlines lighting" hidden></div>
   <div id="tray" class="tray" hidden></div>
  </div>
- <div class="meta"><button class="link" id="focusHome"></button><div class="inline" id="gesture"></div><button class="link" id="expand"></button></div>
+ <div class="meta"><button class="link" id="focusHome"></button><div class="inline" id="gesture"></div><div id="sceneTools"><span id="metaActions"></span><button class="link" id="expand"></button></div></div>
 </div>
 <section id="panel">
- <div aria-live="polite" aria-atomic="true"><div class="between"><span class="kicker" id="stage"></span><span class="tag" id="worth"></span></div>
+ <div class="prompt" aria-live="polite" aria-atomic="true"><div class="promptTop"><span class="kicker" id="stage"></span><span class="tag" id="worth"></span></div>
  <h1 id="title"></h1><p id="copy"></p></div>
- <div id="body"></div><div id="actions"></div>
+ <div id="body"></div><div id="feedback"></div><div id="peekRow"></div><div id="actions"></div>
 </section>
 </main>
-<div class="foot"><div class="inline" id="note"></div><button class="link" id="restart"></button></div>
+<div class="foot"><div class="inline" id="note"></div></div>
 </div>
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="between dialogBar"><button class="link" id="modalHome"></button><h2 id="dialogTitle"></h2><button class="ic" id="close" aria-label="Close" autofocus></button></div><div id="modalBody"></div></dialog>
 <dialog id="academy" aria-label="Field School"><iframe id="school" title="Sightline Field School"></iframe></dialog>
@@ -707,32 +965,127 @@ const cv=$('view'),ct=cv.getContext('2d',{alpha:true}),layer=document.createElem
 let w,h,cw,ch,dpr,tex,depth,pix,ready=false,fast=false,
 g,sites,stars,range,heights,cols,canopy,aid,shadows
 const hex=(a,b,c)=&gt;(255&lt;&lt;24)|(clamp(c,0,255)&lt;&lt;16)|(clamp(b,0,255)&lt;&lt;8)|clamp(a,0,255)
-function color(z){
- const land=[[0,49,92,82],[8,91,132,88],[15,161,173,100],[23,191,164,96],[30,152,130,111],[39,101,105,113],[46,205,211,210],[52,238,240,239]]
- let i=1;while(z&gt;land[i][0]&amp;&amp;i&lt;land.length-1)i++
- let a=land[i-1],b=land[i],t=clamp((z-a[0])/(b[0]-a[0]))
- return [mix(a[1],b[1],t),mix(a[2],b[2],t),mix(a[3],b[3],t)]
+const rockMask=new Float32Array(S*S),grainMap=new Int8Array(1024*1024);
+const detailNoise=noise(random(183));
+for(let i=0;i&lt;grainMap.length;i++){
+ const x=i&amp;1023,y=i&gt;&gt;10;
+ grainMap[i]=detailNoise(x*.168,y*.19)*10+detailNoise(x*.67,y*.63)*6+detailNoise(x*.11+y*.21,y*.52)*5;
 }
+const seasons=[
+ [[103,144,97],[179,182,109],[138,127,112],[40,92,68]],
+ [[123,148,87],[208,169,91],[161,136,114],[60,103,67]],
+ [[99,145,120],[170,185,143],[140,151,157],[34,88,76]],
+ [[134,152,95],[197,172,118],[153,120,105],[47,89,65]]
+];
 function land(){
- const r=random(9381+range),f=noise(r),a=g.h
- heights=a;cols=new Float32Array(S*S*3);canopy=[];shadows=new Float32Array(S*S)
+ const r=random(8427+range),f=noise(r),a=g.h;
+ heights=a;cols=new Float32Array(S*S*3);canopy=[];shadows=new Float32Array(S*S);
+ const [meadow,grass,rock,pine]=seasons[range%4];
+ const ice=[250,250,245],directions=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]];
  for(let y=0,i=0;y&lt;=n;y++)for(let x=0;x&lt;=n;x++,i++){
-  const z=a[i],U=(a[i+(x&lt;n?1:0)]-a[i-(x?1:0)])/2,V=(a[i+(y&lt;n?S:0)]-a[i-(y?S:0)])/2,
-   slope=Math.hypot(U,V),lam=(U*.78-V*.36+.59)/Math.sqrt(1+slope*slope)
-  let blocked=0
-  for(let k=2;k&lt;53&amp;&amp;x-k&gt;=0&amp;&amp;y+.43*k&lt;n;k+=2)blocked=max(blocked,g.z(x-k,y+.43*k)-z-.78*k)
-  const occl=clamp(blocked*.35)
-  const snow=clamp((z+f(x/7,y/7)*4-35.8-3*slope)/4),stone=clamp((slope-1.05)*1.6+(z-25)*.08)
-  const forest=clamp(f(x/15+9,y/13)*.95+f(x/4,y/6)*.3+.9-(z/24)-slope*.21)
-  let rgb=color(z+f(x/7,y/7)*2)
-  const sun=clamp(lam*.93+.11)*(1-occl*.85),rock=137+f(x/4,y/4)*13,grain=(r()-.5)*12
-  shadows[i]=sun
-  for(let j=0;j&lt;3;j++){
-    const mix0=mix(rgb[j],[36,88,65][j],forest)
-    let base=mix(mix(mix0,rock+[3,-6,-10][j],stone),[241,243,244][j],snow)
-    cols[i*3+j]=clamp(base*([.41,.47,.57][j]+sun*[.85,.71,.52][j])+[8,12,18][j]+grain,0,255)
+  const z=a[i],u=(a[i+(x&lt;n?1:0)]-a[i-(x?1:0)])/2,v=(a[i+(y&lt;n?S:0)]-a[i-(y?S:0)])/2;
+  const slope=Math.hypot(u,v),normal=Math.hypot(u,v,1);
+  const sun=clamp((.76*u-.41*v+.76)/(1.15*normal));
+  let horizon=-100,bowl=0;
+  for(let j=1;j&lt;=90&amp;&amp;x-j&gt;=0&amp;&amp;y+.54*j&lt;=n;j+=j&lt;12?1:2)horizon=max(horizon,(g.z(x-j,y+.54*j)-z)/j);
+  for(const [dx,dy] of directions){
+   let high=0;
+   for(const k of [2,6,14]){
+    const px=x+dx*k,py=y+dy*k;
+    if(px&gt;=0&amp;&amp;px&lt;=n&amp;&amp;py&gt;=0&amp;&amp;py&lt;=n)high=max(high,(a[py*S+px]-z)/k);
+   }
+   bowl+=clamp(high*.72)/8;
   }
-  if(r()&lt;forest*.40&amp;&amp;z&lt;21&amp;&amp;slope&lt;1.15&amp;&amp;x&gt;1&amp;&amp;x&lt;n-1&amp;&amp;y&gt;1&amp;&amp;y&lt;n-1)canopy.push([x,y,z,1.0+r()*1.7,sun])
+  const lit=clamp((1.03-horizon)*5+.4)*sun;
+  const local=f(x/12,y/13),grit=f(x/3.8,y/4.5),cover=f(x/21+18,y/17+12);
+  const trees=clamp((cover*.52+local*.38+grit*.2+.73)-max(0,z-8)*.052-slope*.23);
+  const scree=clamp((slope-.55)*.99+(z-24)*.081+grit*.28+local*.23);
+  const snow=clamp((z-34.1-slope*2.3+grit*2.4+local*4.1)*.29);
+  const gold=clamp((z-10)*.06+local*.36+.22*cover+grit*.14);
+  const shade=1-.47*bowl,grain=(r()-.5)*(10+12*scree)+grit*5;
+  const vein=5*Math.sin(z*2.4+x*.31+grit*2)+11*grit+local*10;
+  rockMask[i]=scree*(1-snow);shadows[i]=lit;
+  for(let j=0;j&lt;3;j++){
+   let tone=mix(meadow[j],grass[j],gold);
+   tone=mix(tone,pine[j],trees*.79);
+   tone=mix(tone,rock[j]+vein,scree);
+   tone=mix(tone,ice[j],snow);
+   const ambient=[.40,.49,.63][j],direct=[.88,.73,.51][j],bounce=[5,10,18][j];
+   cols[i*3+j]=clamp(tone*shade*(ambient+direct*lit)+bounce+grain,0,255);
+  }
+  if(x&gt;2&amp;&amp;y&gt;2&amp;&amp;x&lt;158&amp;&amp;y&lt;158&amp;&amp;z&lt;27&amp;&amp;slope&lt;1.08&amp;&amp;r()&lt;trees*.57){
+   const px=x+r()-.5,py=y+r()-.5,hgt=1.28+r()*1.67;
+   canopy.push([px,py,g.z(px,py),hgt,lit,r(),r(),r()*6.28]);
+  }
+ }
+ // Bake each tree's contact shadow into the ground, not into the scoring surface.
+ for(const [x,y,z,height] of canopy){
+  for(let k=0;k&lt;4;k++){
+   const px=Math.round(x+k*height*.24),py=Math.round(y-k*height*.13);
+   if(px&gt;=S||py&lt;0)continue;
+   const u=3*(py*S+px);
+   for(let j=0;j&lt;3;j++)cols[u+j]*=.90+k*.014;
+  }
+ }
+}
+function sky(){
+ const horizon=cam.my-cam.D/cam.C*cam.focal;
+ const f=detailNoise,seed=range*8.2;
+ for(let x=0;x&lt;w;x++){
+  const angle=Math.atan2(-cam.B,cam.A)+Math.atan((x-cam.mx)/cam.focal);
+  const sx=Math.cos(angle),sy=Math.sin(angle);
+  const ridges=[];
+  for(let j=0;j&lt;3;j++){
+   let z=.05*f(4*sx+seed+20,4*sy+j*7+10)+.039*f(13*sx+seed+20,13*sy+j*9+30)+.015*f(37*sx+75,37*sy+j*18+60)+.008*f(90*sx+j+100,90*sy+100);
+   ridges.push(horizon+h*(-.075+j*.071-z));
+  }
+  const cloud=.08*f(5*sx+seed+30,sy*5+42)+.035*f(17*sx+31,sy*17+64);
+  const glint=clamp((.75*sx-.65*sy)*.6+.42);
+  for(let y=0;y&lt;h;y++){
+   let v=clamp(1+(y-horizon)/(h*.7));
+   let R=mix(70,232,v),G=mix(128,227,v),B=mix(174,208,v);
+   const veil=clamp(1-abs((y-horizon)/h+.24+cloud)*14)*.35;
+   R+=veil*78+glint*15;G+=veil*58+glint*8;B+=veil*39;
+   for(let j=0;j&lt;3;j++)if(y&gt;=ridges[j]){
+    const fog=clamp((y-ridges[j])/(h*.34)),shine=glint*(1-fog);
+    R=mix(170-37*j+shine*22,213,fog);
+    G=mix(191-30*j+shine*10,220,fog);
+    B=mix(204-22*j,215,fog);
+   }
+   pix[y*w+x]=hex(R,G,B);
+  }
+ }
+}
+let treeBuffer;
+function trees(){
+ if((flat||contours)&amp;&amp;!eye)return;
+ if(!treeBuffer||treeBuffer.length!==depth.length)treeBuffer=new Float32Array(depth.length);
+ treeBuffer.set(depth);
+ const sunSide=cam.A*.88-cam.B*.48;
+ for(const a of canopy){
+  const p=toPoint(a),t=project(a[0],a[1],a[2]+a[3]);
+  if(eye&amp;&amp;(p[2]&lt;=0||t[2]&lt;=0))continue;
+  const size=p[1]-t[1],x=p[0],top=t[1],phase=a[7],light=.46+.66*a[4];
+  if(size&lt;1.35||p[1]&lt;0||top&gt;=h||x&lt;-size||x&gt;w+size||size&gt;h*.67)continue;
+  const width=clamp(size*(.135+.083*a[5]),.8,84);
+  const larch=(range%4===1&amp;&amp;a[6]&gt;.58)||(range%4===0&amp;&amp;a[6]&gt;.94);
+  const tint=larch?[167,133,53]:[22+a[6]*23,68+a[6]*30,55+a[6]*12];
+  const haze=eye?min(.68,.0029/p[2]):0;
+  for(let y=max(0,Math.ceil(top));y&lt;min(h,p[1]);y++){
+   const u=(y-top)/size,d=mix(t[2],p[2],u),trunk=u&gt;.89;
+   let skirt=1;
+   if(size&gt;=8){const tier=(u*6+phase*.13)%1;skirt=.72+.35*tier+.06*Math.sin(phase+u*71)}
+   const radius=trunk?max(.44,width*.069):max(.55,width*(.088+u)*skirt);
+   const axis=mix(t[0],x,u)+Math.sin(phase+u*11)*width*.036;
+   for(let px=max(0,Math.ceil(axis-radius));px&lt;=min(w-1,Math.floor(axis+radius));px++){
+    const idx=y*w+px;if(d&lt;treeBuffer[idx])continue;
+    const v=(px-axis)/radius;
+    if(size&gt;28&amp;&amp;!trunk&amp;&amp;abs(v)&gt;.78&amp;&amp;Math.sin(px*31.74+y*23.21+phase)&gt;1-(abs(v)-.78)*3.4)continue;
+    const shade=light*(1.08-.35*u-.31*v*sunSide+.13*Math.cos(phase+u*41+v*1.9)+.06*Math.cos(29*u+v*12));
+    treeBuffer[idx]=d;
+    pix[idx]=hex(mix(trunk?58:tint[0]*shade+5,190,haze),mix(trunk?49:tint[1]*shade+9,210,haze),mix(trunk?36:tint[2]*shade+14,216,haze));
+   }
+  }
  }
 }
 function resolution(lo){
@@ -775,6 +1128,8 @@ function triangle(a,b,c,wall=0){
  if(abs(det)&lt;1e-6)return
  const da=dz/det,db=-cz/det,dc=-bz/det,dd=az/det
  const r=t[i],gr=t[i+1],bl=t[i+2],ra=t[j]-r,rb=t[k]-r,ga=t[j+1]-gr,gb=t[k+1]-gr,ba=t[j+2]-bl,bb=t[k+2]-bl,fa=Z-z,fb=Q-z
+ const ax=a%S,ay=(a/S)|0,ux=b%S-ax,uy=((b/S)|0)-ay,vx=c%S-ax,vy=((c/S)|0)-ay;
+ const rock=rockMask[a],detail=!flat&amp;&amp;!contours&amp;&amp;w&gt;=550;
  const H1=heights[a],H2=heights[b]-H1,H3=heights[c]-H1,show=contours&amp;&amp;!eye
  const grad=Math.sqrt((da*H2+dc*H3)**2+(db*H2+dd*H3)**2)
  for(let sy=y1;sy&lt;=y2;sy++){
@@ -785,36 +1140,24 @@ function triangle(a,b,c,wall=0){
    if(d&lt;depth[idx])continue
    depth[idx]=d
    let R=r+l*ra+m*rb,G=gr+l*ga+m*gb,B=bl+l*ba+m*bb
+   if(detail&amp;&amp;(!eye||d&gt;.006)){
+    const du=eye?l*Z/d:l,dv=eye?m*Q/d:m;
+    const u=ax+du*ux+dv*vx,v=ay+du*uy+dv*vy;
+    const texel=grainMap[((u*8)&amp;1023)+(((v*8)&amp;1023)&lt;&lt;10)];
+    const roughness=texel*(.24+.54*rock)*(eye?min(1,d*48):min(1,cam.scale/4));
+    R+=roughness;G+=roughness;B+=roughness*.94;
+   }
    if(show){
     const hv=H1+l*H2+m*H3,band=Math.round(hv/4)
     let f=1-.48*clamp((band%2===0?1.35:1)-abs(hv-4*band)/(grad+.00001))
     R*=f;G*=f;B*=f
    }else if(eye){
-     const fog=min(.7,.0026/max(d,.0001));R+=(220-R)*fog;G+=(223-G)*fog;B+=(221-B)*fog
+     const fog=min(.60,.00245/max(d,.0001));R+=(186-R)*fog;G+=(210-G)*fog;B+=(216-B)*fog
    }
    pix[idx]=hex(R,G,B)
   }
  }
 }
-function sky(){
- let horizon=cam.my-Math.tan(Math.asin(cam.D))*cam.focal
- for(let y=0;y&lt;h;y++){
-  let a=clamp(y/max(1,horizon+.05*h))
-  pix.fill(hex(mix(106,251,a),mix(166,232,a),mix(206,198,a)),w*y,w*(y+1))
- }
- const f=noise(random(395))
- for(let x=0;x&lt;w;x++){
-  let a=x/w
-  for(let j=0;j&lt;3;j++){
-   let y0=horizon+h*(.012+j*.089-.112*abs(f(a*6+11*j,13+j))-.058*abs(f(a*13,9*j))-.013*f(a*42,12+j))
-   for(let y=max(0,y0|0);y&lt;h;y++){
-    let fog=clamp((y-y0)/h*3)
-    pix[y*w+x]=hex(blurMix(188-j*34,225,fog),blurMix(186-j*24,215,fog),blurMix(174-j*12,197,fog))
-   }
-  }
- }
-}
-function blurMix(x,y,f){return mix(x,y,f)}
 function stoneBase(){
  // The vertical sides close the terrain mesh at the edge of the survey.
  if(eye||flat)return
@@ -830,27 +1173,10 @@ function stoneBase(){
     for(let y=max(0,Math.ceil(top-.5));y&lt;=min(h-1,bot-.5);y++){
      let j=y*w+x,u=(y+.5-top)/(bot-top),dd=mix(d,lower,u)
      if(dd&lt;depth[j])continue
-     const v=z-u*(z+7),c=(di===1?1:.74),q=6*Math.sin(v*2+.02*x)+3*Math.cos(.1*x+v)+2*Math.sin(7*v)
+     const v=z-u*(z+7),c=(di===1?1:.74),q=5*Math.sin(v*1.7+.05*j)+3*Math.cos(.09*j+v)+2*Math.sin(4*v)
      pix[j]=v&lt;-5?hex(32,45,46):hex((87+q-u*36)*c,(79+q-u*26)*c,(69+q-u*14)*c);depth[j]=dd
     }
    }
-  }
- }
-}
-function trees(){
- if(flat&amp;&amp;!eye||contours&amp;&amp;!eye)return
- for(const a of canopy){
-  let p=toPoint(a),t=project(a[0],a[1],a[2]+a[3])
-  if(eye&amp;&amp;(p[2]&lt;=0||t[2]&lt;=0))continue
-  let x=p[0]|0,y1=t[1]|0,y2=p[1]|0
-  if(x&lt;0||x&gt;=w||y2&lt;0||y1&gt;=h||y2&lt;=y1||y2-y1&gt;h*.45)continue
-  for(let y=max(y1,0);y&lt;=min(y2,h-1);y++){
-    let u=(y-y1)/(y2-y1),s=min(9,(y-y1)*.22)|0,j=y*w+x
-    let d=mix(t[2],p[2],u),shade=a[4]*.6+.52
-    for(let l=max(-s,-x);l&lt;=min(s,w-x-1);l++)if(d&gt;=depth[j+l]){
-     let f=(l&lt;=0?1.18:.82)*shade,zz=eye?min(.65,.0026/max(.00001,d)):0
-     pix[j+l]=hex(mix(23*f,222,zz),mix(72*f,220,zz),mix(61*f,212,zz))
-    }
   }
  }
 }
@@ -880,7 +1206,7 @@ const css=name=&gt;getComputedStyle(document.documentElement).getPropertyValue('
 const dark=document.documentElement.dataset.theme==='dark',ink=css('text'),paper=css('surface'),accent=css('accent'),fg=css('accent-fg'),amber=css('warning'),muted=css('text-muted'),neutral=css('border'),success=css('success'),danger=css('danger');
 const black=dark?paper:ink,white=dark?ink:paper;
 const chapters=[
- {tab:'Sightlines',skill:'Read a sightline',title:'Which tower can see the beacon?',name:'Fox Hollow',seed:73,spots:[[56,63],[134,63],[95,132]],start:'Orbit',type:'sight',
+ {tab:'Towers',skill:'Read a sightline',title:'Which tower can see the beacon?',name:'Fox Hollow',seed:73,spots:[[56,63],[134,63],[95,132]],start:'Orbit',type:'sight',
   prompt:'Only one tower has a clear view. Imagine a straight line from each tower to the gold light. Which line clears the ridge?',
   tip:'Try Side view. Trace the line from the top of each mast, not from the ground beneath it.',
   guide:'A sightline is the straight line between two points. In Sightline, both points are 15 m above the ground. Look from the side. If the terrain rises above the line anywhere along the way, it blocks the view.',
@@ -1220,33 +1546,127 @@ const cv=$('view'),ct=cv.getContext('2d',{alpha:true}),layer=document.createElem
 let w,h,cw,ch,dpr,tex,depth,pix,ready=false,fast=false,
 g,sites,stars,range,heights,cols,canopy,aid,shadows
 const hex=(a,b,c)=>(255<<24)|(clamp(c,0,255)<<16)|(clamp(b,0,255)<<8)|clamp(a,0,255)
-function color(z){
- const land=[[0,49,92,82],[8,91,132,88],[15,161,173,100],[23,191,164,96],[30,152,130,111],[39,101,105,113],[46,205,211,210],[52,238,240,239]]
- let i=1;while(z>land[i][0]&&i<land.length-1)i++
- let a=land[i-1],b=land[i],t=clamp((z-a[0])/(b[0]-a[0]))
- return [mix(a[1],b[1],t),mix(a[2],b[2],t),mix(a[3],b[3],t)]
+const rockMask=new Float32Array(S*S),grainMap=new Int8Array(1024*1024);
+const detailNoise=noise(random(183));
+for(let i=0;i<grainMap.length;i++){
+ const x=i&1023,y=i>>10;
+ grainMap[i]=detailNoise(x*.168,y*.19)*10+detailNoise(x*.67,y*.63)*6+detailNoise(x*.11+y*.21,y*.52)*5;
 }
+const seasons=[
+ [[103,144,97],[179,182,109],[138,127,112],[40,92,68]],
+ [[123,148,87],[208,169,91],[161,136,114],[60,103,67]],
+ [[99,145,120],[170,185,143],[140,151,157],[34,88,76]],
+ [[134,152,95],[197,172,118],[153,120,105],[47,89,65]]
+];
 function land(){
- const r=random(9381+range),f=noise(r),a=g.h
- heights=a;cols=new Float32Array(S*S*3);canopy=[];shadows=new Float32Array(S*S)
+ const r=random(8427+range),f=noise(r),a=g.h;
+ heights=a;cols=new Float32Array(S*S*3);canopy=[];shadows=new Float32Array(S*S);
+ const [meadow,grass,rock,pine]=seasons[range%4];
+ const ice=[250,250,245],directions=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]];
  for(let y=0,i=0;y<=n;y++)for(let x=0;x<=n;x++,i++){
-  const z=a[i],U=(a[i+(x<n?1:0)]-a[i-(x?1:0)])/2,V=(a[i+(y<n?S:0)]-a[i-(y?S:0)])/2,
-   slope=Math.hypot(U,V),lam=(U*.78-V*.36+.59)/Math.sqrt(1+slope*slope)
-  let blocked=0
-  for(let k=2;k<53&&x-k>=0&&y+.43*k<n;k+=2)blocked=max(blocked,g.z(x-k,y+.43*k)-z-.78*k)
-  const occl=clamp(blocked*.35)
-  const snow=clamp((z+f(x/7,y/7)*4-35.8-3*slope)/4),stone=clamp((slope-1.05)*1.6+(z-25)*.08)
-  const forest=clamp(f(x/15+9,y/13)*.95+f(x/4,y/6)*.3+.9-(z/24)-slope*.21)
-  let rgb=color(z+f(x/7,y/7)*2)
-  const sun=clamp(lam*.93+.11)*(1-occl*.85),rock=137+f(x/4,y/4)*13,grain=(r()-.5)*12
-  shadows[i]=sun
-  for(let j=0;j<3;j++){
-    const mix0=mix(rgb[j],[36,88,65][j],forest)
-    const leaf=[1,1.32,.86,1.12,1.19,.9][range%6]
-    let base=mix(mix(mix0*(j===0?leaf:j===2?2-leaf:1),rock+[3,-6,-10][j],stone),[241,243,244][j],snow)
-    cols[i*3+j]=clamp(base*([.41,.47,.57][j]+sun*[.85,.71,.52][j])+[8,12,18][j]+grain,0,255)
+  const z=a[i],u=(a[i+(x<n?1:0)]-a[i-(x?1:0)])/2,v=(a[i+(y<n?S:0)]-a[i-(y?S:0)])/2;
+  const slope=Math.hypot(u,v),normal=Math.hypot(u,v,1);
+  const sun=clamp((.76*u-.41*v+.76)/(1.15*normal));
+  let horizon=-100,bowl=0;
+  for(let j=1;j<=90&&x-j>=0&&y+.54*j<=n;j+=j<12?1:2)horizon=max(horizon,(g.z(x-j,y+.54*j)-z)/j);
+  for(const [dx,dy] of directions){
+   let high=0;
+   for(const k of [2,6,14]){
+    const px=x+dx*k,py=y+dy*k;
+    if(px>=0&&px<=n&&py>=0&&py<=n)high=max(high,(a[py*S+px]-z)/k);
+   }
+   bowl+=clamp(high*.72)/8;
   }
-  if(r()<forest*.40&&z<21&&slope<1.15&&x>1&&x<n-1&&y>1&&y<n-1)canopy.push([x,y,z,1.0+r()*1.7,sun])
+  const lit=clamp((1.03-horizon)*5+.4)*sun;
+  const local=f(x/12,y/13),grit=f(x/3.8,y/4.5),cover=f(x/21+18,y/17+12);
+  const trees=clamp((cover*.52+local*.38+grit*.2+.73)-max(0,z-8)*.052-slope*.23);
+  const scree=clamp((slope-.55)*.99+(z-24)*.081+grit*.28+local*.23);
+  const snow=clamp((z-34.1-slope*2.3+grit*2.4+local*4.1)*.29);
+  const gold=clamp((z-10)*.06+local*.36+.22*cover+grit*.14);
+  const shade=1-.47*bowl,grain=(r()-.5)*(10+12*scree)+grit*5;
+  const vein=5*Math.sin(z*2.4+x*.31+grit*2)+11*grit+local*10;
+  rockMask[i]=scree*(1-snow);shadows[i]=lit;
+  for(let j=0;j<3;j++){
+   let tone=mix(meadow[j],grass[j],gold);
+   tone=mix(tone,pine[j],trees*.79);
+   tone=mix(tone,rock[j]+vein,scree);
+   tone=mix(tone,ice[j],snow);
+   const ambient=[.40,.49,.63][j],direct=[.88,.73,.51][j],bounce=[5,10,18][j];
+   cols[i*3+j]=clamp(tone*shade*(ambient+direct*lit)+bounce+grain,0,255);
+  }
+  if(x>2&&y>2&&x<158&&y<158&&z<27&&slope<1.08&&r()<trees*.57){
+   const px=x+r()-.5,py=y+r()-.5,hgt=1.28+r()*1.67;
+   canopy.push([px,py,g.z(px,py),hgt,lit,r(),r(),r()*6.28]);
+  }
+ }
+ // Bake each tree's contact shadow into the ground, not into the scoring surface.
+ for(const [x,y,z,height] of canopy){
+  for(let k=0;k<4;k++){
+   const px=Math.round(x+k*height*.24),py=Math.round(y-k*height*.13);
+   if(px>=S||py<0)continue;
+   const u=3*(py*S+px);
+   for(let j=0;j<3;j++)cols[u+j]*=.90+k*.014;
+  }
+ }
+}
+function sky(){
+ const horizon=cam.my-cam.D/cam.C*cam.focal;
+ const f=detailNoise,seed=range*8.2;
+ for(let x=0;x<w;x++){
+  const angle=Math.atan2(-cam.B,cam.A)+Math.atan((x-cam.mx)/cam.focal);
+  const sx=Math.cos(angle),sy=Math.sin(angle);
+  const ridges=[];
+  for(let j=0;j<3;j++){
+   let z=.05*f(4*sx+seed+20,4*sy+j*7+10)+.039*f(13*sx+seed+20,13*sy+j*9+30)+.015*f(37*sx+75,37*sy+j*18+60)+.008*f(90*sx+j+100,90*sy+100);
+   ridges.push(horizon+h*(-.075+j*.071-z));
+  }
+  const cloud=.08*f(5*sx+seed+30,sy*5+42)+.035*f(17*sx+31,sy*17+64);
+  const glint=clamp((.75*sx-.65*sy)*.6+.42);
+  for(let y=0;y<h;y++){
+   let v=clamp(1+(y-horizon)/(h*.7));
+   let R=mix(70,232,v),G=mix(128,227,v),B=mix(174,208,v);
+   const veil=clamp(1-abs((y-horizon)/h+.24+cloud)*14)*.35;
+   R+=veil*78+glint*15;G+=veil*58+glint*8;B+=veil*39;
+   for(let j=0;j<3;j++)if(y>=ridges[j]){
+    const fog=clamp((y-ridges[j])/(h*.34)),shine=glint*(1-fog);
+    R=mix(170-37*j+shine*22,213,fog);
+    G=mix(191-30*j+shine*10,220,fog);
+    B=mix(204-22*j,215,fog);
+   }
+   pix[y*w+x]=hex(R,G,B);
+  }
+ }
+}
+let treeBuffer;
+function trees(){
+ if((flat||contours)&&!eye)return;
+ if(!treeBuffer||treeBuffer.length!==depth.length)treeBuffer=new Float32Array(depth.length);
+ treeBuffer.set(depth);
+ const sunSide=cam.A*.88-cam.B*.48;
+ for(const a of canopy){
+  const p=toPoint(a),t=project(a[0],a[1],a[2]+a[3]);
+  if(eye&&(p[2]<=0||t[2]<=0))continue;
+  const size=p[1]-t[1],x=p[0],top=t[1],phase=a[7],light=.46+.66*a[4];
+  if(size<1.35||p[1]<0||top>=h||x<-size||x>w+size||size>h*.67)continue;
+  const width=clamp(size*(.135+.083*a[5]),.8,84);
+  const larch=(range%4===1&&a[6]>.58)||(range%4===0&&a[6]>.94);
+  const tint=larch?[167,133,53]:[22+a[6]*23,68+a[6]*30,55+a[6]*12];
+  const haze=eye?min(.68,.0029/p[2]):0;
+  for(let y=max(0,Math.ceil(top));y<min(h,p[1]);y++){
+   const u=(y-top)/size,d=mix(t[2],p[2],u),trunk=u>.89;
+   let skirt=1;
+   if(size>=8){const tier=(u*6+phase*.13)%1;skirt=.72+.35*tier+.06*Math.sin(phase+u*71)}
+   const radius=trunk?max(.44,width*.069):max(.55,width*(.088+u)*skirt);
+   const axis=mix(t[0],x,u)+Math.sin(phase+u*11)*width*.036;
+   for(let px=max(0,Math.ceil(axis-radius));px<=min(w-1,Math.floor(axis+radius));px++){
+    const idx=y*w+px;if(d<treeBuffer[idx])continue;
+    const v=(px-axis)/radius;
+    if(size>28&&!trunk&&abs(v)>.78&&Math.sin(px*31.74+y*23.21+phase)>1-(abs(v)-.78)*3.4)continue;
+    const shade=light*(1.08-.35*u-.31*v*sunSide+.13*Math.cos(phase+u*41+v*1.9)+.06*Math.cos(29*u+v*12));
+    treeBuffer[idx]=d;
+    pix[idx]=hex(mix(trunk?58:tint[0]*shade+5,190,haze),mix(trunk?49:tint[1]*shade+9,210,haze),mix(trunk?36:tint[2]*shade+14,216,haze));
+   }
+  }
  }
 }
 function resolution(lo){
@@ -1289,6 +1709,8 @@ function triangle(a,b,c,wall=0){
  if(abs(det)<1e-6)return
  const da=dz/det,db=-cz/det,dc=-bz/det,dd=az/det
  const r=t[i],gr=t[i+1],bl=t[i+2],ra=t[j]-r,rb=t[k]-r,ga=t[j+1]-gr,gb=t[k+1]-gr,ba=t[j+2]-bl,bb=t[k+2]-bl,fa=Z-z,fb=Q-z
+ const ax=a%S,ay=(a/S)|0,ux=b%S-ax,uy=((b/S)|0)-ay,vx=c%S-ax,vy=((c/S)|0)-ay;
+ const rock=rockMask[a],detail=!flat&&!contours&&w>=550;
  const H1=heights[a],H2=heights[b]-H1,H3=heights[c]-H1,show=contours&&!eye
  const grad=Math.sqrt((da*H2+dc*H3)**2+(db*H2+dd*H3)**2)
  for(let sy=y1;sy<=y2;sy++){
@@ -1299,36 +1721,24 @@ function triangle(a,b,c,wall=0){
    if(d<depth[idx])continue
    depth[idx]=d
    let R=r+l*ra+m*rb,G=gr+l*ga+m*gb,B=bl+l*ba+m*bb
+   if(detail&&(!eye||d>.006)){
+    const du=eye?l*Z/d:l,dv=eye?m*Q/d:m;
+    const u=ax+du*ux+dv*vx,v=ay+du*uy+dv*vy;
+    const texel=grainMap[((u*8)&1023)+(((v*8)&1023)<<10)];
+    const roughness=texel*(.24+.54*rock)*(eye?min(1,d*48):min(1,cam.scale/4));
+    R+=roughness;G+=roughness;B+=roughness*.94;
+   }
    if(show){
     const hv=H1+l*H2+m*H3,band=Math.round(hv/4)
     let f=1-.48*clamp((band%2===0?1.35:1)-abs(hv-4*band)/(grad+.00001))
     R*=f;G*=f;B*=f
    }else if(eye){
-     const fog=min(.7,.0026/max(d,.0001));R+=(220-R)*fog;G+=(223-G)*fog;B+=(221-B)*fog
+     const fog=min(.60,.00245/max(d,.0001));R+=(186-R)*fog;G+=(210-G)*fog;B+=(216-B)*fog
    }
    pix[idx]=hex(R,G,B)
   }
  }
 }
-function sky(){
- let horizon=cam.my-Math.tan(Math.asin(cam.D))*cam.focal
- for(let y=0;y<h;y++){
-  let a=clamp(y/max(1,horizon+.05*h))
-  pix.fill(hex(mix(106,251,a),mix(166,232,a),mix(206,198,a)),w*y,w*(y+1))
- }
- const f=noise(random(395))
- for(let x=0;x<w;x++){
-  let a=x/w
-  for(let j=0;j<3;j++){
-   let y0=horizon+h*(.012+j*.089-.112*abs(f(a*6+11*j,13+j))-.058*abs(f(a*13,9*j))-.013*f(a*42,12+j))
-   for(let y=max(0,y0|0);y<h;y++){
-    let fog=clamp((y-y0)/h*3)
-    pix[y*w+x]=hex(blurMix(188-j*34,225,fog),blurMix(186-j*24,215,fog),blurMix(174-j*12,197,fog))
-   }
-  }
- }
-}
-function blurMix(x,y,f){return mix(x,y,f)}
 function stoneBase(){
  // The vertical sides close the terrain mesh at the edge of the survey.
  if(eye||flat)return
@@ -1344,29 +1754,10 @@ function stoneBase(){
     for(let y=max(0,Math.ceil(top-.5));y<=min(h-1,bot-.5);y++){
      let j=y*w+x,u=(y+.5-top)/(bot-top),dd=mix(d,lower,u)
      if(dd<depth[j])continue
-     const v=z-u*(z+7),c=(di===1?1:.74),q=6*Math.sin(v*2+.02*x)+3*Math.cos(.1*x+v)+2*Math.sin(7*v)
+     const v=z-u*(z+7),c=(di===1?1:.74),q=5*Math.sin(v*1.7+.05*j)+3*Math.cos(.09*j+v)+2*Math.sin(4*v)
      pix[j]=v<-5?hex(32,45,46):hex((87+q-u*36)*c,(79+q-u*26)*c,(69+q-u*14)*c);depth[j]=dd
     }
    }
-  }
- }
-}
-function trees(){
- if(flat&&!eye||contours&&!eye)return
- for(const a of canopy){
-  let p=toPoint(a),t=project(a[0],a[1],a[2]+a[3])
-  if(eye&&(p[2]<=0||t[2]<=0))continue
-  let x=p[0]|0,y1=t[1]|0,y2=p[1]|0
-  if(x<0||x>=w||y2<0||y1>=h||y2<=y1||y2-y1>h*.45)continue
-  for(let y=max(y1,0);y<=min(y2,h-1);y++){
-    let u=(y-y1)/(y2-y1),j=y*w+x
-    const crown=u<.42?u:u<.67?u-.125:u-.205
-    const s=eye?min(42,(y2-y1)*(u>.9?.021:crown*.26))|0:min(8,(y-y1)*.22)|0
-    let d=mix(t[2],p[2],u),shade=a[4]*.6+.52
-    for(let l=max(-s,-x);l<=min(s,w-x-1);l++)if(d>=depth[j+l]){
-     let f=(l<=0?1.23:.8)*shade*(eye?.85+.15*Math.sin((u*6+l*.003)*pi):1),zz=eye?min(.65,.0026/max(.00001,d)):0
-     pix[j+l]=u>.9&&eye?hex(69*shade,57*shade,43*shade):hex(mix(23*f,222,zz),mix(72*f,220,zz),mix(61*f,212,zz))
-    }
   }
  }
 }
@@ -1381,7 +1772,7 @@ function raster(){
 }
 
 const names=['Needle Pass','Alder Basin','Crow Ridge','High Tarn','Mica Divide','Slate Valley','Red Spires','Elk Saddle','The Narrows','Juniper Gap','Owl Hollow','North Fork','Granite Run','Broken Crown','Twin Horns','Wildflower Pass','West Cirque','Long Shadow','Copper Fell','Split Peak','Timberline','Ghost Ridge','The Ramparts','Cloud Rest'];
-const stages=['Sightlines','Viewfinder','Shadow relay','Traverse'];
+const stages=['Towers','Camera','Relay','Route'];
 const letters='◆ABCDEF',ids=[1,2,3,4,5,6],levelKey='sightline-alpine-03';
 const icons={
  home:'<path d="m3 10 9-8 9 8v11h-6v-7H9v7H3Z"/>',
@@ -1449,13 +1840,14 @@ function home(){
  };
  action('play',step===4?'View results':'Resume game',`${names[range]} · ${stages[step]||'All four puzzles complete'}`,returnToGame,true);
  if(step>0&&archive[0]){
-  action('back','Review Sightlines',`See your first answer on ${names[range]}. Your score stays the same.`,()=>{
+  action('back','Review Towers',`See your first answer on ${names[range]}. Your score stays the same.`,()=>{
    close();if(phase!==0)navigate(0);else refresh(true);
   });
  }
  action('mountain','Choose mountain','Pick up where you left off or try another mountain.',atlas);
  action('flag','Field School','Practice on six mountains without changing your score.',()=>openSchool('resume'));
  action('book','Study guide','Look up contours, bearings and sightlines.',()=>openSchool('study'));
+ btn(e,'link',icon('reset')+'Restart this mountain',restartMountain).id='restart';
  $('close').focus({preventScroll:true});
 }
 function returnToGame(){
@@ -1881,7 +2273,7 @@ function compose(pulseOnly=false){
  hiddenMarks=[];overlay();
  const hint=$('hiddenMarks');
  if(hint){
-  const msg=hiddenMarks.length?'Hidden from this angle: '+hiddenMarks.join(', '):'';
+  const msg=hiddenMarks.length?'Hidden from here: '+hiddenMarks.join(', '):'';
   if(hint.textContent!==msg)hint.textContent=msg;
   hint.parentNode.hidden=!msg;
   $('gesture').classList.toggle('hasHidden',!!msg);
@@ -1892,7 +2284,7 @@ function mark(p,k,kind='tower',index=-1){
  if(x<0||y<0||x>cw||y>ch)return;
  let tx=x,ty=y,m=k.length>1?(compact?35:43):r;
  const overlaps=(X,Y,protect)=>X<m+4||X>cw-m-4||Y<r+4||Y>ch-r-4||
-  (Y<(compact?67:91)&&(X<158+m||X>cw-m-(compact?142:230)))||
+  (Y<(compact?65:91)&&(X<150+m||X>cw-m-(compact?186:240)))||
   (phase===0&&Y>ch-(compact?62:82))||
   (Y>ch-(compact?65:84)&&(X<155+m||X>cw-m-(compact?124:160)))||
   markers.some(t=>Math.abs(t.x-X)<m+t.m+6&&Math.abs(t.y-Y)<r*2+6)||
@@ -2103,7 +2495,7 @@ function navigate(i){
  }else if(i===phase+1&&readyToAdvance()){advance();return}
  else{
   const next=record.length;
-  note(next===2?'Connect the relay or skip it to start Traverse.':`Finish ${stages[next]} first. Later puzzles give away clues.`);
+  note(next===2?'Solve or skip Relay to unlock Route.':`Finish ${stages[next]} first. Later puzzles give away clues.`);
   return;
  }
  refresh(true);
@@ -2132,6 +2524,7 @@ function reveal(){
 }
 function replay(){
  leaveEye();if(zoom>1.01){zoom=1;pan=[0,0]}
+ clearExtras();
  progress=0;updateScore();tools();paint();$('actions').replaceChildren();$('body').replaceChildren();
  if(innerWidth<=900&&!expanded)window.scrollTo(0,0);
  $('title').textContent=['Tracing the beams…','Finding the camera…','Checking the relay…','Walking your route…'][phase];
@@ -2213,10 +2606,10 @@ function clueText(){
 function hint(){
  if(aidUsed||result)return;
  const before=maxPoints(),after=maxPoints(true);
- const el=pop(['Look from one tower','Use a camera hint?','Use a relay hint?','Use a route hint?'][phase]);
- const benefit=['Choose a tower to look toward the beacon.','See which quarter of the map contains the camera and how high it is.','See a 100 m square that contains a working site.','See a 100 m square for the first bend of a working route.'][phase];
+ const el=pop(['Pick a tower','Camera hint','Relay hint','Route hint'][phase]);
+ const benefit=['You can reopen this tower’s view for free.','See which quarter of the map contains the camera and how high it is.','See a 100 m square that contains a working site.','See a 100 m square for the first bend of a working route.'][phase];
  const cost=before===after?`Your maximum stays at ${pts(after)}.`:`This lowers the maximum ${phase===3?'for future attempts':'for this puzzle'} from ${before} to ${pts(after)}.`;
- add(el,'',benefit+' '+cost+(phase===3&&history.length?' You keep your best score so far.':''),'p');
+ add(el,'',phase===0?`Choose one tower to look from. Your maximum drops from ${before} to ${pts(after)}. ${benefit}`:benefit+' '+cost+(phase===3&&history.length?' You keep your best score so far.':''),'p');
  if(phase===0){
   const list=add(el,'choices','');
   ids.forEach(i=>btn(list,'option',dot(tower(i))+height(sites[i])+' '+icon('eye'),()=>{
@@ -2233,21 +2626,24 @@ function hint(){
  btn(el,'secondary','Keep solving without a hint',close);
 }
 function helpActions(){
- const el=add('actions','assist','');
  const cost=maxPoints()-maxPoints(true);
- if(!aidUsed)btn(el,'link',(phase===0?icon('eye')+'Peek from a tower':icon('bulb')+'Get a hint')+(cost?' · −'+pts(cost):' · Free'),hint);
- else if(scout)btn(el,'link',icon(eye?'back':'eye')+(eye?returnView():'Look from '+tower(scout)),eye?back:()=>inspect(scout));
- else add(el,'tag','Hint used');
- btn(el,'link',icon('help')+'How to play',guide);
- if(aidUsed)add('actions','advice',clueText());
+ if(!aidUsed){
+  const el=add('peekRow','ask','');
+  btn(el,'',icon(phase===0?'eye':'bulb')+['Peek from one tower','Get a camera hint','Get a relay hint','Get a route hint'][phase]+`<span class="metric">${cost?'−'+pts(cost):'Free'}</span>`,hint).id='peek';
+ }else if(scout){
+  if(!eye)btn('metaActions','peekAgain',icon('eye')+`View from ${tower(scout)} <span class="muted">Free</span>`,()=>inspect(scout)).id='scoutAgain';
+  const q=g.sight(sites[scout],sites[0]);
+  add('feedback','peekFact',`<b>${label(scout)}</b> · ${q.clear?'Clear':'Blocked'} by ${gap(q.gap)}`);
+ }else add('feedback','advice',clueText());
 }
+function clearExtras(){for(const id of ['peekRow','feedback','metaActions'])$(id).replaceChildren()}
 function pick(i){
  if(!ids.includes(i)||phase||result)return;
  if(selected.includes(i))selected=selected.filter(j=>j!==i);else selected.push(i);
  chime();panel();updateScore();compose();
 }
 function heading(title,copy,worth){
- $('stage').textContent=phase===4?'Mountain complete':(reviewing()?'Review':result?'Result':'Step '+(phase+1)+' of 4')+'   ·   '+stages[phase];
+ $('stage').textContent=phase===4?'Mountain complete':(reviewing()?'Review':result?'Result':'Puzzle '+(phase+1)+' of 4')+(result?' · '+stages[phase]:'');
  $('title').textContent=title;$('copy').innerHTML=copy;
  $('worth').textContent=worth??(result?`${scoreNow()} / 250`:'Up to '+pts(maxPoints()));
 }
@@ -2263,12 +2659,12 @@ function showPhoto(){
  photoTabs(e,j=>{photo=j;showPhoto();panel()});
  add(e,'',`<img class="fullphoto" alt="View toward tower ${tower(level.pair[photo])}" src="${photos[photo]}">`);
  add(e,'muted','The light marks the tower. Both photos were taken from the same spot. Compare the skyline in each direction.','p');
- btn(e,'primary','Back to Viewfinder',close);
+ btn(e,'primary','Back to Camera',close);
 }
 function idBar(){
- const p=pins[which],b=add('body','bar','');
+ const p=pins[which],b=add('body',phase===3?'bar bends':'pinInfo','');
  if(phase===3){
-  if(!pins.length)add(b,'muted','Tap the terrain to add up to two bends.');
+  if(!pins.length)b.remove();
   else{
    pins.forEach((p,i)=>btn(b,'','Bend '+(i+1),()=>{which=i;panel();compose()},null,i===which));
    if(pins.length===2)ic(b,'swap','Reverse the bends',()=>{pins.reverse();which=1-which;changed()});
@@ -2276,15 +2672,14 @@ function idBar(){
   }
  }else{
   if(!p){b.remove();return}
-  const name=phase===1?'Pin':'Relay';
-  add(b,'inline',icon('pin')+`<span>${name} elevation: ${height(p)}<br><span class="metric">${Math.round(p[0]*5)} m E · ${Math.round(p[1]*5)} m N</span></span>`);
+  if(phase===1){
+   add(b,'inline',icon('pin')+'From pin: '+level.pair.map(i=>`<strong>${tower(i)} ${bearingLabel(bearing(p,sites[i]))}</strong>`).join(' '));
+  }else add(b,'inline',icon('pin')+`<span>Relay ${height(p)}</span><span class="metric">${Math.round(p[0]*5)} m E · ${Math.round(p[1]*5)} m N</span>`);
   if(p)ic(b,'close','Remove pin',()=>{pins=[];changed()});
- }
- if(phase===1&&p){
-  add('body','legend','From your pin: '+level.pair.map(i=>`<span>${tower(i)} <b>${bearingLabel(bearing(p,sites[i]))}</b></span>`).join(''));
+  if(phase===1)add('body','cameraCoords',`Elevation ${height(p)} · ${Math.round(p[0]*5)} m E · ${Math.round(p[1]*5)} m N`);
  }
  if(p&&flat){
-  const adjust=add('body','bar','<span class="metric">Move 5 m</span>');
+  const adjust=add('body','bar nudge','<span class="metric">Move 5 m</span>');
   for(const [sym,x,y,title] of [['←',-1,0,'West'],['↑',0,1,'North'],['↓',0,-1,'South'],['→',1,0,'East']]){
    const b=btn(adjust,'ic',sym,()=>{put(g.post([clamp(p[0]+x,0,n),clamp(p[1]+y,0,n)]),which);changed()},`Move ${phase===3?'bend '+(which+1):'pin'} 5 metres ${title.toLowerCase()}`);
    b.disabled=p[0]+x<0||p[0]+x>n||p[1]+y<0||p[1]+y>n;
@@ -2293,43 +2688,44 @@ function idBar(){
 }
 function panel(){
  $('body').replaceChildren();$('actions').replaceChildren();
+ clearExtras();
+ $('panel').dataset.puzzle=stages[phase]||'Results';
  $('panel').classList.toggle('revealed',!!result);
  $('panel').classList.toggle('cameraTask',phase===1&&!result);
  steps();
  if(phase===4){summary();return}
  if(result){results();return}
  if(phase===0){
-  heading('Which towers can see the beacon?',`Choose <strong>all</strong> the towers with a clear view of the gold light at <strong>${height(sites[0])}</strong>. Trees don’t block the light.`);
+  heading('Which towers can see the beacon?',`Select <strong>all</strong> with a clear view of the light at <strong>${height(sites[0])}</strong>.`);
   const grid=add('body','choices','');
   ids.forEach(i=>{
    const on=selected.includes(i);
    btn(grid,'option',dot(letters[i])+`<span class="metric">${height(sites[i])}</span><span class="check">${on?icon('check'):''}</span>`,()=>{pick(i);if(lastKey)$('body').querySelectorAll('.option')[i-1].focus({preventScroll:true})},label(i)+', '+height(sites[i]),on);
   });
-  primary(selected.length?'Lock in '+selected.slice().sort().map(tower).join(' + '):'Choose towers to continue',reveal,!selected.length);
+  primary(selected.length?'Lock in '+selected.slice().sort().map(tower).join(' + '):'Lock in towers',reveal,!selected.length);
  }else if(phase===1){
-  heading('Where was the camera?',`Both photos came from one spot. Pin it within <strong>25 m</strong>. Directions run clockwise from north, accurate to ±15°.`);
+  heading('Where was the camera?',`Pin the spot within <strong>25 m</strong>. Bearings: ±15°.`);
   photoTabs('body',j=>{photo=j;panel()});
   const el=btn('body','',`<img alt="View toward ${label(level.pair[photo])}" src="${photos[photo]}"><span class="photoTag">${icon('expand')} Enlarge</span>`,showPhoto,'Enlarge photo toward '+label(level.pair[photo]));el.id='photo';
   idBar();primary(pins.length?'Lock in camera position':'Tap the terrain to place a pin',reveal,!pins.length,'cross');
  }else if(phase===2){
   const [,a,b,z]=level.relay;
-  heading(`Can you hide the relay from ${tower(z)}?`,`Find a spot that can see <strong>${tower(a)}, ${tower(b)} and the beacon</strong>. Keep a ridge between the relay and <strong>tower ${tower(z)}</strong>.`);
+  heading(`Can you hide the relay from ${tower(z)}?`,`Reach <strong>${tower(a)}, ${tower(b)} and the beacon</strong> from one spot.`);
   add('body','legend relayKey',`<span class="inline">${icon('eye')}Reach ${dot(tower(a))}${dot(tower(b))}${dot('◆','gold')}</span><span class="inline">${icon('hide')}Hide from ${dot(tower(z),'hide')}</span>`);
   idBar();
   if(history.length){
    const prev=history.at(-1),move=pins[0]?Math.round(dist(prev.pins[0],pins[0])):0;
-   add('body','advice',`<b>Last site: ${prev.good.filter(Boolean).length}/4${move?` · ${move} m away`:''}</b><br>${nearby(prev.pins[0])}`);
+   add('body','mapHint',`Last site: ${prev.good.filter(Boolean).length}/4${move?` · You moved ${move} m`:''}`);
   }
   const unchanged=pins.length&&history.length&&dist(pins[0],history.at(-1).pins[0])<.05;
   primary(!pins.length?'Tap the terrain to place the relay':unchanged?'Move the relay to try again':`Test relay · Try ${history.length+1}`,reveal,!pins.length||!!unchanged,'cross');
   if(history.length>=3)sub('Show a solution · 0 pts',demo,'eye');
  }else{
   const [a,b]=level.ends,d=draftTrail(),over=d.length>level.limit;
-  heading('Keep the beacon in sight',`Go from <strong>${tower(a)} to ${tower(b)}</strong> in <strong>${level.limit} m</strong> or less. Your mast stays 15 m above the ground.`, `Try ${history.length+1} of 3`);
+  heading('Keep the beacon in sight',`<strong>${tower(a)} to ${tower(b)}</strong> · Up to <strong>${level.limit} m</strong>. ${pins.length?'Drag a bend to move it.':'Tap to add up to two bends.'}`, `Try ${history.length+1} of 3`);
   idBar();
-  if(pins.length)add('body','moveTip',pins.length===1?'Drag the bend or tap to add a second.':'Drag a bend or select one and tap its new spot.');
-  add('body','routeStats',`<div><span class="tiny">Map distance</span><span class="num ${over?'wrong':''}">${Math.ceil(d.length)} m</span></div><div><span class="tiny">Best visibility</span><span class="num">${history.length?max(...history.map(t=>t.trail.percent))+'%':'—'}</span></div>`);
-  primary(over?'Shorten the route by '+Math.ceil(d.length-level.limit)+' m':'Test route · Try '+(history.length+1)+' of 3',reveal,over,'play');
+  add('body','routeStats',`<div><span class="tiny">Distance</span><span class="num ${over?'wrong':''}">${Math.ceil(d.length)} m</span></div><div><span class="tiny">${history.length?'Best visibility':'Bends'}</span><span class="num">${history.length?max(...history.map(t=>t.trail.percent))+'%':pins.length+' / 2'}</span></div>`);
+  primary(over?'Shorten by '+Math.ceil(d.length-level.limit)+' m':'Test route',reveal,over,'play');
   if(history.length)sub('Finish with '+pts(scoreNow()),advance);
  }
  helpActions();
@@ -2382,7 +2778,7 @@ function results(){
   heading(t.win?'All 6 predictions correct':`${6-t.misses.length} of 6 predictions correct`,evidence(t)+' Choose a tower to see its view.');
   add('body','verdictHead','<span>Beacon view</span><span>Margin</span><span>Your answer</span>');
   ids.forEach((i,j)=>resultLink(i,t.links[j],!t.misses.includes(i),t.links[j].clear?'Clear':'Blocked'));
-  primary('Next: Viewfinder',advance);
+  primary('Next: Find the camera',advance);
  }else if(phase===1){
   heading(t.win?'You found the camera':`${Math.ceil(t.error)} m from the camera`,cameraFeedback(t));
   level.pair.forEach((i,j)=>{
@@ -2390,7 +2786,7 @@ function results(){
    btn('body','answer',dot(tower(i))+`<span>Camera ${real}</span><span class="metric">Your pin ${yours}</span><span class="push"></span>`+icon(active?'cube':'eye'),()=>active?back():inspect(i),`${label(i)}: camera ${real}, your pin ${yours}. ${active?returnView():'View from camera'}`,active);
   });
   btn('body','secondary',icon('swap')+'Compare the two views',photoComparison);
-  primary('Next: Shadow relay',advance);
+  primary('Next: Place the relay',advance);
  }else if(phase===2){
   const failed=t.good.findIndex(v=>!v),watch=tower(level.relay[3]);
   const insight=failed===3?`Tower ${watch} can see the relay. Try the far side of a ridge.`:failed>=0?`The path to ${failed===0?'the beacon':label(level.relay[failed])} is blocked. The ground rises <strong>${gap(t.links[failed].gap)}</strong> above the beam at its worst point.`:`The relay reaches ${towerList(level.relay.slice(1,3))} and the beacon. A ridge hides it from ${watch}.`;
@@ -2398,7 +2794,7 @@ function results(){
   add('body','verdictHead','<span>Relay view</span><span>Margin</span><span>Goal</span>');
   level.relay.forEach((id,j)=>resultLink(id,t.links[j],t.good[j],j===3?t.links[j].clear?'Exposed':'Hidden':t.links[j].clear?'Clear':'Blocked'));
   if(!t.win)add('body','advice',reviewing()?'You skipped this puzzle for 0 points.':nearby(t.pins[0]));
-  if(t.win)primary('Next: Traverse',advance);
+  if(t.win)primary('Next: Plan the route',advance);
   else{primary('Move relay · Up to '+pts(maxPoints()),retry,false,'reset');if(history.length>=3)sub('Show a solution · 0 pts',demo,'eye');sub('Skip relay · 0 pts',advance,'arrow')}
  }else{
   const d=t.trail;
@@ -2418,9 +2814,7 @@ function results(){
   primary(current===4?'Back to results':'Resume '+stages[current],()=>navigate(current));
   if(phase===3)sub('Walk in first person',walk,'eye');
  }
- const row=add('actions','assist','');
- btn(row,'link',icon('play')+['Replay beams','Replay camera reveal','Replay relay test','Replay route'][phase],replay);
- if(eye)btn(row,'link',icon(flat?'atlas':'cube')+returnView(),back);
+ if(!eye)btn('metaActions','link strong',icon('play')+['Replay beams','Replay reveal','Replay test','Replay route'][phase],replay).id='replayScene';
 }
 function photoComparison(){
  const e=pop('Compare camera views',true);
@@ -2460,8 +2854,8 @@ function back(){leaveEye();refresh()}
    ic('zoomTools','plus','Zoom in',()=>magnify(1.22));
   }
   $('gesture').classList.remove('hasHidden');
-  $('gesture').innerHTML=eye?icon('eye')+'Side view · You on the left, target on the right':flat?icon('atlas')+'North up · 800 m wide<span class="extra"> · Zoom in to pan</span>':'<span class="inline orbit">'+icon('turn')+'Drag to rotate</span><span class="extra">· Scroll to zoom · Shift-drag to pan</span><span class="occlusion" hidden>'+icon('hide')+'<span id="hiddenMarks"></span></span>';
-  $('note').innerHTML=icon('info')+(eye?'The dot marks the smallest gap or the deepest obstruction.':night()?result?'Each beam stops where it first hits the terrain.':'Short beams show direction only. Lock in to see how far they reach.':contours?'Contour lines are 20 m apart in elevation. Every other line is bold.':phase===3?'The game checks the view at least once per metre.':'Heights are measured at the top of each mast, 15 m above ground.');
+  $('gesture').innerHTML=eye?icon('eye')+'You on the left · Target on the right':flat?icon('atlas')+'North up · 800 m wide<span class="extra"> · Zoom in to pan</span>':'<span class="inline orbit">'+icon('turn')+'Drag to rotate</span><span class="extra">· Scroll to zoom · Shift-drag to pan</span><span class="occlusion" hidden>'+icon('hide')+'<span id="hiddenMarks"></span></span>';
+  $('note').innerHTML=phase===4?'':icon('info')+(eye?'The dot marks the smallest gap or the deepest obstruction.':night()?result?'Light stops at the first ridge it hits.':'Short beams show direction only.':contours?'Contours: 20 m apart in height. Bold lines: 40 m.':phase===3?'Your mast stays 15 m above the ground.':'Masts stand 15 m above ground. Trees don’t block light.');
   const instruction=phase===0?'Use A through F to choose towers.':phase<4?'Press Enter to place a pin. Use arrow keys to move it.':'';
   cv.setAttribute('aria-label',eye?$('name').textContent:`Mountain view. ${!result?instruction:''} Shift and arrow keys rotate. M switches between map and 3D.`);
   act('expand',icon(expanded?'shrink':'expand')+(expanded?'Exit full view':'Full view'),focusMode);
@@ -2496,7 +2890,7 @@ function back(){leaveEye();refresh()}
    return;
   }
   if(phase>=4)return;
-  if(a?.index>=10){which=a.index-10;panel();compose();return}
+  if(phase===3&&a?.index>=10){which=a.index-10;panel();compose();return}
   const p=world(x,y);
   if(!p){note('Choose a spot on the terrain, not the background.');return}
   put(p);chime();changed();
@@ -2595,28 +2989,29 @@ function back(){leaveEye();refresh()}
     'Your best of up to three attempts counts. A gap costs 10 points plus 0.95 per metre out of sight, rounded up. Viewing an example after three attempts keeps your best score.']
   ];
   add(e,'helpIntro','Four puzzles, 250 points each. Take as long as you like.','p');
+  const learn=add(e,'fieldActions','');
+  btn(learn,'secondary',icon('book')+'Study guide',()=>openSchool('study'));
+  btn(learn,'secondary',icon('flag')+'Field School',()=>openSchool('resume'));
   const order=phase<4?[phase,...stages.map((_,i)=>i).filter(i=>i!==phase)]:[0,1,2,3];
   for(const i of order){
    const [task,tip,score]=rules[i];
    const group=add(e,'rule',`<summary>${i+1}. ${stages[i]}</summary><p>${task}</p><p>${tip}</p><p><strong>Scoring:</strong> ${score}</p>`,'details');
    group.open=i===phase;
   }
-  add(e,'rule',`<summary>Hints, practice and progress</summary><p>Hints lower the maximum for this puzzle by up to 50 points. You’ll see the cost before you decide. Hints never change a score you already earned.</p><p>Later puzzles can give away answers. Finish them in order, or review a completed step without changing your score. Home takes you back to the menu. Restart mountain clears the current run.</p><p>Field School and the Study guide are free to use. Neither changes your game score.</p>`,'details');
+  add(e,'rule',`<summary>Hints, practice and progress</summary><p>Hints lower the maximum for this puzzle by up to 50 points. You’ll see the cost before you decide. Hints never change a score you already earned.</p><p>Later puzzles can give away answers. Finish them in order, or review a completed step without changing your score. Select the Sightline logo to go home. Restart this mountain clears the current run.</p><p>Field School and the Study guide don’t change your score.</p>`,'details');
   add(e,'rule',`<summary>Map and keyboard controls</summary><p>Drag to rotate. Scroll or use + and − to zoom. Shift-drag to pan. On the map, zoom in first, then drag. Each view remembers its own contour setting.</p><p>Press M for the map or 3D. With the terrain focused, use A–F to choose towers, Enter to place a pin, and arrow keys to move it 5 m. Shift + arrows rotates the view. Esc closes a dialog or close-up.</p>`,'details');
-  btn(e,'secondary',icon('book')+'Study guide',()=>openSchool('study'));
-  btn(e,'secondary',icon('flag')+'Practice in Field School',()=>openSchool('resume'));
   btn(e,'secondary',icon(enabled?'sound':'muted')+(enabled?'Mute sound':'Turn on sound'),()=>{toggleSound();close()});
   btn(e,'primary','Back to game',close);
  }
  act('north',$('north').innerHTML,()=>{yaw=0;pan=[0,0];paint()});
  act('close',icon('close'),close);
- act('atlas',icon('mountain')+'<span>Choose mountain</span>',atlas);
- act('help',icon('help'),guide);audioButton();
- act('restart',icon('reset')+'Restart mountain',()=>{
+ act('atlas',icon('mountain')+'<span>Mountains</span>',atlas,'Choose mountain');
+ act('help',icon('help')+'<span>How to play</span>',guide);audioButton();
+ function restartMountain(){
   const e=pop('Restart '+names[range]+'?');
-  add(e,'',`You’ll start ${names[range]} again at Sightlines. This clears your answers, pins and attempts for this run. Your personal best won’t change.`,'p');
+  add(e,'',`You’ll start ${names[range]} again at Towers. This clears your answers, pins and attempts for this run. Your personal best won’t change.`,'p');
   btn(e,'primary','Restart mountain',()=>launch(range));btn(e,'secondary',phase===4?'Keep results':'Keep playing',close);
- });
+ }
  $('modal').addEventListener('click',e=>{
   const r=$('modal').getBoundingClientRect();
   if(e.target===$('modal')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))close();
@@ -2636,7 +3031,7 @@ function summary(){
  if(index>=0)primary((db['r'+index]?.run?'Resume ':'Next mountain: ')+names[index],()=>launch(index,true));
  else primary('Choose mountain',atlas);
  sub('Copy score',share,'share');
- sub('Play '+names[range]+' again',()=>$('restart').click(),'reset');
+ sub('Play '+names[range]+' again',restartMountain,'reset');
 }
 async function share(){
  const value=`I scored ${total(record)}/1,000 on ${names[range]} in Sightline.\n`+stages.map((s,i)=>s+': '+record[i]+'/250').join('\n')+`\nTry mountain ${pad(range+1)}: ${names[range]}\nhttps://eitan-shteinberg.github.io/sightline/`;
