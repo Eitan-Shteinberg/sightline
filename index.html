@@ -259,8 +259,6 @@ summary:focus-visible{outline:2px solid var(--cp-accent);outline-offset:3px}
 .legend .gold{background:var(--cp-warning)}
 .routeStats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
 .num{font-size:24px;letter-spacing:-1px;display:block;margin-top:2px;text-transform:none}
-.track{background:var(--cp-border);height:6px;width:100%;margin-top:7px;border-radius:10px;overflow:hidden}
-.track span{display:block;background:var(--cp-accent);height:100%}
 .tray{position:absolute;bottom:16px;left:16px;right:16px;background:var(--cp-panel-strong);padding:13px 16px 10px;border:1px solid var(--cp-border);border-radius:14px;font-size:14px}
 #profile{display:block;width:100%;height:clamp(76px,12vh,130px);margin-top:7px;touch-action:none}
 .tray button{font-size:14px;min-height:32px}
@@ -275,11 +273,16 @@ dialog.large{width:min(1000px,96vw)}
 .card{display:grid;grid-template-columns:auto 1fr;justify-content:flex-start;text-align:left;gap:1px 12px;padding:12px;line-height:1.32;font-size:15px}
 .card .tiny{grid-row:span 2;font-weight:400}
 .card small{font-weight:400}
-.scoreBig{font-weight:700;font-size:54px;letter-spacing:-2.5px;line-height:1.2}
-.summary{display:block;width:100%;border-bottom:1px solid var(--cp-border);padding:11px 6px;font-size:15px}
-.summary strong{display:flex;align-items:center;gap:8px}
-.summary svg{width:15px;height:15px;color:var(--cp-text-muted)}
-.summary .track{display:block}
+.scoreBig{font-weight:700;font-size:22px;letter-spacing:-.6px;line-height:1.25}
+.summary{display:grid;grid-template-columns:28px 1fr 18px;align-items:center;gap:12px;width:100%;border-bottom:1px solid var(--cp-border);padding:12px 6px;font-size:15px;text-align:left}
+.goalText{display:grid;gap:2px}
+.goalText>span{font-size:14px;font-weight:400;color:var(--cp-text-muted)}
+.goalText small{font-weight:600;color:var(--cp-accent);font-size:12px}
+.goalMark{font-size:21px;font-weight:600;display:grid;place-items:center;color:var(--cp-text-muted)}
+.goalMark.met{height:28px;border-radius:50%;color:var(--cp-accent);background:var(--cp-accent-soft);font-size:17px}
+.summary svg{width:17px;height:17px;color:var(--cp-text-muted)}
+#worth{flex-shrink:1;text-align:right}
+#stage{flex-shrink:0}
 #field.expanded{position:fixed;inset:0;background:var(--cp-bg);z-index:4;padding:10px;display:flex;flex-direction:column}
 .expanded .board{flex:1}
 .expanded #view{height:100%}
@@ -554,7 +557,6 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
 @media(max-width:420px){
  #home .homeArrow{display:none}
  #score svg{display:none}
- #score span::after{content:" pts";font-size:11px;font-weight:400;color:var(--cp-text-muted)}
  .name{font-size:16px}
  #mode .seg button{padding:0 7px}
 }
@@ -569,7 +571,7 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
  main:has(.cameraTask) #view{height:clamp(198px,27svh,230px)}
  .pinInfo .metric{font-size:11px}
 }
-@media(max-width:348px){#score span::after{content:""}#home svg:first-child{width:22px}#home .wordmark{display:none}.step{font-size:11px;gap:3px}}
+@media(max-width:348px){#home svg:first-child{width:22px}#home .wordmark{display:none}.step{font-size:11px;gap:3px}}
 @media(min-width:700px) and (max-width:900px) and (max-height:540px){
  .shell{max-width:none;width:96%}
  header{min-height:46px;padding:2px 0}
@@ -605,8 +607,8 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
  #panel[data-puzzle="Results"] #body{margin-top:2px}
  #panel[data-puzzle="Results"] #actions{margin-bottom:6px}
  #panel[data-puzzle="Results"] .summary{padding:10px 3px}
- #panel[data-puzzle="Results"] .scoreBig{font-size:42px}
- #panel[data-puzzle="Results"] .summary strong{gap:5px}
+ #panel[data-puzzle="Results"] .scoreBig{font-size:19px}
+ #panel[data-puzzle="Results"] .summary{gap:9px}
  #field:has(#scoutAgain) #gesture.hasHidden,#field:has(#replayScene) .meta #gesture.hasHidden{display:flex}
  .peekFact{margin:7px 0 0;line-height:1.3}
  .routeStats{align-items:center;display:flex;justify-content:space-between;gap:10px;margin:8px 0 3px}
@@ -677,7 +679,6 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
  #home{width:auto}
  #home .wordmark{display:block;font-size:18px;letter-spacing:-.8px}
  #home svg:first-child{width:25px}
- #score span::after{content:""}
  #score svg{display:block;width:15px}
 }
 @media(max-width:454px){
@@ -689,13 +690,11 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
  header .controls{gap:4px}
  header .btn,header #help{padding-inline:6px}
  #score svg{display:none}
- #score span::after{content:" pts";font-size:11px}
 }
 @media(min-width:375px) and (max-width:399px){
  #home .wordmark{font-size:17px}
  header .controls{gap:3px}
  header #help,header #studyGuide{padding-inline:4px}
- #score span::after{content:""}
  #score{font-size:13px;gap:2px}
  #score svg{display:block;width:13px}
  #atlas{width:36px}
@@ -882,7 +881,7 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
 </section>
 </main>
 <section id="practiceZone" aria-labelledby="practiceTitle" hidden>
- <div><h2 id="practiceTitle">Practice a skill</h2><p>One puzzle at a time on fresh, unscored terrain.</p></div>
+ <div><h2 id="practiceTitle">Practice a skill</h2><p>Try one puzzle at a time on fresh terrain.</p></div>
  <button class="link" id="lessons" aria-haspopup="dialog"></button>
  <div id="skills"></div>
 </section>
@@ -1086,7 +1085,7 @@ dialog img{width:100%;border-radius:10px;margin:12px 0}
 &lt;div id="interaction"&gt;&lt;/div&gt;&lt;div id="below"&gt;&lt;/div&gt;
 &lt;/section&gt;
 &lt;/main&gt;
-&lt;footer class="between"&gt;&lt;span&gt;Your game score won’t change.&lt;/span&gt;&lt;button id="restart"&gt;Restart lessons ↺&lt;/button&gt;&lt;/footer&gt;
+&lt;footer class="between"&gt;&lt;span&gt;Practice won’t change your scorecard.&lt;/span&gt;&lt;button id="restart"&gt;Restart lessons ↺&lt;/button&gt;&lt;/footer&gt;
 &lt;/div&gt;
 &lt;dialog id="reference" aria-labelledby="refTitle"&gt;&lt;div class="between"&gt;&lt;button id="guideHome"&gt;Home&lt;/button&gt;&lt;h2 id="refTitle"&gt;&lt;/h2&gt;&lt;button class="gameAction" id="guideGame"&gt;Back to game&lt;/button&gt;&lt;button id="exit" aria-label="Close" autofocus&gt;Close ✕&lt;/button&gt;&lt;/div&gt;&lt;div id="contents"&gt;&lt;/div&gt;&lt;/dialog&gt;
 &lt;script&gt;
@@ -3129,7 +3128,6 @@ const icons={
  cube:'<path d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10"/>',
  up:'<path d="m4 17 8-9 8 9"/>',
  layers:'<path d="M2 12Q3 2 10 3T21 14Q22 21 13 21T2 12ZM6 12Q7 7 11 7T17 13Q17 17 12 17T6 12ZM10 12q1-3 3 0t-3 0Z"/>',
- trophy:'<path d="M7 3h10v6c0 9-10 9-10 0V3ZM7 5H3v2q0 6 5 6m9-8h4v2q0 6-5 6M12 16v4m-5 1h10"/>',
  help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.55 2.55 0 1 1 4.2 2c-1 .8-1.7 1-1.7 2.4M12 17h.01"/>',
  close:'<path d="m6 6 12 12M6 18 18 6"/>',plus:'<path d="M4 12h16M12 4v16"/>',minus:'<path d="M4 12h16"/>',
  reset:'<path d="M3 10a9 9 0 1 1 1.8 7.5M3 4v6h6"/>',
@@ -3175,7 +3173,7 @@ function pop(title,big=false){
 function close(){ $('modal').close() }
 let landing=true,practice=null,rollover,routing=false;
 const today=()=>Math.floor(Date.now()/86400000)%maps.length;
-const scoredLink=i=>'#mountain-'+pad(i+1);
+const mountainLink=i=>'#mountain-'+pad(i+1);
 const practiceLink=i=>'#practice-'+stages[i].toLowerCase();
 function setPage(hash){
  if(routing||location.hash===hash)return;
@@ -3194,22 +3192,22 @@ function mode(atHome,round=null){
  window.scrollTo(0,0);
 }
 function home(){
- if(!landing)updateScore();
+ if(!landing)saveProgress();
  mode(true);setPage('');
  $('panel').classList.remove('cameraTask','revealed');
  delete $('panel').dataset.puzzle;
  const daily=today(),saved=db['r'+daily],run=saved?.run,done=run?.phase===4;
- const count=maps.filter((_,i)=>db['r'+i]?.best!==undefined).length;
+ const count=maps.filter((_,i)=>completed(i)).length;
  $('dailyLabel').innerHTML=icon('flag')+'Today’s mountain';
  $('dailyName').textContent=names[daily];
- $('dailyCopy').textContent=done?`Completed · ${total(run.record)} / 1,000 points. Best: ${saved.best}.`:
-  run?`Puzzle ${run.phase+1} of 4 · ${run.phase?pts(total(run.record))+' earned so far':'Towers'}`:'Four linked puzzles. Up to 1,000 points.';
- act('dailyPlay',(done?'View results':run?'Resume '+stages[run.phase]:'Play today’s mountain')+icon('arrow'),()=>launch(daily,true));
+ $('dailyCopy').textContent=done?(run.record.some(row=>typeof row==='number')?'Mountain complete':goalsText(run.record)):
+  run?`Puzzle ${run.phase+1} of 4 · ${stages[run.phase]}`:'Read the terrain to solve four linked puzzles.';
+ act('dailyPlay',(done?'View scorecard':run?'Resume '+stages[run.phase]:'Play today’s mountain')+icon('arrow'),()=>launch(daily,true));
  act('chooseMountain',icon('mountain')+`Choose a mountain <small>${count} / ${maps.length} done</small>`,atlas);
  const last=db.last,other=db['r'+last]?.run;
  $('continueRun').hidden=last===daily||!other||!names[last];
  if(!$('continueRun').hidden){
-  act('continueRun',icon('back')+(other.phase===4?'Results: '+names[last]:'Continue '+names[last]+' · '+stages[other.phase]),()=>launch(last,true));
+  act('continueRun',icon('back')+(other.phase===4?'Scorecard: '+names[last]:'Continue '+names[last]+' · '+stages[other.phase]),()=>launch(last,true));
  }
  act('lessons',icon('book')+'Guided practice'+icon('arrow'),()=>openSchool('resume'));
  $('skills').replaceChildren();
@@ -3243,7 +3241,7 @@ function openSchool(where,example){
  close();
  if(expanded)focusMode();
  if(eye||animating){leaveEye();refresh()}
- updateScore();
+ saveProgress();
  const study=where==='study',frame=study?studyFrame:school;
  if(study&&location.hash!=='#study-guide'){
   window.history.pushState({study:true,base:location.hash},'','#study-guide');
@@ -3278,7 +3276,7 @@ academy.addEventListener('cancel',e=>{e.preventDefault();leaveSchool('game')});
 function routePage(){
  const study=location.hash==='#study-guide',hash=study?window.history.state?.base||'':location.hash;
  if(academy.open)academy.close();
- const mountainIndex=maps.findIndex((_,i)=>hash===scoredLink(i));
+ const mountainIndex=maps.findIndex((_,i)=>hash===mountainLink(i));
  const skill=stages.findIndex((_,i)=>hash===practiceLink(i));
  routing=true;
  try{
@@ -3297,10 +3295,9 @@ function note(s){clearTimeout(timeout);$('toast').hidden=false;$('toast').textCo
 const colorOf=k=>getComputedStyle(document.documentElement).getPropertyValue('--cp-'+k).trim();
 const ink=colorOf('text'),paper=colorOf('surface'),fg=colorOf('accent-fg'),rose=colorOf('accent'),sun=colorOf('warning'),green=colorOf('success'),red=colorOf('danger'),muted=colorOf('text-muted');
 const dark=document.documentElement.dataset.theme==='dark',white=dark?ink:paper,black=dark?paper:ink;
-const total=arr=>arr.reduce((a,b)=>a+b,0),pad=i=>String(i).padStart(2,'0');
+const pad=i=>String(i).padStart(2,'0');
 const dist=(a,b)=>len(a,b)*sc,height=p=>Math.round(p[2]*sc)+' m',gap=v=>abs(v*sc)<.1?'under 0.1 m':abs(v*sc).toFixed(1)+' m';
 const label=i=>i?'Tower '+letters[i]:'Beacon',tower=i=>i?letters[i]:'Beacon';
-const pts=n=>`${n} ${n===1?'pt':'pts'}`;
 const towerList=items=>items.map(tower).join(', ');
 const returnView=()=>flat?'Back to map':'Back to 3D';
 const meters=v=>v>0&&v<1?'under 1 m':Math.round(v)+' m';
@@ -3339,6 +3336,10 @@ let aim,headings,viewing=null,transition=0,progress=1,animating=false,expanded=f
 let comparison=null,compareT=1,trace=null,showGuide=false,lastKey=false,relayGrid,scout=0,occupied=[];
 let archive=[],live=null,hiddenMarks=[];
 const reviewing=()=>phase<record.length;
+// Earlier builds saved a numeric best. It proves completion, not which goals were met.
+const completed=i=>db['r'+i]?.bestGoals!==undefined||db['r'+i]?.best!==undefined||db['r'+i]?.run?.phase===4;
+const goalsMet=rows=>rows.filter(row=>row?.met).length;
+const goalsText=rows=>rows.some(row=>!row)?'Some results unavailable':`${goalsMet(rows)} of 4 goals met`;
 const contourPrefs=db.contours??={terrain:false,map:true};
 function setView(on){
  flat=on;contours=landing?on:flat?contourPrefs.map:contourPrefs.terrain;
@@ -3394,9 +3395,16 @@ function loadTerrain(i,data){
  photos=[];live=null;
 }
 function launch(i,resume=false){
- mode(false);setPage(scoredLink(i));loadTerrain(i,maps[i]);
+ mode(false);setPage(mountainLink(i));loadTerrain(i,maps[i]);
  const run=resume?db['r'+i]?.run:null;
- record=run?.record||[];archive=run?.archive||[];
+ archive=run?.archive||[];
+ record=(run?.record||[]).map((row,j)=>{
+  if(typeof row!=='number')return row;
+  const entry=archive[j];
+  if(!entry?.history?.length)return null;
+  const attempts=entry.history.map(t=>attempt(t,j,entry.selected));
+  return recordGoal(j,entry,attempts);
+ });
  loadRound(run?.phase??0,run);
  refresh(true);fit();$('title').focus({preventScroll:true});
 }
@@ -3427,7 +3435,7 @@ function loadRound(index,state){
  if(!state)return;
  scout=state.scout||0;photo=state.photo||0;
  selected=state.selected;pins=state.pins;which=state.which;aidUsed=state.aidUsed;
- history=state.history.map(attempt);result=state.settled?history.at(state.reviewIndex??-1):null;showGuide=state.showGuide;
+ history=state.history.map(t=>attempt(t));result=state.settled?history.at(state.reviewIndex??-1):null;showGuide=state.showGuide;
  if(state.camera){
   const c=state.camera;setView(c.flat);yaw=c.yaw;elev=c.elev;zoom=c.zoom;pan=c.pan;
  }
@@ -3603,7 +3611,7 @@ function beaconLight(x,y,s){
  line([x-k,y],[x+k,y],shine,1.4);
  ct.globalAlpha=1;circle(x,y,(4+2*pulse)*s,'#fff6cb','#ffc054',1.5);ct.restore();
 }
-// Find the first entry into rock, not the maximum obstruction used for the score.
+// The beam stops at first contact; the profile marks the deepest obstruction.
 function beamEnd(a,b,info){
  if(info.clear)return 1;
  const cuts=[0,info.t];
@@ -3876,20 +3884,19 @@ function paintTrail(path,alpha,part){
  }
  ct.restore();
 }
-function attempt(data){
- const t={...data},p=t.pins[0],cap=250-(t.aid?50:0);
- if(phase===0){
+function attempt(data,stage=phase,picks=selected){
+ const t={...data},p=t.pins[0];
+ if(stage===0){
   t.links=ids.map(i=>g.sight(sites[i],sites[0]));t.clear=ids.filter(i=>t.links[i-1].clear);
-  t.misses=ids.filter(i=>t.clear.includes(i)!==selected.includes(i));
-  t.score=max(0,cap-75*t.misses.length);t.win=!t.misses.length;
- }else if(phase===1){
-  t.error=dist(p,aim);t.win=t.error<=25;t.score=max(0,cap-Math.ceil(max(0,t.error-25)*1.65));
- }else if(phase===2){
+  t.misses=ids.filter(i=>t.clear.includes(i)!==picks.includes(i));
+  t.win=!t.misses.length;
+ }else if(stage===1){
+  t.error=dist(p,aim);t.win=t.error<=25;
+ }else if(stage===2){
   t.links=level.relay.map(i=>g.sight(p,sites[i]));t.good=t.links.map((q,i)=>q.clear===(i!==3));
-  t.win=t.good.every(Boolean);t.score=(t.win&&!t.guide)?max(40,cap-45*t.index):0;
- }else if(phase===3){
+  t.win=t.good.every(Boolean);
+ }else if(stage===3){
   t.trail=trail(t.pins,true);t.win=t.trail.percent===100;
-  t.score=t.guide?0:max(0,cap-Math.ceil(t.trail.lost*.95)-(t.win?0:10));
  }
  return t;
 }
@@ -3906,23 +3913,38 @@ function nearby(p){
  if(nearest<=80)return 'A site works within 80 m. Try moving along the slope.';
  return 'Try a different ridge. No point we checked on the 10 m grid worked within 80 m.';
 }
-function scoreNow(){
- if(reviewing())return record[phase];
- if(phase===4)return 0;
- if(phase===3)return max(0,...history.map(t=>t.score));
- return result?.score||0;
+const bestRoute=attempts=>attempts.filter(t=>!t.guide).reduce((best,t)=>
+ !best||t.trail.lost/t.trail.length<best.trail.lost/best.trail.length?t:best,null);
+const cameraDistance=distance=>distance>25&&distance<25.5?'Over 25 m':meters(distance);
+const tries=n=>`${n} ${n===1?'try':'tries'}`;
+function recordGoal(stage,entry,attempts){
+ const t=stage===3?bestRoute(attempts):attempts.at(-1);
+ if(!t)return null;
+ const example=attempts.some(a=>a.guide);
+ const count=attempts.filter(a=>!a.guide).length;
+ if(stage===3){
+  entry.pins=t.pins;entry.settled=true;entry.showGuide=false;entry.reviewIndex=t.index;
+ }
+ let detail;
+ if(stage===0)detail=`${6-t.misses.length} of 6 correct`;
+ if(stage===1)detail=`${cameraDistance(t.error)} away · Goal: within 25 m`;
+ if(stage===2)detail=t.guide?`Solution shown after ${tries(count)}`:t.win?`Solved in ${tries(count)}`:`Skipped after ${tries(count)}`;
+ if(stage===3)detail=t.win?'Beacon visible the whole way':`Beacon visible for ${t.trail.percent}% of the route`;
+ return {met:t.win&&!t.guide,hint:entry.aidUsed||attempts.some(a=>a.aid),example,detail};
 }
-function updateScore(){
+function saveProgress(){
  if(landing||reviewing())return;
  if(practice){
   practice.run=snapshot();
   save(practiceKey,practiceBook);
   return;
  }
- $('score').innerHTML=icon('trophy')+`<span>${total(record)+scoreNow()} <small>/ 1,000</small></span>`;
- $('score').setAttribute('aria-label',`Mountain score: ${total(record)+scoreNow()} of 1,000 points`);
+ const met=goalsMet(record)+(result?.win&&!result.guide?1:0);
+ const known=record.every(Boolean);
+ $('score').innerHTML=icon('flag')+`<span>${known?met:'–'}/4<small> goals</small></span>`;
+ $('score').setAttribute('aria-label',known?`${met} of 4 goals met`:'Some earlier results are unavailable');
  const v=db['r'+range]??={};
- if(phase===4){v.best=max(v.best??0,total(record));v.first??=total(record)}
+ if(phase===4&&known)v.bestGoals=max(v.bestGoals??0,met);
  v.run={...snapshot(),record,archive};
  db.last=range;save();
 }
@@ -3934,8 +3956,8 @@ function navigate(i){
  if(i===record.length&&reviewing()){
   loadRound(i,live);live=null;
  }else if(i<record.length){
-  if(!archive[i]){note(`${stages[i]} · ${record[i]} / 250. This older save only has the score.`);return}
-  if(!reviewing()){updateScore();live=snapshot()}
+  if(!archive[i]||!record[i]){note(`This older save has no ${stages[i]} details to review.`);return}
+  if(!reviewing()){saveProgress();live=snapshot()}
   loadRound(i,archive[i]);
  }else if(i===phase+1&&readyToAdvance()){advance();return}
  else{
@@ -3959,8 +3981,9 @@ function steps(){
   if(i)add(nav,'join','');
   const past=i<record.length,available=i<=record.length||i===phase+1&&readyToAdvance();
   const state=i===phase?'active':past?'done':available?'available':'locked';
-  const status=past?`${record[i]} points`:(available?i===phase?'current step':'continue':'locked');
-  const b=btn(nav,'step '+state,`<i>${past?icon('check'):i===4?icon('flag'):state==='available'?icon('arrow'):i+1}</i><span>${name}</span>`+(past?`<small>${record[i]}</small>`:''),()=>navigate(i),`${name}, ${status}`);
+  const status=past?record[i]?.detail||'Details unavailable':(available?i===phase?'current step':'continue':'locked');
+  const symbol=past?(record[i]?.met?icon('check'):'–'):i===4?icon('flag'):state==='available'?icon('arrow'):i+1;
+  const b=btn(nav,'step '+state,`<i>${symbol}</i><span>${name}</span>`,()=>navigate(i),`${name}, ${status}`);
   if(i===phase)b.setAttribute('aria-current','step');
   if(!available)b.setAttribute('aria-disabled','true');
  });
@@ -3973,7 +3996,7 @@ function reveal(){
  if(eye)leaveEye();
  result=attempt({pins:pins.slice(),index:history.length,aid:aidUsed,guide:showGuide});
  if(practice&&!history.length&&!result.aid&&!result.guide){
-  const metric=phase===0?`${6-result.misses.length}/6`:phase===1?meters(result.error):
+  const metric=phase===0?`${6-result.misses.length}/6`:phase===1?cameraDistance(result.error):
    phase===2?`${result.good.filter(Boolean).length}/4`:`${result.trail.percent}%`;
   practice.recent=[...practice.recent,metric].slice(-5);
  }
@@ -3982,24 +4005,20 @@ function reveal(){
 function replay(){
  leaveEye();if(zoom>1.01){zoom=1;pan=[0,0]}
  clearExtras();
- progress=0;updateScore();tools();paint();$('actions').replaceChildren();$('body').replaceChildren();
+ progress=0;saveProgress();tools();paint();$('actions').replaceChildren();$('body').replaceChildren();
  if(innerWidth<=900&&!expanded)window.scrollTo(0,0);
  $('title').textContent=['Tracing the beams…','Finding the camera…','Checking the relay…','Walking your route…'][phase];
  $('copy').textContent='';primary('Show results now',()=>{stopMotion();finishReveal()},false,'play');
  animate([1440,1040,1400,2500][phase],r=>{progress=r;compose()},finishReveal);
 }
 function finishReveal(){
- progress=1;refresh();chime(result.win?1:2);
+ progress=1;refresh();chime(result.guide?0:result.win?1:2);
 }
 function advance(){
  if(practice){playSkill(phase,true);return}
  if(reviewing()||phase===4)return;
  const entry=snapshot();
- if(phase===3&&history.length){
-  const best=history.reduce((a,b)=>b.score>a.score?b:a);
-  entry.pins=best.pins;entry.settled=true;entry.showGuide=false;entry.reviewIndex=best.index;
- }
- archive[phase]=entry;record.push(scoreNow());
+ record.push(recordGoal(phase,entry,history));archive[phase]=entry;
  const lastView={flat,yaw,elev};
  phase++;initRound();
  if(phase!==4){setView(lastView.flat);yaw=lastView.yaw;elev=lastView.elev}
@@ -4049,10 +4068,6 @@ function runCompare(){
   animate(8500*(1-from),t=>moveEye(mix(from,1,t)),()=>{moveEye(1);$('scrubPlay').innerHTML=icon('play')+'Walk'});
  }else animate(2350,t=>moveEye(.5-.5*Math.cos(t*pi)),()=>moveEye(1));
 }
-function maxPoints(withHint=aidUsed){
- const cap=withHint?200:250;
- return phase===2?max(40,cap-45*history.length):cap;
-}
 function clueText(){
  if(!phase){
   const q=g.sight(sites[scout],sites[0]);
@@ -4066,17 +4081,14 @@ function clueText(){
 }
 function hint(){
  if(aidUsed||result)return;
- const before=maxPoints(),after=maxPoints(true);
  const el=pop(['Pick a tower','Camera hint','Relay hint','Route hint'][phase]);
- const benefit=['You can reopen this tower’s view for free.','See which quarter of the map contains the camera and how high it is.','See a 100 m square that contains a working site.','See a 100 m square for the first bend of a working route.'][phase];
- const cost=before===after?`Your maximum stays at ${pts(after)}.`:`This lowers the maximum ${phase===3?'for future attempts':'for this puzzle'} from ${before} to ${pts(after)}.`;
- add(el,'',practice?(phase===0?'Choose a tower to look from.':benefit)+' Hints are free in practice.':
-  phase===0?`Choose one tower to look from. Your maximum drops from ${before} to ${pts(after)}. ${benefit}`:benefit+' '+cost+(phase===3&&history.length?' You keep your best score so far.':''),'p');
+ const benefit=['Choose one tower to look from. You can revisit its view.','See which quarter of the map contains the camera and how high it is.','See a 100 m square that contains a working site.','See a 100 m square for the first bend of a working route.'][phase];
+ add(el,'',benefit+(practice?' Hints are free in practice.':' Hints are free. Your scorecard will show you used one.'),'p');
  if(phase===0){
   const list=add(el,'choices','');
   ids.forEach(i=>btn(list,'option',dot(tower(i))+height(sites[i])+' '+icon('eye'),()=>{
    close();aidUsed=true;scout=i;
-   updateScore();inspect(i);
+   saveProgress();inspect(i);
   },`Look from tower ${tower(i)}, ${height(sites[i])}`));
  }else{
   btn(el,'primary',phase===1?'Show camera hint':'Show square on map',()=>{
@@ -4088,13 +4100,12 @@ function hint(){
  btn(el,'secondary','Keep solving without a hint',close);
 }
 function helpActions(){
- const cost=maxPoints()-maxPoints(true);
  if(practice)btn('peekRow','practiceHelp',icon('book')+'Guided example',()=>openSchool('resume',[0,2,3,4][phase]));
  if(!aidUsed){
   const el=add('peekRow','ask','');
-  btn(el,'',icon(phase===0?'eye':'bulb')+(practice?(phase?'Get a hint':'Peek from a tower'):['Peek from one tower','Get a camera hint','Get a relay hint','Get a route hint'][phase])+`<span class="metric">${cost&&!practice?'−'+pts(cost):'Free'}</span>`,hint).id='peek';
+  btn(el,'',icon(phase===0?'eye':'bulb')+(practice?(phase?'Get a hint':'Peek from a tower'):['Peek from one tower','Get a camera hint','Get a relay hint','Get a route hint'][phase])+'<span class="metric">Free</span>',hint).id='peek';
  }else if(scout){
-  if(!eye)btn('metaActions','peekAgain',icon('eye')+`View from ${tower(scout)} <span class="muted">Free</span>`,()=>inspect(scout)).id='scoutAgain';
+  if(!eye)btn('metaActions','peekAgain',icon('eye')+`View from ${tower(scout)}`,()=>inspect(scout)).id='scoutAgain';
   const q=g.sight(sites[scout],sites[0]);
   add('feedback','peekFact',`<b>${label(scout)}</b> · ${q.clear?'Clear':'Blocked'} by ${gap(q.gap)}`);
  }else add('feedback','advice',clueText());
@@ -4103,16 +4114,17 @@ function clearExtras(){for(const id of ['peekRow','feedback','metaActions'])$(id
 function pick(i){
  if(!ids.includes(i)||phase||result)return;
  if(selected.includes(i))selected=selected.filter(j=>j!==i);else selected.push(i);
- chime();panel();updateScore();compose();
+ chime();panel();saveProgress();compose();
 }
 function heading(title,copy,worth){
  $('stage').textContent=phase===4?'Mountain complete':(reviewing()?'Review':result?'Result':'Puzzle '+(phase+1)+' of 4')+(result?' · '+stages[phase]:'');
  $('title').textContent=title;$('copy').innerHTML=copy;
- $('worth').textContent=worth??(result?`${scoreNow()} / 250`:'Up to '+pts(maxPoints()));
- if(practice){
-  $('stage').textContent='Practice · '+stages[phase];
-  $('worth').textContent='Unscored';
- }
+ if(practice)$('stage').textContent='Practice · '+stages[phase];
+ let status=worth;
+ if(result?.guide)status='Example';
+ else if(result?.win)status='Goal met';
+ else if(result&&(phase<2||reviewing()||phase===3&&history.length>=3))status='Goal missed';
+ $('worth').textContent=[practice?'':status,aidUsed?'Hint used':''].filter(Boolean).join(' · ');
 }
 function photoLabel(j){
  return `${tower(level.pair[j])} · ≈${bearingLabel(headings[j])}`;
@@ -4187,14 +4199,14 @@ function panel(){
   }
   const unchanged=pins.length&&history.length&&dist(pins[0],history.at(-1).pins[0])<.05;
   primary(!pins.length?'Tap the terrain to place the relay':unchanged?'Move the relay to try again':`Test relay · Try ${history.length+1}`,reveal,!pins.length||!!unchanged,'cross');
-  if(history.length>=3)sub(practice?'Show a solution':'Show a solution · 0 pts',demo,'eye');
+  if(history.length>=3)sub('Show a solution',demo,'eye');
  }else{
   const [a,b]=level.ends,d=draftTrail(),over=d.length>level.limit;
   heading('Keep the beacon in sight',`<strong>${tower(a)} to ${tower(b)}</strong> · Up to <strong>${level.limit} m</strong>. ${pins.length?'Drag a bend to move it.':'Tap to add up to two bends.'}`, `Try ${history.length+1} of 3`);
   idBar();
   add('body','routeStats',`<div><span class="tiny">Distance</span><span class="num ${over?'wrong':''}">${Math.ceil(d.length)} m</span></div><div><span class="tiny">${history.length?'Best visibility':'Bends'}</span><span class="num">${history.length?max(...history.map(t=>t.trail.percent))+'%':pins.length+' / 2'}</span></div>`);
   primary(over?'Shorten by '+Math.ceil(d.length-level.limit)+' m':'Test route',reveal,over,'play');
-  if(history.length&&!practice)sub('Finish with '+pts(scoreNow()),advance);
+  if(history.length&&!practice)sub(`Finish with ${bestRoute(history).trail.percent}% visibility`,advance);
  }
  helpActions();
 }
@@ -4215,21 +4227,6 @@ function evidence(t){
  if(missed.length)parts.push(`Missed: <strong>${towerList(missed)}</strong>`);
  if(extra.length)parts.push(`Extra: <strong>${towerList(extra.slice().sort())}</strong>`);
  return parts.join(' · ')+'.';
-}
-function explainPoints(t){
- const cap=t.aid?200:250;
- if(reviewing()&&phase===2&&!t.win)return 'You skipped this puzzle. It adds 0 points to your total.';
- if(t.guide)return phase===2?'The example site earns 0 points.':'The example route doesn’t count. You keep your best score.';
- if(phase===2&&!t.win)return `You earn points when all four conditions are met. Your next attempt is worth up to ${pts(maxPoints())}.`;
- const deductions=[];
- if(t.aid)deductions.push('50 for the hint');
- if(!phase&&t.misses.length)deductions.push(t.misses.length===1?'75 for one error':`${t.misses.length*75} for ${t.misses.length} errors at 75 each`);
- if(phase===1&&!t.win)deductions.push(`${Math.ceil((t.error-25)*1.65)} for the distance beyond 25 m`);
- if(phase===2&&t.index)deductions.push(`${45*t.index} for ${t.index} earlier ${t.index===1?'attempt':'attempts'}`);
- if(phase===3&&!t.win)deductions.push(`${10+Math.ceil(t.trail.lost*.95)} for losing sight of the beacon`);
- const floor=phase===2&&cap-45*t.index<40?' A solved relay earns at least 40 points.':t.score===0?' Scores stop at zero.':'';
- const score=deductions.length?`From 250 points, subtract ${deductions.join(' and ')}.`:'You earned all 250 points.';
- return score+floor+(phase===3?` This route: ${pts(t.score)}. Your best route counts.`:'');
 }
 function cameraFeedback(t){
  if(t.error<1)return 'Your pin is less than 1 m from the camera.';
@@ -4269,7 +4266,7 @@ function results(){
   ids.forEach((i,j)=>resultLink(i,t.links[j],!t.misses.includes(i),t.links[j].clear?'Clear':'Blocked'));
   if(!practice)primary('Next: Find the camera',advance);
  }else if(phase===1){
-  heading(t.win?'You found the camera':`${Math.ceil(t.error)} m from the camera`,cameraFeedback(t));
+  heading(t.win?'You found the camera':`${cameraDistance(t.error)} from the camera`,cameraFeedback(t));
   level.pair.forEach((i,j)=>{
    const active=viewing?.id===i,real=bearingLabel(bearing(aim,sites[i])),yours=bearingLabel(bearing(pins[0],sites[i]));
    btn('body','answer',dot(tower(i))+`<span>Camera ${real}</span><span class="metric">Your pin ${yours}</span><span class="push"></span>`+icon(active?'cube':'eye'),()=>active?back():inspect(i),`${label(i)}: camera ${real}, your pin ${yours}. ${active?returnView():'View from camera'}`,active);
@@ -4279,13 +4276,13 @@ function results(){
  }else if(phase===2){
   const failed=t.good.findIndex(v=>!v),watch=tower(level.relay[3]);
   const insight=failed===3?`Tower ${watch} can see the relay. Try the far side of a ridge.`:failed>=0?`The path to ${failed===0?'the beacon':label(level.relay[failed])} is blocked. The ground rises <strong>${gap(t.links[failed].gap)}</strong> above the beam at its worst point.`:`The relay reaches ${towerList(level.relay.slice(1,3))} and the beacon. A ridge hides it from ${watch}.`;
-  heading(t.guide?'One site that works':t.win?'Connected and hidden':`${t.good.filter(Boolean).length} of 4 conditions met`,t.guide?`The example relay reaches all three targets and stays hidden from ${watch}.`+(practice?'':' It earns 0 points.'):insight);
+  heading(t.guide?'One site that works':t.win?`Solved in ${tries(t.index+1)}`:`${t.good.filter(Boolean).length} of 4 conditions met`,t.guide?`The example relay reaches all three targets and stays hidden from ${watch}.`+(practice?'':' Examples don’t count as solves.'):insight);
   add('body','verdictHead','<span>Relay view</span><span>Margin</span><span>Goal</span>');
   level.relay.forEach((id,j)=>resultLink(id,t.links[j],t.good[j],j===3?t.links[j].clear?'Exposed':'Hidden':t.links[j].clear?'Clear':'Blocked'));
-  if(!t.win)add('body','advice',reviewing()?'You skipped this puzzle for 0 points.':nearby(t.pins[0]));
+  if(!t.win)add('body','advice',reviewing()?'You skipped this puzzle.':nearby(t.pins[0]));
   if(!practice){
    if(t.win)primary('Next: Plan the route',advance);
-   else{primary('Move relay · Up to '+pts(maxPoints()),retry,false,'reset');if(history.length>=3)sub('Show a solution · 0 pts',demo,'eye');sub('Skip relay · 0 pts',advance,'arrow')}
+   else{primary('Move the relay',retry,false,'reset');if(history.length>=3)sub('Show a solution',demo,'eye');sub('Skip relay',advance,'arrow')}
   }
  }else{
   const d=t.trail;
@@ -4294,18 +4291,19 @@ function results(){
   const pathCopy=t.guide?'This example keeps the beacon in sight.'+(practice?'':' Your best attempt still counts.'):t.win?`The beacon stayed in view for all <strong>${Math.round(d.length)} m</strong>.`:`You first lost sight of the beacon about <strong>${firstLoss} m</strong> from ${tower(level.ends[0])}. ${practice||history.length<3&&!reviewing()?'Try a bend that takes you around the first gap.':'The dashed sections show where the terrain blocked the view.'}`;
   heading(t.guide?'One route that works':t.win?'A clear view all the way':`Beacon visible for ${d.percent}% of the route`,pathCopy);
   if(!practice){
-   add('body','routeStats',`<div><span class="tiny">Best score</span><span class="num">${scoreNow()} / 250</span></div><div><span class="tiny">Attempts</span><span class="num">${min(3,history.length)} / 3</span></div>`);
-   if(!t.win&&history.length<3){primary('Edit route · Try '+(history.length+1)+' of 3',retry,false,'reset');sub('Walk in first person',walk,'eye');sub('Finish with '+pts(scoreNow()),advance)}
-   else{primary('See mountain results',advance);sub('Walk in first person',walk,'eye');if(!t.win)sub('Show a route that works',demo,'eye')}
+   const best=bestRoute(history).trail.percent;
+   add('body','routeStats',`<div><span class="tiny">Best visibility</span><span class="num">${best}%</span></div><div><span class="tiny">Attempts</span><span class="num">${history.filter(a=>!a.guide).length} / 3</span></div>`);
+   if(!t.win&&history.length<3){primary('Edit route · Try '+(history.length+1)+' of 3',retry,false,'reset');sub('Walk in first person',walk,'eye');sub(`Finish with ${best}% visibility`,advance)}
+   else{primary('See scorecard',advance);sub('Walk in first person',walk,'eye');if(!t.win)sub('Show a route that works',demo,'eye')}
   }
  }
  const margins=phase===0||phase===2;
  if(practice)practiceActions(t);
- if(margins||!practice)add('body','scoreInfo',`<summary>${practice?'What’s a margin?':margins?'Score and margins':'How scoring works'}</summary>`+(practice?'':`<p>${explainPoints(t)}</p>`)+(margins?'<p>For a clear view, the margin is the smallest gap above the ground. For a blocked view, it’s how far the ground rises above the beam at its highest obstruction.</p>':''),'details');
+ if(margins)add('body','scoreInfo','<summary>What’s a margin?</summary><p>For a clear view, it’s the smallest gap between the beam and the ground. For a blocked view, it’s how far the ground rises above the beam at the deepest obstruction.</p>','details');
  if(reviewing()){
   $('actions').replaceChildren();
   const current=record.length;
-  primary(current===4?'Back to results':'Resume '+stages[current],()=>navigate(current));
+  primary(current===4?'Back to scorecard':'Resume '+stages[current],()=>navigate(current));
   if(phase===3)sub('Walk in first person',walk,'eye');
  }
  if(!eye)btn('metaActions','link strong',icon('play')+['Replay beams','Replay reveal','Replay test','Replay route'][phase],replay).id='replayScene';
@@ -4367,7 +4365,7 @@ function back(){leaveEye();refresh()}
   act('expand',icon(expanded?'shrink':'expand')+(expanded?'Exit full view':'Full view'),focusMode);
  }
  function refresh(scroll=false){
-  updateScore();tools();panel();paint();
+  saveProgress();tools();panel();paint();
   if(scroll&&innerWidth<=900&&!expanded)window.scrollTo(0,0);
  }
  function mapMode(on){resetGesture();setView(on);zoom=1;pan=[0,0];tools();if(!animating)panel();paint()}
@@ -4375,7 +4373,7 @@ function back(){leaveEye();refresh()}
   resetGesture();
   if(flat||landing){zoom=1;pan=[0,0];if(landing){yaw=-.43;elev=.58}}
   else resetCamera();
-  tools();if(!animating)panel();paint();updateScore();
+  tools();if(!animating)panel();paint();saveProgress();
  }
  function focusMode(){
   expanded=!expanded;$('field').classList.toggle('expanded',expanded);document.body.style.overflow=expanded?'hidden':'';
@@ -4387,7 +4385,7 @@ function back(){leaveEye();refresh()}
   tools();paint();
  }
  function changed(){
-  trace=null;panel();compose();updateScore();
+  trace=null;panel();compose();saveProgress();
  }
  function put(p,index){
   if(index===undefined)index=phase===3&&pins.length<2?pins.length:which;
@@ -4427,7 +4425,7 @@ function back(){leaveEye();refresh()}
     restore(){pins[index]=p;which=previous;trace=null;panel();compose()}
    };
   },
-  finish(){tools();paint();updateScore()}
+  finish(){tools();paint();saveProgress()}
  });
  cv.onwheel=e=>{
   if(landing||eye||e.ctrlKey||animating)return;
@@ -4454,14 +4452,14 @@ function back(){leaveEye();refresh()}
  });
  function atlas(){
   const e=pop('Choose a mountain');
-  const done=maps.filter((m,i)=>db['r'+i]?.best!==undefined).length;
+  const done=maps.filter((_,i)=>completed(i)).length;
   const daily=today();
   add(e,'muted',`${done} of ${maps.length} mountains complete. ${storageOK?'This browser saves your progress.':'Progress lasts only while this tab is open.'} Today’s pick rotates at midnight UTC.`,'p');
   btn(e,'secondary',icon('flag')+'Today’s mountain: '+names[daily],()=>launch(daily,true));
   if(!practice&&!landing)btn(e,'link',icon('reset')+'Restart '+names[range],restartMountain).id='restart';
   const list=add(e,'cards','');list.style.marginTop='15px';
   names.forEach((name,i)=>{
-   const saved=db['r'+i],line=saved?.run?.phase<4?'Resume '+stages[saved.run.phase]:saved?.best!==undefined?'Best: '+saved.best+' / 1,000':'Not started';
+   const saved=db['r'+i],line=saved?.run?.phase<4?'Resume '+stages[saved.run.phase]:saved?.bestGoals!==undefined?`Best: ${saved.bestGoals} of 4 goals`:completed(i)?'Completed':'Not started';
    btn(list,'card',`<span class="tiny">${pad(i+1)}</span><span>${name}</span><small>${line}</small>`,()=>launch(i,true),null,!practice&&i===range);
   });
  }
@@ -4470,25 +4468,25 @@ function back(){leaveEye();refresh()}
   const rules=[
    ['Look along the line from each tower to the beacon. A ridge blocks the light only if it crosses that line. Choose every clear tower, then lock in once.',
     'A faded marker is hidden from your current angle. Rotate the mountain to see it. That alone tells you nothing about the tower’s view. At night, short beams show direction. Full beams stop at first contact; the profile dot marks the deepest obstruction or smallest gap.',
-    'Each missed or extra tower costs 75 points. Your score can’t fall below zero.'],
+    'Get all six predictions right.'],
    ['Both photos were taken from the same spot, 15 m above ground. Compare both skylines. Move your pin as often as you like before you lock it in.',
     'A bearing is a direction measured clockwise from north. East is 090° and south is 180°. Photo bearings are rounded to 30°, so allow 15° on either side. The directions from your pin are shown to the nearest degree.',
-    'Within 25 m you earn the maximum available. Beyond that, you lose 1.65 points per extra metre, rounded up to a whole point.'],
+    'Place your pin within 25 m of the camera.'],
    ['Your relay must see two towers and the beacon. The outlined tower must not see your relay. One spot has to satisfy all four conditions.',
     'A blocked view is good only for the tower you’re hiding from. After moving the relay, choose a row to compare the old and new views.',
-    'Each failed attempt lowers the next maximum by 45 points. Solving is worth at least 40. Skip for 0 points, or see a solution after three misses for 0 points.'],
+    'Meet all four conditions. Try as often as you like. Skipping or viewing a solution leaves this goal unmet.'],
    ['Keep the beacon in view from start to finish. Your mast moves 15 m above the terrain. The distance limit is measured on the map, not along the slopes.',
     'Tap to add up to two bends. Drag a bend to move it. With two bends, select one and tap its new spot. A dashed stretch means the beacon went out of sight.',
-    'Your best of up to three attempts counts. A gap costs 10 points plus 0.95 per metre out of sight, rounded up. Viewing an example after three attempts keeps your best score.']
+    'Keep the beacon visible for the entire route within the distance limit. Your best visibility in up to three tries counts, even if you view an example.']
   ];
-  add(e,'helpIntro',practice?'Practice is unscored. Switch skills at any time. Hints and retries are free.':'Play four puzzles on one mountain for up to 1,000 points, or practice one skill on separate terrain.','p');
+  add(e,'helpIntro',practice?'Switch skills at any time. Practice rounds are separate from your mountain scorecard.':'Each mountain has four puzzles, each with one goal. Your scorecard shows how you did on each one.','p');
   const order=phase<4?[phase,...stages.map((_,i)=>i).filter(i=>i!==phase)]:[0,1,2,3];
   for(const i of order){
-   const [task,tip,score]=rules[i];
-   const group=add(e,'rule',`<summary>${practice?'':i+1+'. '}${stages[i]}</summary><p>${task}</p><p>${tip}</p>`+(practice?'':`<p><strong>Scoring:</strong> ${score}</p>`),'details');
+   const [task,tip,goal]=rules[i];
+   const group=add(e,'rule',`<summary>${practice?'':i+1+'. '}${stages[i]}</summary><p>${task}</p><p>${tip}</p>`+(practice?'':`<p><strong>Goal:</strong> ${goal}</p>`),'details');
    group.open=i===phase;
   }
-  if(!practice)add(e,'rule',`<summary>Hints and progress</summary><p>Each puzzle is worth up to 250 points. Hints lower that maximum by up to 50 points. You’ll see the cost first.</p><p>Finish puzzles in order to avoid spoilers. You can review a completed step without changing your score. Select the Sightline logo to go home. To start over, select Mountains, then Restart.</p>`,'details');
+  if(!practice)add(e,'rule',`<summary>Hints and progress</summary><p>Hints are free. The scorecard marks where you used one, but you can still meet every goal.</p><p>Play in order to avoid spoilers. Select a finished puzzle to review it. Select the Sightline logo to go home. To start over, select Mountains, then Restart.</p>`,'details');
   add(e,'rule',`<summary>Touch, mouse and keyboard controls</summary><p><strong>Touch:</strong> Drag the terrain to rotate or tilt it. Pinch to zoom. Slide two fingers together to pan. On a zoomed map, one finger also pans. Tap to select or place a pin. Drag a pin or bend to move it.</p><p><strong>Mouse:</strong> Drag to rotate, scroll to zoom and Shift-drag to pan. Use + and − to zoom or reset to fit the terrain.</p><p><strong>Keyboard:</strong> Press M for the map or 3D. With the terrain focused, use A–F to choose towers, Enter to place a pin, and arrow keys to move it 5 m. Shift + arrows rotates the view. Esc closes a dialog or close-up.</p>`,'details');
   btn(e,'secondary',icon('flag')+'Guided practice',()=>openSchool('resume'));
   btn(e,'secondary',icon(enabled?'sound':'muted')+(enabled?'Mute sound':'Turn on sound'),()=>{toggleSound();close()});
@@ -4501,7 +4499,7 @@ function back(){leaveEye();refresh()}
  act('help',icon('help')+'<span>How to play</span>',guide);audioButton();
  function restartMountain(){
   const e=pop('Restart '+names[range]+'?');
-  add(e,'',`You’ll start ${names[range]} again at Towers. This clears your answers, pins and attempts for this run. Your personal best won’t change.`,'p');
+  add(e,'',`You’ll start ${names[range]} again at Towers. Your answers, pins and attempts will reset. You keep your best goal count.`,'p');
   btn(e,'primary','Restart mountain',()=>launch(range));btn(e,'secondary',phase===4?'Keep results':'Keep playing',close);
  }
  $('modal').addEventListener('click',e=>{
@@ -4511,24 +4509,37 @@ function back(){leaveEye();refresh()}
  new ResizeObserver(fit).observe(cv);
  fit();routePage();
  if(!academy.open&&document.body.dataset.entry==='school')openSchool('resume');
-function summary(){
- const sum=total(record);
- heading(names[range],`<span class="scoreBig">${sum}</span> / 1,000 &nbsp; · &nbsp; Personal best ${db['r'+range].best}`,`Mountain ${pad(range+1)}`);
- stages.forEach((s,i)=>{
-  const b=btn('body','summary',`<span class="between"><span>${s}</span><strong>${record[i]} / 250 ${icon('arrow')}</strong></span><span class="track"><span style="width:${record[i]/2.5}%"></span></span>`,()=>navigate(i),`Review ${s}, ${record[i]} of 250 points`);
-  b.disabled=!archive[i];
+function scorecardRows(){
+ return stages.map((name,i)=>{
+  const row=record[i];
+  const detail=row?.detail||'Details not saved';
+  const extra=[row?.hint?'Hint used':'',i===3&&row?.example?'Example viewed':''].filter(Boolean).join(' · ');
+  return {name,detail,extra,met:row?.met,symbol:!row?'–':row.met?'✓':'○'};
  });
- const next=maps.findIndex((m,i)=>i>range&&db['r'+i]?.best===undefined);
- const index=next<0?maps.findIndex((m,i)=>db['r'+i]?.best===undefined):next;
+}
+function summary(){
+ const best=db['r'+range].bestGoals;
+ heading(names[range],`<strong class="scoreBig">${goalsText(record)}</strong>`+(record.every(Boolean)&&best>goalsMet(record)?` · Personal best: ${best} of 4`:''),'Scorecard');
+ scorecardRows().forEach(({name,detail,extra,met,symbol},i)=>{
+  const state=met===undefined?'Details unavailable':met?'Goal met':'Goal not met';
+  const b=btn('body','summary',`<span class="goalMark${met?' met':''}" aria-hidden="true">${symbol}</span><span class="goalText"><strong>${name}</strong><span></span></span>`+icon('arrow'),()=>navigate(i),`Review ${name}. ${state}. ${detail}. ${extra}`);
+  const text=b.querySelector('.goalText');
+  text.lastElementChild.textContent=detail;
+  if(extra)add(text,'','','small').textContent=extra;
+  b.disabled=!archive[i]||!record[i];
+ });
+ const next=maps.findIndex((m,i)=>i>range&&!completed(i));
+ const index=next<0?maps.findIndex((m,i)=>!completed(i)):next;
  if(index>=0)primary((db['r'+index]?.run?'Resume ':'Next mountain: ')+names[index],()=>launch(index,true));
  else primary('Choose mountain',atlas);
- sub('Copy score',share,'share');
+ sub('Copy scorecard',share,'share');
  sub('Play '+names[range]+' again',restartMountain,'reset');
 }
 async function share(){
- const value=`I scored ${total(record)}/1,000 on ${names[range]} in Sightline.\n`+stages.map((s,i)=>s+': '+record[i]+'/250').join('\n')+`\nTry mountain ${pad(range+1)}: ${names[range]}\nhttps://eitan-shteinberg.github.io/sightline/${scoredLink(range)}`;
- try{await navigator.clipboard.writeText(value);note('Score and game link copied. No answers included.')}
- catch{const e=pop('Copy score');add(e,'','Couldn’t copy automatically. Select and copy the text below.','p');add(e,'metric',value,'pre')}
+ const rows=scorecardRows().map(({name,detail,extra,symbol})=>`${symbol} ${name}: ${detail}${extra?' · '+extra:''}`);
+ const value=`Sightline · ${names[range]} · ${goalsText(record)}\n${rows.join('\n')}\nhttps://eitan-shteinberg.github.io/sightline/${mountainLink(range)}`;
+ try{await navigator.clipboard.writeText(value);note('Scorecard and mountain link copied. No answers included.')}
+ catch{const e=pop('Copy scorecard');add(e,'','Couldn’t copy automatically. Select and copy the text below.','p');add(e,'metric','','pre').textContent=value}
 }
 
 })();
