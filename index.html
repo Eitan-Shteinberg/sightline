@@ -356,13 +356,6 @@ body:has(dialog[open]){overflow:hidden}
 .expanded .meta{flex-wrap:wrap}
 .expanded #gesture{flex:1}
 .expanded #expand{order:2}
-.launchItem{display:flex;justify-content:flex-start;gap:13px;width:100%;background:var(--cp-bg-elevated);border:1px solid var(--cp-border);padding:13px 14px;margin-top:9px;text-align:left}
-.launchItem>svg:first-child{color:var(--cp-accent);width:22px;height:22px}
-.launchItem>svg:last-child{margin-left:auto}
-.launchItem span,.launchItem small{display:block}
-.launchItem small{font-size:13px;font-weight:400;margin-top:2px}
-.launchItem.primary{background:var(--cp-accent);border-color:var(--cp-accent)}
-.launchItem.primary small,.launchItem.primary>svg{color:var(--cp-accent-fg)}
 #academy{padding:0;background:var(--cp-bg);border:0;border-radius:0;max-width:100%;width:100%;height:100dvh;max-height:100dvh;margin:0;overflow:hidden}
 #academy iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:1030px){
@@ -471,7 +464,6 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
 #modalBody .choices .option{padding:10px;gap:9px;white-space:nowrap}
 #modalBody .choices .option svg{margin-left:auto}
 #restart{width:100%;justify-content:flex-start;margin:14px 0 1px;padding-left:10px;border-top:1px solid var(--cp-border);border-radius:0;min-height:42px}
-#modalBody .launchItem small{line-height:1.32}
 .status{margin-right:8px}
 .tray{max-width:920px;margin:auto}
 #panel .legend strong{white-space:nowrap}
@@ -713,12 +705,157 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
  header .btn,header #help{padding:0 5px;font-size:12px}
  #home,#atlas{width:35px}
 }
+.landing .shell{max-width:1360px}
+.landing #atlas,.landing #score,.landing #steps,.landing #panel,.landing .foot,.landing #field .meta,
+.landing #home .homeArrow,.landing #zoomTools,.landing .contourToggle,.landing #placeName{display:none}
+.landing main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);align-items:center;gap:var(--air);padding:clamp(18px,3.6vh,42px) 0}
+.landing #view{height:clamp(315px,min(45svh,37vw),540px);touch-action:pan-y}
+.landing #view.zoomed{touch-action:none}
+#view.locked{touch-action:pan-y pinch-zoom}
+.landing .board{background:radial-gradient(ellipse at 46% 44%,var(--cp-surface),var(--cp-bg) 55%,color-mix(in srgb,var(--cp-bg) 87%,var(--cp-border-strong)))}
+.landing .plate{justify-content:flex-end}
+.landing .boardnav{align-items:center}
+.landing #north{width:41px;height:41px}
+.landing #north svg{width:35px;height:35px}
+#previewHint{display:none}
+.landing #previewHint{display:flex;gap:6px;align-items:center;color:var(--cp-text-muted);font-size:13px;background:var(--cp-panel-strong);padding:6px 9px;border-radius:10px}
+.landing .brand{cursor:default}
+.landing .brand:hover:not(:disabled){background:none}
+#welcome{padding-right:clamp(0px,2.8vw,38px)}
+#welcome h1{font-size:clamp(39px,4.5vw,66px);line-height:1.04;letter-spacing:-.052em;margin:9px 0 12px}
+#welcome h1:focus,#title:focus{outline:none}
+#dailyCopy{font-size:17px;max-width:38ch;text-wrap:pretty}
+#dailyPlay{margin:21px 0 0;min-height:52px}
+#chooseMountain{display:flex;width:100%;justify-content:flex-start;gap:9px;min-height:46px;margin-top:7px;padding-inline:12px}
+#chooseMountain small{margin-left:auto;font:13px var(--mono)}
+#continueRun{margin-top:10px;min-height:44px;width:100%;justify-content:flex-start;gap:8px;color:var(--cp-accent);font-size:14px}
+#practiceZone{border-top:1px solid var(--cp-border);padding:clamp(18px,2.9svh,32px) 0 30px;display:grid;grid-template-columns:1fr auto;gap:12px}
+#practiceZone h2{font-size:clamp(24px,2vw,30px);letter-spacing:-.04em}
+#practiceZone p{font-size:15px;margin-top:4px}
+#lessons{align-self:center;color:var(--cp-accent);min-height:44px}
+#skills{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.skill{position:relative;background:var(--cp-bg-elevated);border:1px solid var(--cp-border);border-radius:16px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:7px 8px;text-align:left;align-content:start}
+.skill>svg{align-self:center;color:var(--cp-text-muted)}
+.skill .illustration{width:82px;height:49px;stroke-width:1.6;color:var(--cp-accent);align-self:start}
+.illustration .contour{stroke:var(--cp-border-strong);opacity:.7;stroke-width:1.15}
+.illustration .solid{fill:var(--cp-accent);stroke:none}
+.illustration .cutout{fill:var(--cp-surface)}
+.skill strong,.skill span,.skill small{grid-column:1/-1}
+.skill strong{font-size:19px;letter-spacing:-.45px}
+.skill span,.skill small{font-size:14px;font-weight:400;line-height:1.32;color:var(--cp-text-muted)}
+.skill small{font-weight:600;color:var(--cp-accent);font-size:13px}
+.practicing #score{display:none}
+.practicing .step{min-height:44px}
+.practicing #steps{gap:12px}
+.practicing #steps svg{width:18px;height:18px}
+.practicing #peekRow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin-top:9px}
+.practicing .ask{margin:0;flex:1}
+.practicing .ask button{height:100%;min-height:44px}
+.practicing .practiceHelp{font-size:14px;padding:5px 8px;min-height:44px;color:var(--cp-accent)}
+.practiceRecord{font-size:14px;margin-top:10px}
+.practiceRecord strong{font-weight:600}
+.practicing #actions .secondary{min-height:44px}
+@media(min-width:901px) and (max-height:800px){
+ .landing main{padding:17px 0}
+ #practiceZone{padding:16px 0;gap:10px}
+ .skill{padding:12px 15px;gap:5px}
+ .skill .illustration{width:72px;height:42px}
+}
+@media(max-width:1030px){
+ .landing main{column-gap:26px}
+ #welcome{padding:0}
+ #skills{gap:8px}
+ .skill{padding:13px}
+}
+@media(max-width:900px){
+ .landing main{grid-template-columns:minmax(0,1.24fr) minmax(275px,1fr);gap:18px;padding:20px 0}
+ #welcome h1{font-size:37px}
+ #dailyCopy{font-size:15px}
+ #dailyPlay{margin-top:13px;min-height:46px}
+ #chooseMountain{margin-top:6px}
+ #chooseMountain small{font-size:11px}
+ #skills{grid-template-columns:1fr 1fr}
+ .skill{grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center}
+ .skill .illustration{grid-row:1/3;grid-column:1;width:64px;height:47px;align-self:center}
+ .skill strong,.skill span,.skill small{grid-column:2}
+ .skill>svg:not(.illustration){grid-column:3;grid-row:1/3}
+ .skill strong{font-size:17px}
+ .practicing #steps{gap:4px}
+ .practicing #panel #peekRow{margin-top:6px}
+}
+@media(max-width:680px){
+ .landing .shell{width:min(94%,540px)}
+ .landing main{grid-template-columns:1fr;gap:10px;padding:10px 0 15px}
+ .landing #view{height:clamp(185px,min(60vw,28svh),310px)}
+ .landing .plate{top:9px;right:9px}
+ .landing .boardnav{bottom:9px;left:9px;right:9px}
+ .landing #previewHint{font-size:12px;padding:4px 7px}
+ .landing #north{height:34px;width:34px}
+ .landing #north svg{width:30px;height:30px}
+ #welcome{display:contents}
+ #dailyIntro{grid-row:1;text-align:center}
+ #dailyIntro .kicker{justify-content:center;font-size:11px}
+ #welcome h1{font-size:clamp(30px,7.8vw,38px);margin:4px 0}
+ #dailyCopy{font-size:14px;max-width:none}
+ #dailyPlay{margin-top:0}
+ #chooseMountain,#continueRun{margin-top:5px;min-height:44px}
+ #chooseMountain small{font-size:12px}
+ #practiceZone{grid-template-columns:1fr;gap:9px;padding:13px 0 14px}
+ #practiceZone h2{font-size:22px}
+ #practiceZone p{font-size:14px;margin-top:3px}
+ #lessons{grid-row:3;justify-self:center}
+ .skill{padding:11px;grid-template-columns:auto 1fr;gap:5px 7px}
+ .skill .illustration{grid-row:1;grid-column:1;width:48px;height:31px}
+ .skill>svg:not(.illustration){display:none}
+ .skill strong{grid-row:1;grid-column:2}
+ .skill span,.skill small{grid-column:1/-1}
+ .skill span{font-size:13px}
+ .landing #home .wordmark{display:block;font-size:20px}
+ .landing #home{width:auto}
+ .practicing #steps{grid-template-columns:repeat(4,1fr);display:grid}
+ .practicing #steps .step{padding:4px;gap:4px}
+ .practicing #steps .step svg{width:15px;height:15px}
+ .practicing .ask button,.practicing .practiceHelp{font-size:13px;gap:5px;padding:5px 7px}
+}
+@media(max-width:390px){
+ .practicing #steps .step svg{display:none}
+ .practicing .ask button svg,.practicing .practiceHelp svg{display:none}
+ .practicing .ask button,.practicing .practiceHelp{font-size:12px;padding:4px}
+}
+@media(max-width:680px) and (max-height:790px){
+ .landing #view{height:clamp(154px,24svh,190px)}
+ .landing main{padding:7px 0 10px;gap:7px}
+ #practiceZone{padding:10px 0;gap:7px}
+ .skill{padding:9px;gap:4px 7px}
+ .skill .illustration{width:40px;height:28px}
+}
+@media(min-width:681px) and (max-width:900px) and (max-height:540px){
+ .landing #field{position:static}.landing #view{height:62svh}
+ .landing main{padding:10px 0}
+}
+@media(any-pointer:coarse){
+ #view{-webkit-touch-callout:none}
+ #zoomTools .ic,.board .seg button,.board .contourToggle,.nudge button,.pinInfo button,.bar.bends button{position:relative}
+ #zoomTools .ic::after,.board .seg button::after,.board .contourToggle::after,.nudge button::after,.pinInfo button::after,.bar.bends button::after{content:"";position:absolute;inset:-4px -1px}
+ #zoomTools .ic{height:38px;width:38px}
+ #field .meta .link{min-height:36px}
+ .board .seg button{min-height:32px}
+ .board .lighting button{min-height:32px}
+ .board .boardnav{align-items:center}
+ .practicing #peekRow{gap:8px}
+}
+@container (max-width:355px){
+ @media(any-pointer:coarse){
+  #zoomTools .ic{width:31px;height:36px}
+  .board .lighting{left:calc(50% - 28px)}
+ }
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body>
 <div class="shell">
 <header>
- <button class="brand" id="home" aria-label="Sightline home" title="Sightline home" aria-haspopup="dialog"><svg viewBox="0 0 48 38" aria-hidden="true"><circle cx="34" cy="10" r="7.5"/><path d="M0 34 18 4l11 18 5-8 13 20H36l-3-5-3 5H19l-5-9-5 9Zm15-12 5-3 5 4-7-12Z" fill-rule="evenodd"/></svg><span class="wordmark">Sightline</span><svg viewBox="0 0 16 16" class="homeArrow" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+ <button class="brand" id="home" aria-label="Sightline home" title="Sightline home"><svg viewBox="0 0 48 38" aria-hidden="true"><circle cx="34" cy="10" r="7.5"/><path d="M0 34 18 4l11 18 5-8 13 20H36l-3-5-3 5H19l-5-9-5 9Zm15-12 5-3 5 4-7-12Z" fill-rule="evenodd"/></svg><span class="wordmark">Sightline</span><svg viewBox="0 0 16 16" class="homeArrow" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
  <span class="tagline">Learn topography, one puzzle at a time.</span>
  <div class="controls"><div class="status" id="score" role="status"></div><button class="btn" id="atlas" aria-haspopup="dialog"></button><button class="ic" id="sound"></button><button class="btn" id="studyGuide" aria-haspopup="dialog"></button><button class="btn" id="help" title="How to play" aria-label="How to play" aria-haspopup="dialog"></button></div>
 </header>
@@ -728,7 +865,7 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
  <div class="board">
   <canvas id="view" tabindex="0" aria-label="Interactive mountain. Arrow keys rotate. M switches map. Enter places a pin, arrows move it, Shift plus arrows rotates."></canvas>
   <div class="plate"><div id="placeName"><div class="tiny" id="index"></div><div class="name" id="name"></div></div><div class="controls" id="mode"></div></div>
-  <div class="boardnav" id="nav"><button id="north" title="Face north" aria-label="Face north"><svg viewBox="0 0 44 44"><text x="22" y="11" text-anchor="middle">N</text><path d="M22 13 30 33 22 28 14 33Z"/><path d="M22 13V28L30 33Z" opacity=".55"/></svg></button><div class="controls" id="zoomTools"></div></div>
+  <div class="boardnav" id="nav"><button id="north" title="Face north" aria-label="Face north"><svg viewBox="0 0 44 44"><text x="22" y="11" text-anchor="middle">N</text><path d="M22 13 30 33 22 28 14 33Z"/><path d="M22 13V28L30 33Z" opacity=".55"/></svg></button><span id="previewHint"></span><div class="controls" id="zoomTools"></div></div>
   <div class="lighting seg" id="lighting" role="group" aria-label="Sightlines lighting" hidden></div>
   <div id="tray" class="tray" hidden></div>
  </div>
@@ -736,19 +873,28 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
 </div>
 <section id="panel">
  <div class="prompt" aria-live="polite" aria-atomic="true"><div class="promptTop"><span class="kicker" id="stage"></span><span class="tag" id="worth"></span></div>
- <h1 id="title"></h1><p id="copy"></p></div>
+ <h1 id="title" tabindex="-1"></h1><p id="copy"></p></div>
  <div id="body"></div><div id="feedback"></div><div id="peekRow"></div><div id="actions"></div>
 </section>
+<section id="welcome" hidden>
+ <div id="dailyIntro"><div class="kicker" id="dailyLabel">Today’s mountain</div><h1 tabindex="-1" id="dailyName"></h1><p id="dailyCopy"></p></div>
+ <div><button class="primary" id="dailyPlay"></button><button class="secondary" id="chooseMountain" aria-haspopup="dialog"></button><button id="continueRun" hidden></button></div>
+</section>
 </main>
+<section id="practiceZone" aria-labelledby="practiceTitle" hidden>
+ <div><h2 id="practiceTitle">Practice a skill</h2><p>One puzzle at a time on fresh, unscored terrain.</p></div>
+ <button class="link" id="lessons" aria-haspopup="dialog"></button>
+ <div id="skills"></div>
+</section>
 <div class="foot"><div class="inline" id="note"></div></div>
 </div>
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="between dialogBar"><button class="link" id="modalHome"></button><h2 id="dialogTitle"></h2><button class="ic" id="close" aria-label="Close" autofocus></button></div><div id="modalBody"></div></dialog>
-<dialog id="academy" aria-label="Field School"><iframe id="school" title="Sightline Field School"></iframe><iframe id="studyFrame" title="Sightline Study guide" hidden></iframe></dialog>
+<dialog id="academy" aria-label="Guided practice"><iframe id="school" title="Sightline guided practice"></iframe><iframe id="studyFrame" title="Sightline Study guide" hidden></iframe></dialog>
 <template id="schoolSource">&lt;!doctype html&gt;
 &lt;html lang="en"&gt;&lt;head&gt;
 &lt;meta charset="utf-8"&gt;
 &lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
-&lt;title&gt;Sightline · Field School&lt;/title&gt;
+&lt;title&gt;Sightline · Guided practice&lt;/title&gt;
 &lt;script&gt;
   (() =&gt; {
     const param = new URLSearchParams(window.location.search).get("scoutTheme");
@@ -861,6 +1007,7 @@ strong{color:var(--cp-text)}
 #below,.small,footer{font-size:14px;color:var(--cp-text-muted)}
 #below{margin-top:14px;text-align:center}
 #below button{background:none;border:none;color:var(--cp-accent);font-size:14px}
+#below button.drill{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border:1px solid var(--cp-border);background:var(--cp-surface);margin:4px 0}
 .card{background:var(--cp-bg-elevated);border-radius:14px;border:1px solid var(--cp-border);padding:14px;margin:14px 0}
 .card button{display:block;flex:1;padding:7px 8px}
 .card h3{margin:9px 0 5px}
@@ -920,14 +1067,14 @@ dialog img{width:100%;border-radius:10px;margin:12px 0}
 &lt;div class="shell"&gt;
 &lt;header&gt;
  &lt;button class="homeAction" id="home"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m3 10 9-8 9 8v11h-6v-7H9v7H3Z"/&gt;&lt;/svg&gt;Home&lt;/button&gt;
- &lt;div class="brand"&gt;Sightline&lt;span&gt;Field School&lt;/span&gt;&lt;/div&gt;
+ &lt;div class="brand"&gt;Sightline&lt;span&gt;Guided practice&lt;/span&gt;&lt;/div&gt;
  &lt;div class="schoolActions"&gt;&lt;button id="study"&gt;Study guide&lt;/button&gt;&lt;button class="gameAction" id="returnGame"&gt;Back to game&lt;/button&gt;&lt;/div&gt;
 &lt;/header&gt;
 &lt;nav id="tabs" aria-label="Practice lessons"&gt;&lt;/nav&gt;
 &lt;main&gt;
 &lt;div&gt;
 &lt;div class="board"&gt;
- &lt;canvas tabindex="0" id="view" aria-label="Training mountain. Drag or use arrow keys to rotate. The controls below offer fixed views."&gt;&lt;/canvas&gt;
+ &lt;canvas tabindex="0" id="view" aria-label="Training mountain. Drag or use arrow keys to rotate. Pinch to zoom, slide two fingers to pan. Select a view below to reset."&gt;&lt;/canvas&gt;
  &lt;div class="mascot"&gt;&lt;span class="eyebrow" id="terrainLabel"&gt;&lt;/span&gt;&lt;b id="mountain"&gt;&lt;/b&gt;&lt;/div&gt;&lt;div id="north"&gt;N&lt;span&gt;↑&lt;/span&gt;&lt;/div&gt;
  &lt;div id="where"&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -1241,6 +1388,87 @@ function text(s,x,y,size,color,mono=false,weight=650){
  ct.fillStyle=color;ct.font=`${weight} ${size}px ${mono?'Consolas, monospace':'"Segoe UI",sans-serif'}`;ct.textAlign='center';ct.textBaseline='middle';ct.fillText(s,x,y);
 }
 
+const touchScreen=matchMedia('(any-pointer: coarse)');
+function xy(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function terrainZoom(start,factor,from,to,cy){
+ zoom=clamp(start.zoom*factor,.78,3);
+ const ratio=zoom/start.zoom,limit=max(.14,(zoom-1)/2+.16);
+ // Keep the terrain under the initial midpoint beneath the moving fingers.
+ pan=start.pan.map((p,i)=&gt;{
+  const size=i?ch:cw,origin=i?cy:.5;
+  return clamp((to[i]/size-origin)-(from[i]/size-origin-p)*ratio,-limit,limit);
+ });
+}
+function bindTerrain({cy,enabled,finish,pin,tap,hover}){
+ const contacts=new Map();
+ let frame=0;
+ const pair=()=&gt;{
+  const [a,b]=contacts.values();
+  return {mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],span:max(8,Math.hypot(a[0]-b[0],a[1]-b[1]))};
+ };
+ function draw(){
+  if(!frame)frame=requestAnimationFrame(()=&gt;{frame=0;paint(true)});
+ }
+ function reset(){
+  contacts.clear();drag=null;cancelAnimationFrame(frame);frame=0;
+ }
+ function cancel(){
+  if(!drag)return;
+  drag.pin?.restore();
+  reset();finish();
+ }
+ cv.onpointerdown=e=&gt;{
+  if(!enabled()||e.button!==0||drag&amp;&amp;e.pointerType!==drag.type)return;
+  const pos=xy(e);
+  cv.setPointerCapture(e.pointerId);contacts.set(e.pointerId,pos);
+  if(contacts.size===1){
+   drag={type:e.pointerType,start:pos,pan:pan.slice(),zoom,yaw,elev,moved:false,
+    panning:e.shiftKey||flat,pin:pin?.(...pos)};
+  }else if(contacts.size===2){
+   // A pinch can begin on a draggable answer. Undo any movement by the first finger.
+   if(drag.pin){drag.pin.restore();drag.pin=null}
+   drag={type:e.pointerType,...pair(),pan:pan.slice(),zoom,multi:true};
+  }
+ };
+ cv.onpointermove=e=&gt;{
+  if(!contacts.has(e.pointerId)){
+   if(!drag&amp;&amp;e.pointerType==='mouse')hover?.(...xy(e));
+   return;
+  }
+  const pos=xy(e);contacts.set(e.pointerId,pos);
+  if(drag.multi){
+   if(contacts.size!==2)return;
+   const now=pair();
+   terrainZoom(drag,now.span/drag.span,drag.mid,now.mid,cy);
+  }else{
+   const dx=pos[0]-drag.start[0],dy=pos[1]-drag.start[1];
+   if(!drag.moved&amp;&amp;Math.hypot(dx,dy)&lt;(e.pointerType==='touch'?8:5))return;
+   drag.moved=true;
+   if(drag.pin){drag.pin.move(...pos);return}
+   if(drag.panning){
+    if(flat&amp;&amp;zoom&lt;=1)return;
+    terrainZoom(drag,1,drag.start,pos,cy);
+   }else{
+    yaw=drag.yaw-dx*.009;elev=clamp(drag.elev+dy*.006,.14,1.51);
+   }
+  }
+  draw();
+ };
+ cv.onpointerup=e=&gt;{
+  if(!contacts.delete(e.pointerId))return;
+  if(contacts.size){
+   if(contacts.size===2)Object.assign(drag,pair(),{pan:pan.slice(),zoom});
+   return; // Wait for the last finger; it must never become a tap.
+  }
+  const moved=drag.multi||drag.moved;
+  reset();
+  if(moved)finish();else tap?.(...xy(e));
+ };
+ cv.onpointercancel=cv.onlostpointercapture=e=&gt;{if(contacts.has(e.pointerId))cancel()};
+ window.addEventListener('blur',cancel);
+ return reset;
+}
+
 const css=name=&gt;getComputedStyle(document.documentElement).getPropertyValue('--cp-'+name).trim();
 const dark=document.documentElement.dataset.theme==='dark',ink=css('text'),paper=css('surface'),accent=css('accent'),fg=css('accent-fg'),amber=css('warning'),muted=css('text-muted'),neutral=css('border'),success=css('success'),danger=css('danger');
 const black=dark?paper:ink,white=dark?ink:paper;
@@ -1263,7 +1491,7 @@ const chapters=[
  {tab:'Retest',skill:'Try a new mountain without a clue',title:'Who can see the beacon here?',name:'Kestrel Rise',seed:74,spots:[[86,55],[26,55],[75,132]],start:'Orbit',type:'sight',
   prompt:'Only one tower has a clear view. Before you choose, find the ridge that blocks the other tower.'}
 ];
-let step=0,m,points,options,answer,choice,focus=0,at=.5,viewMode='Orbit',drag=null,frame=0,photoSet=[],seen=new Set();
+let step=0,m,points,options,answer,choice,focus=0,at=.5,viewMode='Orbit',drag=null,pan=[0,0],photoSet=[],seen=new Set();
 function button(place,markup,fn,active){
  const b=document.createElement('button');b.innerHTML=markup;b.onclick=fn;if(active!==undefined)b.setAttribute('aria-pressed',String(active));
  (typeof place==='string'?$(place):place).append(b);return b;
@@ -1308,7 +1536,7 @@ function init(i){
  switchView(m.start);panel();window.scrollTo(0,0);
 }
 function switchView(key){
- viewMode=key;eye=null;flat=key==='Map';contours=flat||m.type==='slope';zoom=1;
+ resetGesture();viewMode=key;eye=null;flat=key==='Map';contours=flat||m.type==='slope';zoom=1;pan=[0,0];
  yaw=key==='Side'?1.17:-.23;elev=key==='Side'?.33:.75;
  tools();paint();
 }
@@ -1316,7 +1544,9 @@ function tools(){
  $('tools').replaceChildren();
  for(const name of ['Orbit','Map','Side'])button('tools',name==='Orbit'?'3D':name==='Side'?'Side view':name,()=&gt;switchView(name),viewMode===name);
  button('tools','Contours',()=&gt;{contours=!contours;tools();paint()},contours);
- $('where').textContent=flat?'North up  ·  '+(contours?'20 m contours':'800 m wide'):'Drag sideways to rotate, up or down to tilt';
+ if(zoom!==1||pan.some(Boolean))button('tools','Reset',()=&gt;switchView(viewMode));
+ $('where').textContent=flat?(contours?'20 m contours':'North up')+(zoom&gt;1?' · Drag to pan':touchScreen.matches?' · Pinch to zoom':' · 800 m wide'):
+  touchScreen.matches?'Drag to rotate · Pinch to zoom':'Drag sideways to rotate, up or down to tilt';
  $('north').style.transform=`rotate(${flat?0:yaw}rad)`;
 }
 function camera(){
@@ -1324,7 +1554,7 @@ function camera(){
  if(eye){const [u,v]=eye;center=u;a=Math.atan2(u[0]-v[0],v[1]-u[1]);e=Math.atan2(u[2]-v[2],len(u,v));focal=min(w*.88,h*1.37)}
  const A=Math.cos(a),B=Math.sin(a),C=Math.cos(e),D=Math.sin(e);
  const scale=flat?min(w/181,h/205):min(w/228,h/(204*D+67*C+(cw&lt;520?55:32)));
- cam={A,B,C,D,center,scale,persp:!!eye,focal,mx:w*.5,my:h*(eye?.5:.53)};
+ cam={A,B,C,D,center,scale:scale*zoom,persp:!!eye,focal,mx:w*(eye?.5:.5+pan[0]),my:h*(eye?.5:.53+pan[1])};
 }
 function photo(p,q){
  const prev=[cw,ch,dpr];cw=680;ch=374;dpr=1;eye=[p,q];resolution(false);camera();raster();
@@ -1339,6 +1569,7 @@ function fit(){
 const pt=p=&gt;{const [x,y]=toPoint(p);return [x*cw/w,y*ch/h]};
 function mark(p,key,dx,dy,tone=black){
  const [x,y]=pt(p),small=cw&lt;=500,r=small?12:15;
+ if(x&lt;0||x&gt;cw||y&lt;0||y&gt;ch)return;
  const X=clamp(x+dx*(small?.73:1),r+4,cw-r-4),Y=clamp(y+dy*(small?.73:1),r+4,ch-r-4);
  if(!flat&amp;&amp;m.type!=='slope')line([x,y],pt([p[0],p[1],p[2]-H]),white,2);
  line([x,y],[X,Y],black,3);line([x,y],[X,Y],white,1.3);
@@ -1419,7 +1650,7 @@ function openPhoto(img,title){
  $('refTitle').textContent=title;$('contents').innerHTML=`&lt;img src="${img}" alt="${title}"&gt;`;showReference();
 }
 function panel(){
- tabs();$('mountain').textContent=m.name;$('terrainLabel').textContent='Field School';
+ tabs();$('mountain').textContent=m.name;$('terrainLabel').textContent='Guided practice';
  $('unit').textContent=`Lesson ${step+1} of 6   ·   ${m.tab}`;
  $('question').textContent=m.title;$('prompt').textContent=m.prompt;
  $('interaction').replaceChildren();$('below').replaceChildren();
@@ -1451,8 +1682,12 @@ function choose(i){
  $('interaction').innerHTML=`&lt;div id="notice" role="status"&gt;You chose ${abc(i)}. ${correct?'That’s right.':'Compare it with '+abc(answer)+'.'}&lt;/div&gt;&lt;div class="card"&gt;&lt;div id="switch" class="row"&gt;&lt;/div&gt;&lt;div id="detail"&gt;&lt;/div&gt;&lt;/div&gt;`;
  options.forEach((o,j)=&gt;button('switch',`Show ${abc(j)}`,()=&gt;inspect(j)));
  inspect(i);$('below').replaceChildren();
+ const skill={sight:0,camera:1,relay:2,route:3}[m.type];
  if(step&lt;chapters.length-1)button('interaction','Next: '+chapters[step+1].tab+' →',()=&gt;init(step+1)).className='main';
- else button('interaction','Back to game →',()=&gt;go('game')).className='main';
+ if(skill!==undefined){
+  const end=step===chapters.length-1;
+  button(end?'interaction':'below','Practice '+['Towers','Camera','Relay','Route'][skill]+' →',()=&gt;go(skill)).className=end?'main':'drill';
+ }
  button('below','Repeat lesson',()=&gt;init(step));
  if(m.type==='sight')button('below','Look through this tower',()=&gt;{const o=options[focus];openPhoto(photo(o.a,o.b),'Tower '+abc(focus)+(o.q.clear?' · Beacon visible':' · Beacon hidden'));paint()});
  if(innerWidth&lt;=760)window.scrollTo(0,0);
@@ -1482,17 +1717,21 @@ $('reference').onclick=e=&gt;{
  const b=e.target.getBoundingClientRect();
  if(e.clientX&lt;b.left||e.clientX&gt;b.right||e.clientY&lt;b.top||e.clientY&gt;b.bottom)dismiss();
 };
-window.addEventListener('sightline-school',()=&gt;{
+window.addEventListener('sightline-school',e=&gt;{
+ $('home').hidden=$('guideHome').hidden=e.detail.home;
+ $('returnGame').textContent=$('guideGame').textContent=e.detail.back;
+ if(Number.isInteger(e.detail.example)&amp;&amp;step!==e.detail.example)init(e.detail.example);
  $('home').focus({preventScroll:true});
  fit();section();
 });
 document.addEventListener('keydown',e=&gt;{
  if(e.key==='Escape'&amp;&amp;!$('reference').open){e.preventDefault();go('game')}
 });
-function turn(a,e){viewMode='Orbit';flat=false;yaw=a;elev=clamp(e,.18,1.43);tools();if(!frame)frame=requestAnimationFrame(()=&gt;{frame=0;paint(!!drag)})}
-cv.onpointerdown=e=&gt;{if(e.button||drag)return;cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:flat?0:yaw,e:flat?1.35:elev,id:e.pointerId}};
-cv.onpointermove=e=&gt;{if(!drag||drag.id!==e.pointerId)return;turn(drag.a-(e.clientX-drag.x)*.009,drag.e+(e.clientY-drag.y)*.007)};
-cv.onpointerup=cv.onpointercancel=()=&gt;{drag=null;paint()};
+function turn(a,e){viewMode='Orbit';flat=false;yaw=a;elev=clamp(e,.18,1.43);tools();paint()}
+const resetGesture=bindTerrain({cy:.53,enabled:()=&gt;!eye,finish(){
+ if(!flat&amp;&amp;viewMode==='Side'&amp;&amp;(yaw!==1.17||elev!==.33))viewMode='Orbit';
+ tools();paint();
+}});
 cv.onkeydown=e=&gt;{if(!e.key.startsWith('Arrow'))return;e.preventDefault();turn(yaw+.17*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),elev+.12*((e.key==='ArrowUp')-(e.key==='ArrowDown')))};
 $('study').onclick=()=&gt;go('study');$('restart').onclick=()=&gt;{seen.clear();init(0)};$('exit').onclick=dismiss;
 new ResizeObserver(()=&gt;{fit();section()}).observe(cv);fit();init(0);
@@ -1725,7 +1964,7 @@ input{min-width:36px;margin:0;flex:1;height:38px}
 &lt;div class="shell"&gt;
 &lt;header&gt;
  &lt;div class="row"&gt;&lt;button id="home" aria-label="Home" title="Home"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m3 10 9-8 9 8v11h-6v-7H9v7H3Z"/&gt;&lt;/svg&gt;&lt;span&gt;Home&lt;/span&gt;&lt;/button&gt;&lt;strong&gt;Study guide&lt;/strong&gt;&lt;/div&gt;
- &lt;div class="row"&gt;&lt;button id="practice" title="Practice in Field School"&gt;&lt;span&gt;Field School&lt;/span&gt;&lt;span&gt;Practice&lt;/span&gt;&lt;/button&gt;&lt;button id="guideGame"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M20 12H4m7-7-7 7 7 7"/&gt;&lt;/svg&gt;Back to game&lt;/button&gt;&lt;/div&gt;
+ &lt;div class="row"&gt;&lt;button id="practice" title="Guided practice"&gt;&lt;span&gt;Guided practice&lt;/span&gt;&lt;span&gt;Practice&lt;/span&gt;&lt;/button&gt;&lt;button id="guideGame"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M20 12H4m7-7-7 7 7 7"/&gt;&lt;/svg&gt;&lt;span&gt;Back to game&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
 &lt;/header&gt;
 &lt;nav id="topics" aria-label="Map reading topics"&gt;&lt;/nav&gt;
 &lt;main&gt;
@@ -2374,7 +2613,7 @@ function start(i){
  $('heading').textContent=item.title;$('idea').innerHTML=item.idea;$('place').textContent=item.place;
  choices.forEach((b,j)=&gt;b.textContent=item.choices[j]);
  $('prev').hidden=!step;
- $('next').firstElementChild.textContent=step===topics.length-1?'Try Field School':'Next: '+topics[step+1].name;
+ $('next').firstElementChild.textContent=step===topics.length-1?'Guided practice':'Next: '+topics[step+1].name;
  $('perspective').hidden=$('north').hidden=step===4;
  cv.classList.toggle('dial',step===4);
  $('example').classList.toggle('crossing',step===5);$('section').hidden=step!==5;
@@ -2409,7 +2648,11 @@ $('next').onclick=()=&gt;step+1===topics.length?go('practice'):start(step+1);
 $('prev').onclick=()=&gt;start(step-1);
 $('home').onclick=()=&gt;go('home');$('practice').onclick=()=&gt;go('practice');$('guideGame').onclick=()=&gt;go('game');
 document.addEventListener('keydown',e=&gt;{if(e.key==='Escape'){e.preventDefault();go('game')}});
-window.addEventListener('sightline-school',()=&gt;{fit();$('heading').focus({preventScroll:true})});
+window.addEventListener('sightline-school',e=&gt;{
+ $('home').hidden=e.detail.home;
+ $('guideGame').lastElementChild.textContent=e.detail.back;
+ fit();$('heading').focus({preventScroll:true});
+});
 start(0);new ResizeObserver(fit).observe(cv);
 })();
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
@@ -2702,10 +2945,182 @@ function raster(){
  stoneBase();trees();gc.putImageData(tex,0,0)
 }
 
+const touchScreen=matchMedia('(any-pointer: coarse)');
+function xy(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function terrainZoom(start,factor,from,to,cy){
+ zoom=clamp(start.zoom*factor,.78,3);
+ const ratio=zoom/start.zoom,limit=max(.14,(zoom-1)/2+.16);
+ // Keep the terrain under the initial midpoint beneath the moving fingers.
+ pan=start.pan.map((p,i)=>{
+  const size=i?ch:cw,origin=i?cy:.5;
+  return clamp((to[i]/size-origin)-(from[i]/size-origin-p)*ratio,-limit,limit);
+ });
+}
+function bindTerrain({cy,enabled,finish,pin,tap,hover}){
+ const contacts=new Map();
+ let frame=0;
+ const pair=()=>{
+  const [a,b]=contacts.values();
+  return {mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],span:max(8,Math.hypot(a[0]-b[0],a[1]-b[1]))};
+ };
+ function draw(){
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint(true)});
+ }
+ function reset(){
+  contacts.clear();drag=null;cancelAnimationFrame(frame);frame=0;
+ }
+ function cancel(){
+  if(!drag)return;
+  drag.pin?.restore();
+  reset();finish();
+ }
+ cv.onpointerdown=e=>{
+  if(!enabled()||e.button!==0||drag&&e.pointerType!==drag.type)return;
+  const pos=xy(e);
+  cv.setPointerCapture(e.pointerId);contacts.set(e.pointerId,pos);
+  if(contacts.size===1){
+   drag={type:e.pointerType,start:pos,pan:pan.slice(),zoom,yaw,elev,moved:false,
+    panning:e.shiftKey||flat,pin:pin?.(...pos)};
+  }else if(contacts.size===2){
+   // A pinch can begin on a draggable answer. Undo any movement by the first finger.
+   if(drag.pin){drag.pin.restore();drag.pin=null}
+   drag={type:e.pointerType,...pair(),pan:pan.slice(),zoom,multi:true};
+  }
+ };
+ cv.onpointermove=e=>{
+  if(!contacts.has(e.pointerId)){
+   if(!drag&&e.pointerType==='mouse')hover?.(...xy(e));
+   return;
+  }
+  const pos=xy(e);contacts.set(e.pointerId,pos);
+  if(drag.multi){
+   if(contacts.size!==2)return;
+   const now=pair();
+   terrainZoom(drag,now.span/drag.span,drag.mid,now.mid,cy);
+  }else{
+   const dx=pos[0]-drag.start[0],dy=pos[1]-drag.start[1];
+   if(!drag.moved&&Math.hypot(dx,dy)<(e.pointerType==='touch'?8:5))return;
+   drag.moved=true;
+   if(drag.pin){drag.pin.move(...pos);return}
+   if(drag.panning){
+    if(flat&&zoom<=1)return;
+    terrainZoom(drag,1,drag.start,pos,cy);
+   }else{
+    yaw=drag.yaw-dx*.009;elev=clamp(drag.elev+dy*.006,.14,1.51);
+   }
+  }
+  draw();
+ };
+ cv.onpointerup=e=>{
+  if(!contacts.delete(e.pointerId))return;
+  if(contacts.size){
+   if(contacts.size===2)Object.assign(drag,pair(),{pan:pan.slice(),zoom});
+   return; // Wait for the last finger; it must never become a tap.
+  }
+  const moved=drag.multi||drag.moved;
+  reset();
+  if(moved)finish();else tap?.(...xy(e));
+ };
+ cv.onpointercancel=cv.onlostpointercapture=e=>{if(contacts.has(e.pointerId))cancel()};
+ window.addEventListener('blur',cancel);
+ return reset;
+}
+
+// Each skill owns a disjoint sequence of seeds, separate from the scored and guided mountains.
+function practiceLevel(kind,number){
+ for(let trial=0;trial<12;trial++){
+  const seed=10000+((number-1)*12+trial)*4+kind;
+  const terrain=mountain(seed),rand=random(seed+7329);
+  const coordinate=()=>12+2*Math.floor(rand()*69);
+  const pool=Array.from({length:88},()=>terrain.post([coordinate(),coordinate()]));
+  const pack=(points,extra={})=>({seed,pts:points.map(p=>p.slice(0,2)),...extra});
+  const separated=(p,others,space=29)=>others.every(q=>len(p,q)>=space);
+  const visible=(a,b)=>terrain.sight(a,b).gap>.45;
+  for(const origin of pool.slice(0,24)){
+   const others=pool.filter(p=>len(origin,p)>34);
+   const clear=others.filter(p=>visible(origin,p));
+   if(kind===0){
+    const blocked=others.filter(p=>terrain.sight(origin,p).gap<-.45);
+    const goal=2+Math.floor(rand()*3),points=[];
+    for(const p of clear)if(points.length<goal&&separated(p,points))points.push(p);
+    if(points.length!==goal)continue;
+    for(const p of blocked)if(points.length<6&&separated(p,points))points.push(p);
+    if(points.length!==6||!points.some(p=>abs(terrain.sight(origin,p).gap)<2.5))continue;
+    for(let j=5;j>0;j--){
+     const k=Math.floor(rand()*(j+1));[points[j],points[k]]=[points[k],points[j]];
+    }
+    return pack([origin,...points]);
+   }
+   if(kind===1){
+    if(origin[0]===80||origin[1]===80||len(origin,[80,80])<20)continue;
+    for(const a of clear)for(const b of clear){
+     const angle=abs(delta(bearing(origin,a),bearing(origin,b)));
+     if(angle>50&&angle<130&&len(a,b)>45&&min(len(origin,a),len(origin,b))>44){
+      return pack([origin,a,b],{view:origin.slice(0,2),pair:[1,2]});
+     }
+    }
+   }
+   if(kind===2){
+    const targets=[];
+    for(const p of clear)if(targets.length<3&&separated(p,targets,39))targets.push(p);
+    if(targets.length<3)continue;
+    const watch=others.find(p=>separated(p,targets,39)&&terrain.sight(origin,p).gap<-1);
+    if(!watch)continue;
+    const works=p=>targets.every(q=>terrain.sight(p,q).clear)&&!terrain.sight(p,watch).clear;
+    if(works(terrain.post([80,80]))||[...targets,watch].some(works))continue;
+    // Require room to place a pin, but reject a relay that works on most of the peaks.
+    if(![[2,0],[-2,0],[0,2],[0,-2]].some(([x,y])=>works(terrain.post([origin[0]+x,origin[1]+y]))))continue;
+    if(pool.filter(works).length>3)continue;
+    let hits=0;
+    for(let x=4;x<n&&hits<=13;x+=8)for(let y=4;y<n;y+=8){
+     if(works(terrain.post([x,y])))hits++;
+    }
+    if(hits>13)continue;
+    return pack([...targets,watch],{relay:[0,1,2,3],guide:origin.slice(0,2)});
+   }
+   if(kind===3){
+    // A path via a visible bend must work at the same one-metre resolution as the game.
+    const check=(a,b,spacing)=>{
+     const count=Math.ceil(dist(a,b)/spacing);
+     for(let i=1;i<count;i++){
+      if(!terrain.sight(terrain.post(vec(a,b,i/count)),origin).clear)return false;
+     }
+     return true;
+    };
+    const candidates=clear.slice(0,28);
+    for(const bend of candidates.slice(0,10)){
+     const ends=candidates.filter(p=>len(p,bend)>19&&check(bend,p,20));
+     for(let i=0;i<ends.length;i++)for(const b of ends.slice(i+1)){
+      const a=ends[i],direct=dist(a,b),length=dist(a,bend)+dist(bend,b);
+      if(direct<290||length<direct+16||length>direct*1.48)continue;
+      if(![.25,.375,.5,.625,.75].some(t=>terrain.sight(terrain.post(vec(a,b,t)),origin).gap<-1))continue;
+      if(check(a,bend,1)&&check(bend,b,1)){
+       return pack([origin,a,b],{ends:[1,2],bends:[bend.slice(0,2)],limit:Math.ceil(length*1.12/10)*10});
+      }
+     }
+    }
+   }
+  }
+ }
+ return null;
+}
+
 const names=['Needle Pass','Alder Basin','Crow Ridge','High Tarn','Mica Divide','Slate Valley','Red Spires','Elk Saddle','The Narrows','Juniper Gap','Owl Hollow','North Fork','Granite Run','Broken Crown','Twin Horns','Wildflower Pass','West Cirque','Long Shadow','Copper Fell','Split Peak','Timberline','Ghost Ridge','The Ramparts','Cloud Rest'];
 const stages=['Towers','Camera','Relay','Route'];
+const skills=['Spot the towers that see the beacon.','Find where two photos were taken.','Reach three targets and hide from a fourth.','Keep the beacon in sight along a path.'];
+const skillIcons=['towers','camera','relay','route'];
+const illustrations=[
+ '<path d="M11 44 20 13l9 31M15 32h10M18 22h5M57 43l6-20 6 20m-9-8h7M9 44h23m23-1h17"/><path d="m21 11 25 8 16 3" stroke-dasharray="3 4"/><circle class="solid" cx="20" cy="10" r="3"/><circle class="solid" cx="63" cy="22" r="3"/><circle class="cutout" cx="45" cy="18" r="5"/>',
+ '<path class="cutout" d="M20 14h9l4-6h16l4 6h9q5 0 5 5v19q0 5-5 5H20q-5 0-5-5V19q0-5 5-5Z"/><circle cx="41" cy="28" r="11"/><path d="m31 32 8-9 5 6 3-3 4 6"/><circle class="solid" cx="59" cy="20" r="2.5"/>',
+ '<path d="M12 14 39 31 63 11M39 31l-9 14h18L39 31Z"/><path d="m44 33 24 6" stroke-dasharray="3 4"/><circle class="solid" cx="12" cy="14" r="4"/><circle class="solid" cx="63" cy="11" r="4"/><circle class="cutout" cx="39" cy="31" r="5"/><path d="m65 35 8 8m-8 0 8-8M31 23a11 11 0 0 1 16 0M27 19a16 16 0 0 1 24 0"/>',
+ '<path d="M10 40 27 15 52 33 72 10" stroke-width="3"/><circle class="solid" cx="10" cy="40" r="4"/><circle class="cutout" cx="27" cy="15" r="4"/><circle class="cutout" cx="52" cy="33" r="4"/><path class="solid" d="M72 4 78 10 72 16 66 10Z"/>'
+];
 const letters='◆ABCDEF',ids=[1,2,3,4,5,6],levelKey='sightline-alpine-03';
 const icons={
+ towers:'<path d="m5 21 7-14 7 14M8 16h8M4 21h16M5 8a7 7 0 0 1 14 0"/><circle cx="12" cy="6" r="2"/>',
+ camera:'<path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/>',
+ relay:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="15" r="3"/><path d="m6 8 4 5m8-5-4 5m-2 5v3"/>',
+ route:'<path d="M4 17 9 5l6 13 5-11"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="5" r="2"/>',
  home:'<path d="m3 10 9-8 9 8v11h-6v-7H9v7H3Z"/>',
  book:'<path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/>',
  day:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/>',
@@ -2753,37 +3168,70 @@ function primary(text,fn,disabled=false,k='arrow'){btn('actions','primary',text+
 function sub(text,fn,k){return btn('actions','secondary',(k?icon(k):'')+text,fn)}
 function pop(title,big=false){
  $('dialogTitle').textContent=title;$('modalBody').replaceChildren();$('modal').className=big?'large':'';
- $('modalHome').hidden=false;
+ $('modalHome').hidden=landing;
  if(!$('modal').open)$('modal').showModal();
  $('modalBody').scrollTop=0;return $('modalBody');
 }
 function close(){ $('modal').close() }
-function home(){
- if(expanded)focusMode();
- if(eye||animating){leaveEye();refresh()}
- updateScore();
- window.scrollTo(0,0);
- const e=pop('Sightline home');
- $('modalHome').hidden=true;
- const step=record.length;
- const action=(symbol,title,detail,run,primary=false)=>{
-  return btn(e,'launchItem'+(primary?' primary':''),icon(symbol)+`<span>${title}<small>${detail}</small></span>`+icon('arrow'),run);
- };
- action('play',step===4?'View results':'Resume game',`${names[range]} · ${stages[step]||'All four puzzles complete'}`,returnToGame,true);
- if(step>0&&archive[0]){
-  action('back','Review Towers',`See your first answer on ${names[range]}. Your score stays the same.`,()=>{
-   close();if(phase!==0)navigate(0);else refresh(true);
-  });
- }
- action('mountain','Choose mountain','Pick up where you left off or try another mountain.',atlas);
- action('book','Study guide','Learn to read a map by tilting hills and tracing contours.',()=>openSchool('study'));
- action('flag','Field School','Practice the puzzles on six mountains without scoring.',()=>openSchool('resume'));
- action('help','How to play','Check the rules, controls and scoring.',guide);
- btn(e,'link',icon('reset')+'Restart this mountain',restartMountain).id='restart';
- $('close').focus({preventScroll:true});
+let landing=true,practice=null,rollover,routing=false;
+const today=()=>Math.floor(Date.now()/86400000)%maps.length;
+const scoredLink=i=>'#mountain-'+pad(i+1);
+const practiceLink=i=>'#practice-'+stages[i].toLowerCase();
+function setPage(hash){
+ if(routing||location.hash===hash)return;
+ const method=location.hash||!hash?'replaceState':'pushState';
+ window.history[method](null,'',location.href.split('#')[0]+hash);
 }
+function mode(atHome,round=null){
+ clearTimeout(rollover);close();leaveEye();
+ if(expanded)focusMode();
+ landing=atHome;practice=round;resetGesture();
+ document.body.classList.toggle('landing',landing);
+ document.body.classList.toggle('practicing',!!practice);
+ $('practiceZone').hidden=$('welcome').hidden=!landing;
+ $('steps').setAttribute('aria-label',practice?'Change practice skill':'Mountain challenges');
+ $('home').setAttribute('aria-current',landing?'page':'false');
+ window.scrollTo(0,0);
+}
+function home(){
+ if(!landing)updateScore();
+ mode(true);setPage('');
+ $('panel').classList.remove('cameraTask','revealed');
+ delete $('panel').dataset.puzzle;
+ const daily=today(),saved=db['r'+daily],run=saved?.run,done=run?.phase===4;
+ const count=maps.filter((_,i)=>db['r'+i]?.best!==undefined).length;
+ $('dailyLabel').innerHTML=icon('flag')+'Today’s mountain';
+ $('dailyName').textContent=names[daily];
+ $('dailyCopy').textContent=done?`Completed · ${total(run.record)} / 1,000 points. Best: ${saved.best}.`:
+  run?`Puzzle ${run.phase+1} of 4 · ${run.phase?pts(total(run.record))+' earned so far':'Towers'}`:'Four linked puzzles. Up to 1,000 points.';
+ act('dailyPlay',(done?'View results':run?'Resume '+stages[run.phase]:'Play today’s mountain')+icon('arrow'),()=>launch(daily,true));
+ act('chooseMountain',icon('mountain')+`Choose a mountain <small>${count} / ${maps.length} done</small>`,atlas);
+ const last=db.last,other=db['r'+last]?.run;
+ $('continueRun').hidden=last===daily||!other||!names[last];
+ if(!$('continueRun').hidden){
+  act('continueRun',icon('back')+(other.phase===4?'Results: '+names[last]:'Continue '+names[last]+' · '+stages[other.phase]),()=>launch(last,true));
+ }
+ act('lessons',icon('book')+'Guided practice'+icon('arrow'),()=>openSchool('resume'));
+ $('skills').replaceChildren();
+ stages.forEach((name,i)=>{
+  const art=`<svg class="illustration" viewBox="0 0 82 50" aria-hidden="true"><g class="contour"><path d="M1 35Q15 32 21 15T48 6Q63 24 81 20"/><path d="M2 41Q20 38 26 19T46 13Q59 29 81 26"/><path d="M7 47Q24 42 31 23T44 20Q56 35 79 32"/></g>${illustrations[i]}</svg>`;
+  const round=practiceBook[i];
+  const caption=round?`<small>${round.run.settled?'View result':'Resume'} · Round ${round.number}</small>`:'';
+  btn('skills','skill',art+icon('arrow')+`<strong>${name}</strong><span>${skills[i]}</span>`+caption,()=>playSkill(i)).dataset.skill=name;
+ });
+ loadTerrain(daily,maps[daily]);record=[];archive=[];phase=0;initRound();
+ yaw=-.43;elev=.58;contours=false;tools();fit();
+ $('dailyName').focus({preventScroll:true});
+ rollover=setTimeout(refreshDay,86400000-Date.now()%86400000+100);
+}
+function refreshDay(){
+ if(landing&&range!==today()&&!academy.open&&!$('modal').open)home();
+}
+$('modal').addEventListener('close',refreshDay);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDay()});
 function returnToGame(){
  close();
+ if(landing){refreshDay();$('dailyPlay').focus({preventScroll:true});return}
  if(reviewing())navigate(record.length);
  else if(eye||animating){leaveEye();refresh()}
  window.scrollTo(0,0);
@@ -2791,20 +3239,21 @@ function returnToGame(){
 }
 const academy=$('academy'),school=$('school'),studyFrame=$('studyFrame');
 const studying=()=>academy.open&&!studyFrame.hidden;
-function openSchool(where){
+function openSchool(where,example){
  close();
  if(expanded)focusMode();
  if(eye||animating){leaveEye();refresh()}
  updateScore();
  const study=where==='study',frame=study?studyFrame:school;
- if(study&&location.hash!=='#study-guide'&&location.protocol!=='file:'){
-  window.history.pushState({study:true},'','#study-guide');
+ if(study&&location.hash!=='#study-guide'){
+  window.history.pushState({study:true,base:location.hash},'','#study-guide');
  }
  school.hidden=study;studyFrame.hidden=!study;
- academy.setAttribute('aria-label',study?'Study guide':'Field School');
+ academy.setAttribute('aria-label',study?'Study guide':'Guided practice');
  if(!academy.open)academy.showModal();
  const show=()=>{
-  if(!frame.hidden&&academy.open)frame.contentWindow.dispatchEvent(new CustomEvent('sightline-school'));
+  const detail={example,home:landing,back:landing?'Back to home':practice?'Back to practice':'Back to game'};
+  if(!frame.hidden&&academy.open)frame.contentWindow.dispatchEvent(new CustomEvent('sightline-school',{detail}));
  };
  if(frame.hasAttribute('srcdoc'))show();
  else{
@@ -2813,13 +3262,11 @@ function openSchool(where){
  }
 }
 function leaveSchool(destination){
- if(studying()&&location.hash==='#study-guide'){
-  if(window.history.state?.study)window.history.back();
-  else window.history.replaceState(null,'',location.href.split('#')[0]);
- }
+ if(studying()&&location.hash==='#study-guide')setPage(window.history.state?.base||'');
  if(destination==='practice'){openSchool('resume');return}
  academy.close();
- if(destination==='home')home();
+ if(Number.isInteger(destination))playSkill(destination);
+ else if(destination==='home')home();
  else returnToGame();
 }
 school.addEventListener('sightline-navigate',e=>{
@@ -2828,10 +3275,20 @@ school.addEventListener('sightline-navigate',e=>{
 });
 studyFrame.addEventListener('sightline-navigate',e=>leaveSchool(e.detail));
 academy.addEventListener('cancel',e=>{e.preventDefault();leaveSchool('game')});
-window.addEventListener('hashchange',()=>{
- if(location.hash==='#study-guide')openSchool('study');
- else if(studying())leaveSchool('game');
-});
+function routePage(){
+ const study=location.hash==='#study-guide',hash=study?window.history.state?.base||'':location.hash;
+ if(academy.open)academy.close();
+ const mountainIndex=maps.findIndex((_,i)=>hash===scoredLink(i));
+ const skill=stages.findIndex((_,i)=>hash===practiceLink(i));
+ routing=true;
+ try{
+  if(mountainIndex>=0)launch(mountainIndex,true);
+  else if(skill>=0)playSkill(skill);
+  else home();
+ }finally{routing=false}
+ if(study)openSchool('study');
+}
+window.addEventListener('hashchange',routePage);
 $('home').onclick=home;
 act('modalHome',icon('home')+'Home',home);
 act('focusHome',icon('home')+'Home',home);
@@ -2851,12 +3308,16 @@ const bearing=(p,q)=>(Math.atan2(q[0]-p[0],q[1]-p[1])/rad+360)%360;
 const delta=(a,b)=>(a-b+540)%360-180;
 const bearingLabel=x=>String(Math.round(x)%360).padStart(3,'0')+'°';
 const dot=(t,c='')=>`<span class="disc ${c}">${t}</span>`;
-let audio,enabled=false,storageOK=true,db={};
-try{db=JSON.parse(localStorage.getItem(levelKey)||'{}')||{};enabled=!!db.sound}
+const practiceKey='sightline-practice-01';
+let audio,enabled=false,storageOK=true,db={},practiceBook={};
+try{
+ db=JSON.parse(localStorage.getItem(levelKey)||'{}')||{};enabled=!!db.sound;
+ practiceBook=JSON.parse(localStorage.getItem(practiceKey)||'{}')||{};
+}
 catch{storageOK=false;note('This browser can’t save progress. Keep this tab open to continue.')}
-function save(){
+function save(key=levelKey,data=db){
  if(!storageOK)return;
- try{localStorage.setItem(levelKey,JSON.stringify(db))}
+ try{localStorage.setItem(key,JSON.stringify(data))}
  catch{storageOK=false;note('Couldn’t save your progress. Keep this tab open to continue.')}
 }
 function chime(type=0){
@@ -2875,26 +3336,26 @@ function audioButton(){
 function toggleSound(){enabled=!enabled;db.sound=enabled;save();audioButton();chime(1)}
 let level,phase=0,selected=[],pins=[],which=0,history=[],record=[],result=null,aidUsed=false,photos=[],photo=0;
 let aim,headings,viewing=null,transition=0,progress=1,animating=false,expanded=false,pan=[0,0],drag=null;
-let comparison=null,compareT=1,trace=null,showGuide=false,layoutFrame=0,lastKey=false,relayGrid,scout=0,occupied=[];
+let comparison=null,compareT=1,trace=null,showGuide=false,lastKey=false,relayGrid,scout=0,occupied=[];
 let archive=[],live=null,hiddenMarks=[];
 const reviewing=()=>phase<record.length;
 const contourPrefs=db.contours??={terrain:false,map:true};
 function setView(on){
- flat=on;contours=flat?contourPrefs.map:contourPrefs.terrain;
+ flat=on;contours=landing?on:flat?contourPrefs.map:contourPrefs.terrain;
 }
 function toggleContours(){
  contours=!contours;contourPrefs[flat?'map':'terrain']=contours;save();tools();paint();
 }
 const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const baseTheme=document.documentElement.dataset.theme;
-const night=()=>phase===0&&db.night===true;
+const night=()=>!landing&&phase===0&&db.night===true;
 const nightSky=document.createElement('canvas'),spill=document.createElement('canvas');
 let pulseFrame=0,lastPulse=0,beamStops=null,beamPaths=[],nightBackdrop=null;
 function lighting(){
  const on=night(),el=$('lighting');
  document.documentElement.dataset.theme=on?'dark':baseTheme;
  document.documentElement.classList.toggle('night',on);
- el.hidden=phase!==0;
+ el.hidden=landing||phase!==0;
  for(const b of el.children)b.setAttribute('aria-pressed',String(b.dataset.light===(on?'night':'day')));
  cancelAnimationFrame(pulseFrame);pulseFrame=0;
  if(on&&motion()&&!document.hidden)pulseFrame=requestAnimationFrame(lightFrame);
@@ -2927,14 +3388,35 @@ function animate(ms,draw,done){
  };
  transition=requestAnimationFrame(step);
 }
-function launch(i,resume=false){
- stopMotion();close();range=i;level=maps[i];g=mountain(level.seed);sites=level.pts.map(g.post);land();relayGrid=null;beamStops=null;
- aim=g.post(level.view);headings=level.pair.map(id=>Math.round(bearing(aim,sites[id])/30)*30%360);
+function loadTerrain(i,data){
+ range=i;level=data;g=mountain(level.seed);sites=level.pts.map(g.post);land();relayGrid=null;beamStops=null;
+ aim=level.view?g.post(level.view):null;headings=level.pair?.map(id=>Math.round(bearing(aim,sites[id])/30)*30%360);
  photos=[];live=null;
+}
+function launch(i,resume=false){
+ mode(false);setPage(scoredLink(i));loadTerrain(i,maps[i]);
  const run=resume?db['r'+i]?.run:null;
  record=run?.record||[];archive=run?.archive||[];
  loadRound(run?.phase??0,run);
- refresh(true);
+ refresh(true);fit();$('title').focus({preventScroll:true});
+}
+function playSkill(kind,next=false){
+ let round=practiceBook[kind];
+ if(next||!round){
+  const number=(round?.number||0)+1;
+  const data=practiceLevel(kind,number);
+  if(!data){
+   const el=pop('Couldn’t build a practice puzzle');
+   add(el,'','No suitable terrain was found. Your progress is unchanged.','p');
+   btn(el,'primary','Choose another skill',home);return;
+  }
+  round={number,level:data,recent:round?.recent||[]};
+ }
+ mode(false,round);setPage(practiceLink(kind));
+ practiceBook[kind]=round;
+ loadTerrain(round.level.seed,round.level);
+ archive=[];record=[];loadRound(kind,round.run);
+ refresh(true);fit();$('title').focus({preventScroll:true});
 }
 function snapshot(){
  return {phase,selected,pins,which,aidUsed,showGuide,scout,photo,settled:!!result,
@@ -2967,6 +3449,7 @@ function camera(){
  let yaw1=yaw,e=elev,center=[80,80,11],persp=!!eye;
  const compact=cw<620;
  let focal=0,scale=min(w/(compact?209:216),h/(187*Math.sin(e)+65*Math.cos(e)+(compact?40:22)))*zoom;
+ if(landing)scale=min(w/217,h/(202*Math.sin(e)+55*Math.cos(e)+11))*zoom;
  if(flat&&!eye){e=pi/2;yaw1=0;scale=min(w/176,h/(compact?206:192))*zoom;center=[80,80,0]}
  if(eye){
   const [u,v]=eye;center=u;yaw1=Math.atan2(u[0]-v[0],v[1]-u[1]);e=Math.atan2(u[2]-v[2],len(u,v));
@@ -3218,6 +3701,7 @@ function compose(pulseOnly=false){
   return;
  }
  $('north').firstElementChild.style.transform=`rotate(${flat?0:yaw}rad)`;
+ if(landing)return;
  const sx=cam.scale*cw/w,bar=[200,100,50,25].find(m=>m/5*sx<cw*.18)||20,L=bar/5*sx;
  const left=cw<570?59:81,base=ch-(cw<570?19:28);
  if(phase!==0||cw>=560){
@@ -3429,7 +3913,12 @@ function scoreNow(){
  return result?.score||0;
 }
 function updateScore(){
- if(reviewing())return;
+ if(landing||reviewing())return;
+ if(practice){
+  practice.run=snapshot();
+  save(practiceKey,practiceBook);
+  return;
+ }
  $('score').innerHTML=icon('trophy')+`<span>${total(record)+scoreNow()} <small>/ 1,000</small></span>`;
  $('score').setAttribute('aria-label',`Mountain score: ${total(record)+scoreNow()} of 1,000 points`);
  const v=db['r'+range]??={};
@@ -3458,6 +3947,13 @@ function navigate(i){
 }
 function steps(){
  const nav=$('steps');nav.replaceChildren();
+ if(practice){
+  stages.forEach((name,i)=>{
+   const b=btn(nav,'step',icon(skillIcons[i])+`<span>${name}</span>`,()=>{if(i!==phase)playSkill(i)},'Practice '+name);
+   if(i===phase)b.setAttribute('aria-current','step');
+  });
+  return;
+ }
  const items=record.length===4?[...stages,'Results']:stages;
  items.forEach((name,i)=>{
   if(i)add(nav,'join','');
@@ -3476,6 +3972,11 @@ function reveal(){
  if(phase===0&&!selected.length)return;
  if(eye)leaveEye();
  result=attempt({pins:pins.slice(),index:history.length,aid:aidUsed,guide:showGuide});
+ if(practice&&!history.length&&!result.aid&&!result.guide){
+  const metric=phase===0?`${6-result.misses.length}/6`:phase===1?meters(result.error):
+   phase===2?`${result.good.filter(Boolean).length}/4`:`${result.trail.percent}%`;
+  practice.recent=[...practice.recent,metric].slice(-5);
+ }
  history.push(result);chime();replay();
 }
 function replay(){
@@ -3491,6 +3992,7 @@ function finishReveal(){
  progress=1;refresh();chime(result.win?1:2);
 }
 function advance(){
+ if(practice){playSkill(phase,true);return}
  if(reviewing()||phase===4)return;
  const entry=snapshot();
  if(phase===3&&history.length){
@@ -3505,7 +4007,10 @@ function advance(){
  if(phase===4)chime(3);
 }
 function retry(){
- leaveEye();result=null;trace=null;showGuide=false;refresh(true);
+ leaveEye();result=null;trace=null;showGuide=false;
+ if(practice&&phase===0)selected=[];
+ if(practice&&phase===1)pins=[];
+ refresh(true);
 }
 function demo(){
  if(phase===3&&history.some(h=>h.win&&!h.guide))return;
@@ -3565,7 +4070,8 @@ function hint(){
  const el=pop(['Pick a tower','Camera hint','Relay hint','Route hint'][phase]);
  const benefit=['You can reopen this tower’s view for free.','See which quarter of the map contains the camera and how high it is.','See a 100 m square that contains a working site.','See a 100 m square for the first bend of a working route.'][phase];
  const cost=before===after?`Your maximum stays at ${pts(after)}.`:`This lowers the maximum ${phase===3?'for future attempts':'for this puzzle'} from ${before} to ${pts(after)}.`;
- add(el,'',phase===0?`Choose one tower to look from. Your maximum drops from ${before} to ${pts(after)}. ${benefit}`:benefit+' '+cost+(phase===3&&history.length?' You keep your best score so far.':''),'p');
+ add(el,'',practice?(phase===0?'Choose a tower to look from.':benefit)+' Hints are free in practice.':
+  phase===0?`Choose one tower to look from. Your maximum drops from ${before} to ${pts(after)}. ${benefit}`:benefit+' '+cost+(phase===3&&history.length?' You keep your best score so far.':''),'p');
  if(phase===0){
   const list=add(el,'choices','');
   ids.forEach(i=>btn(list,'option',dot(tower(i))+height(sites[i])+' '+icon('eye'),()=>{
@@ -3583,9 +4089,10 @@ function hint(){
 }
 function helpActions(){
  const cost=maxPoints()-maxPoints(true);
+ if(practice)btn('peekRow','practiceHelp',icon('book')+'Guided example',()=>openSchool('resume',[0,2,3,4][phase]));
  if(!aidUsed){
   const el=add('peekRow','ask','');
-  btn(el,'',icon(phase===0?'eye':'bulb')+['Peek from one tower','Get a camera hint','Get a relay hint','Get a route hint'][phase]+`<span class="metric">${cost?'−'+pts(cost):'Free'}</span>`,hint).id='peek';
+  btn(el,'',icon(phase===0?'eye':'bulb')+(practice?(phase?'Get a hint':'Peek from a tower'):['Peek from one tower','Get a camera hint','Get a relay hint','Get a route hint'][phase])+`<span class="metric">${cost&&!practice?'−'+pts(cost):'Free'}</span>`,hint).id='peek';
  }else if(scout){
   if(!eye)btn('metaActions','peekAgain',icon('eye')+`View from ${tower(scout)} <span class="muted">Free</span>`,()=>inspect(scout)).id='scoutAgain';
   const q=g.sight(sites[scout],sites[0]);
@@ -3602,6 +4109,10 @@ function heading(title,copy,worth){
  $('stage').textContent=phase===4?'Mountain complete':(reviewing()?'Review':result?'Result':'Puzzle '+(phase+1)+' of 4')+(result?' · '+stages[phase]:'');
  $('title').textContent=title;$('copy').innerHTML=copy;
  $('worth').textContent=worth??(result?`${scoreNow()} / 250`:'Up to '+pts(maxPoints()));
+ if(practice){
+  $('stage').textContent='Practice · '+stages[phase];
+  $('worth').textContent='Unscored';
+ }
 }
 function photoLabel(j){
  return `${tower(level.pair[j])} · ≈${bearingLabel(headings[j])}`;
@@ -3643,6 +4154,7 @@ function idBar(){
  }
 }
 function panel(){
+ if(landing)return;
  $('body').replaceChildren();$('actions').replaceChildren();
  clearExtras();
  $('panel').dataset.puzzle=stages[phase]||'Results';
@@ -3675,14 +4187,14 @@ function panel(){
   }
   const unchanged=pins.length&&history.length&&dist(pins[0],history.at(-1).pins[0])<.05;
   primary(!pins.length?'Tap the terrain to place the relay':unchanged?'Move the relay to try again':`Test relay · Try ${history.length+1}`,reveal,!pins.length||!!unchanged,'cross');
-  if(history.length>=3)sub('Show a solution · 0 pts',demo,'eye');
+  if(history.length>=3)sub(practice?'Show a solution':'Show a solution · 0 pts',demo,'eye');
  }else{
   const [a,b]=level.ends,d=draftTrail(),over=d.length>level.limit;
   heading('Keep the beacon in sight',`<strong>${tower(a)} to ${tower(b)}</strong> · Up to <strong>${level.limit} m</strong>. ${pins.length?'Drag a bend to move it.':'Tap to add up to two bends.'}`, `Try ${history.length+1} of 3`);
   idBar();
   add('body','routeStats',`<div><span class="tiny">Distance</span><span class="num ${over?'wrong':''}">${Math.ceil(d.length)} m</span></div><div><span class="tiny">${history.length?'Best visibility':'Bends'}</span><span class="num">${history.length?max(...history.map(t=>t.trail.percent))+'%':pins.length+' / 2'}</span></div>`);
   primary(over?'Shorten by '+Math.ceil(d.length-level.limit)+' m':'Test route',reveal,over,'play');
-  if(history.length)sub('Finish with '+pts(scoreNow()),advance);
+  if(history.length&&!practice)sub('Finish with '+pts(scoreNow()),advance);
  }
  helpActions();
 }
@@ -3728,13 +4240,34 @@ function cameraFeedback(t){
  const lesson=angles[worst]>15.5?`From your pin, the direction to ${tower(level.pair[worst])} falls outside the photo’s 15° margin.`:'The directions are close. Compare the ridgelines to narrow down the spot.';
  return `The camera was <strong>${direction}</strong> of your pin. ${lesson}`;
 }
+function practiceActions(t){
+ const again='Next '+stages[phase]+' puzzle';
+ const retryFirst=phase>=2&&!t.win;
+ if(retryFirst){
+  primary(phase===2?'Move the relay':'Edit route',retry,false,'reset');
+  sub(again,advance,'arrow');
+ }else{
+  primary(again,advance);
+  if(!t.win&&!t.guide)sub('Try again',retry,'reset');
+ }
+ if(phase===3)sub('Walk in first person',walk,'eye');
+ if(retryFirst)sub(phase===2?'Show a solution':'Show a route that works',demo,'eye');
+ const recent=practice.recent;
+ if(recent.length){
+  const label=['Correct towers','Distance from camera','Conditions met','Beacon in view'][phase];
+  const line=add('body','practiceRecord','','p');
+  add(line,'','','strong').textContent=`${label} · ${recent.join(' → ')}`;
+  line.append(document.createElement('br'),recent.length===1?'Most recent first try without a hint.':`Last ${recent.length} first tries without hints, newest on the right.`);
+ }
+ btn('peekRow','practiceHelp',icon('book')+'Guided example',()=>openSchool('resume',[0,2,3,4][phase]));
+}
 function results(){
  const t=result;
  if(phase===0){
   heading(t.win?'All 6 predictions correct':`${6-t.misses.length} of 6 predictions correct`,evidence(t)+' Choose a tower to see its view.');
   add('body','verdictHead','<span>Beacon view</span><span>Margin</span><span>Your answer</span>');
   ids.forEach((i,j)=>resultLink(i,t.links[j],!t.misses.includes(i),t.links[j].clear?'Clear':'Blocked'));
-  primary('Next: Find the camera',advance);
+  if(!practice)primary('Next: Find the camera',advance);
  }else if(phase===1){
   heading(t.win?'You found the camera':`${Math.ceil(t.error)} m from the camera`,cameraFeedback(t));
   level.pair.forEach((i,j)=>{
@@ -3742,28 +4275,33 @@ function results(){
    btn('body','answer',dot(tower(i))+`<span>Camera ${real}</span><span class="metric">Your pin ${yours}</span><span class="push"></span>`+icon(active?'cube':'eye'),()=>active?back():inspect(i),`${label(i)}: camera ${real}, your pin ${yours}. ${active?returnView():'View from camera'}`,active);
   });
   btn('body','secondary',icon('swap')+'Compare the two views',photoComparison);
-  primary('Next: Place the relay',advance);
+  if(!practice)primary('Next: Place the relay',advance);
  }else if(phase===2){
   const failed=t.good.findIndex(v=>!v),watch=tower(level.relay[3]);
   const insight=failed===3?`Tower ${watch} can see the relay. Try the far side of a ridge.`:failed>=0?`The path to ${failed===0?'the beacon':label(level.relay[failed])} is blocked. The ground rises <strong>${gap(t.links[failed].gap)}</strong> above the beam at its worst point.`:`The relay reaches ${towerList(level.relay.slice(1,3))} and the beacon. A ridge hides it from ${watch}.`;
-  heading(t.guide?'One site that works':t.win?'Connected and hidden':`${t.good.filter(Boolean).length} of 4 conditions met`,t.guide?`The example relay reaches all three targets and stays hidden from ${watch}. It earns 0 points.`:insight);
+  heading(t.guide?'One site that works':t.win?'Connected and hidden':`${t.good.filter(Boolean).length} of 4 conditions met`,t.guide?`The example relay reaches all three targets and stays hidden from ${watch}.`+(practice?'':' It earns 0 points.'):insight);
   add('body','verdictHead','<span>Relay view</span><span>Margin</span><span>Goal</span>');
   level.relay.forEach((id,j)=>resultLink(id,t.links[j],t.good[j],j===3?t.links[j].clear?'Exposed':'Hidden':t.links[j].clear?'Clear':'Blocked'));
   if(!t.win)add('body','advice',reviewing()?'You skipped this puzzle for 0 points.':nearby(t.pins[0]));
-  if(t.win)primary('Next: Plan the route',advance);
-  else{primary('Move relay · Up to '+pts(maxPoints()),retry,false,'reset');if(history.length>=3)sub('Show a solution · 0 pts',demo,'eye');sub('Skip relay · 0 pts',advance,'arrow')}
+  if(!practice){
+   if(t.win)primary('Next: Plan the route',advance);
+   else{primary('Move relay · Up to '+pts(maxPoints()),retry,false,'reset');if(history.length>=3)sub('Show a solution · 0 pts',demo,'eye');sub('Skip relay · 0 pts',advance,'arrow')}
+  }
  }else{
   const d=t.trail;
   const first=d.flags.indexOf(false);
   const firstLoss=first<0?0:Math.round(d.samples.slice(1,first+1).reduce((n,p,i)=>n+dist(p,d.samples[i]),0));
-  const pathCopy=t.guide?'This example keeps the beacon in sight. Your best attempt still counts.':t.win?`The beacon stayed in view for all <strong>${Math.round(d.length)} m</strong>.`:`You first lost sight of the beacon about <strong>${firstLoss} m</strong> from ${tower(level.ends[0])}. ${history.length<3&&!reviewing()?'Try a bend that takes you around the first gap.':'The dashed sections show where the terrain blocked the view.'}`;
+  const pathCopy=t.guide?'This example keeps the beacon in sight.'+(practice?'':' Your best attempt still counts.'):t.win?`The beacon stayed in view for all <strong>${Math.round(d.length)} m</strong>.`:`You first lost sight of the beacon about <strong>${firstLoss} m</strong> from ${tower(level.ends[0])}. ${practice||history.length<3&&!reviewing()?'Try a bend that takes you around the first gap.':'The dashed sections show where the terrain blocked the view.'}`;
   heading(t.guide?'One route that works':t.win?'A clear view all the way':`Beacon visible for ${d.percent}% of the route`,pathCopy);
-  add('body','routeStats',`<div><span class="tiny">Best score</span><span class="num">${scoreNow()} / 250</span></div><div><span class="tiny">Attempts</span><span class="num">${min(3,history.length)} / 3</span></div>`);
-  if(!t.win&&history.length<3){primary('Edit route · Try '+(history.length+1)+' of 3',retry,false,'reset');sub('Walk in first person',walk,'eye');sub('Finish with '+pts(scoreNow()),advance)}
-  else{primary('See mountain results',advance);sub('Walk in first person',walk,'eye');if(!t.win)sub('Show a route that works',demo,'eye')}
+  if(!practice){
+   add('body','routeStats',`<div><span class="tiny">Best score</span><span class="num">${scoreNow()} / 250</span></div><div><span class="tiny">Attempts</span><span class="num">${min(3,history.length)} / 3</span></div>`);
+   if(!t.win&&history.length<3){primary('Edit route · Try '+(history.length+1)+' of 3',retry,false,'reset');sub('Walk in first person',walk,'eye');sub('Finish with '+pts(scoreNow()),advance)}
+   else{primary('See mountain results',advance);sub('Walk in first person',walk,'eye');if(!t.win)sub('Show a route that works',demo,'eye')}
+  }
  }
  const margins=phase===0||phase===2;
- add('body','scoreInfo',`<summary>${margins?'Score and margins':'How scoring works'}</summary><p>${explainPoints(t)}</p>`+(margins?'<p>For a clear view, the margin is the smallest gap above the ground. For a blocked view, it’s how far the ground rises above the beam at its highest obstruction.</p>':''),'details');
+ if(practice)practiceActions(t);
+ if(margins||!practice)add('body','scoreInfo',`<summary>${practice?'What’s a margin?':margins?'Score and margins':'How scoring works'}</summary>`+(practice?'':`<p>${explainPoints(t)}</p>`)+(margins?'<p>For a clear view, the margin is the smallest gap above the ground. For a blocked view, it’s how far the ground rises above the beam at its highest obstruction.</p>':''),'details');
  if(reviewing()){
   $('actions').replaceChildren();
   const current=record.length;
@@ -3784,9 +4322,11 @@ function back(){leaveEye();refresh()}
   lighting();
   const t=$('mode');t.replaceChildren();$('zoomTools').replaceChildren();$('nav').hidden=!!eye;$('tray').hidden=!eye;
   $('placeName').className=eye||zoom>1.03||flat?'glass':'';
-  $('name').textContent=eye?(phase===0?'From '+label(viewing.id):'Toward '+label(viewing.id)):names[range];
-  $('index').textContent=eye?phase===0?'Tower view':phase===1?'Camera view':phase===3?'On the trail':'Relay view':`Mountain ${pad(range+1)} / ${maps.length}`;
-  cv.className=eye?'locked':!result&&phase&&phase<4?'target':'';
+  cv.classList.toggle('zoomed',zoom>1);
+  $('name').textContent=eye?(phase===0?'From '+label(viewing.id):'Toward '+label(viewing.id)):practice?`Round ${practice.number}`:names[range];
+  $('index').textContent=eye?phase===0?'Tower view':phase===1?'Camera view':phase===3?'On the trail':'Relay view':practice?'Practice':`Mountain ${pad(range+1)} / ${maps.length}`;
+  cv.classList.toggle('locked',!!eye);
+  cv.classList.toggle('target',!landing&&!eye&&!result&&phase>0&&phase<4);
   if(eye){
    btn(t,'btn',icon(flat?'atlas':'cube')+returnView(),back);
    const tray=$('tray');tray.innerHTML='<div class="between"><strong id="gap"></strong><span class="metric" id="extent"></span></div><canvas id="profile" aria-label="Side profile from observer to target"></canvas>';
@@ -3804,30 +4344,46 @@ function back(){leaveEye();refresh()}
    const seg=add(t,'seg','');
    btn(seg,'',icon('cube')+'3D',()=>mapMode(false),'3D terrain',!flat);
    btn(seg,'',icon('atlas')+'Map',()=>mapMode(true),'Topographic map',flat);
+   if(landing){
+    if(zoom!==1||pan[0]||pan[1])ic(t,'reset','Reset preview',resetView);
+    $('previewHint').innerHTML=touchScreen.matches?(flat&&zoom>1?'Drag to pan':'Pinch to zoom'):flat?icon('layers')+'20 m contours':icon('turn')+'Drag to rotate';
+    cv.setAttribute('aria-label',`${names[range]} preview. Drag to rotate, pinch to zoom. Arrow keys rotate, M switches map or 3D.`);
+    return;
+   }
    btn(t,'btn contourToggle',icon('layers')+'<span>Contours</span>',toggleContours,'Toggle contours',contours);
-   ic('zoomTools','reset','Reset 3D view',()=>{resetCamera();tools();if(!animating)panel();paint()});
+   ic('zoomTools','reset',flat?'Reset map':'Reset 3D view',resetView);
    ic('zoomTools','minus','Zoom out',()=>magnify(.82));
    ic('zoomTools','plus','Zoom in',()=>magnify(1.22));
   }
   $('gesture').classList.remove('hasHidden');
-  $('gesture').innerHTML=eye?icon('eye')+'You on the left · Target on the right':flat?icon('atlas')+'North up · 800 m wide<span class="extra"> · Zoom in to pan</span>':'<span class="inline orbit">'+icon('turn')+'Drag to rotate</span><span class="extra">· Scroll to zoom · Shift-drag to pan</span><span class="occlusion" hidden>'+icon('hide')+'<span id="hiddenMarks"></span></span>';
+  const touch=touchScreen.matches;
+  const orbit=touch?'Drag to rotate · Pinch to zoom':'Drag to rotate';
+  const mapHint=touch?'North up · '+(zoom>1?'Drag to pan':'Pinch to zoom'):'North up · 800 m wide<span class="extra"> · Zoom in to pan</span>';
+  $('gesture').innerHTML=eye?icon('eye')+'You on the left · Target on the right':flat?icon('atlas')+mapHint:
+   `<span class="inline orbit">${icon('turn')}${orbit}</span><span class="extra">${touch?'· Two fingers to pan':'· Scroll to zoom · Shift-drag to pan'}</span><span class="occlusion" hidden>${icon('hide')}<span id="hiddenMarks"></span></span>`;
   $('note').innerHTML=phase===4?'':icon('info')+(eye?'The dot marks the smallest gap or the deepest obstruction.':night()?result?'Light stops at the first ridge it hits.':'Short beams show direction only.':contours?'Contours: 20 m apart in height. Bold lines: 40 m.':phase===3?'Your mast stays 15 m above the ground.':'Masts stand 15 m above ground. Trees don’t block light.');
   const instruction=phase===0?'Use A through F to choose towers.':phase<4?'Press Enter to place a pin. Use arrow keys to move it.':'';
-  cv.setAttribute('aria-label',eye?$('name').textContent:`Mountain view. ${!result?instruction:''} Shift and arrow keys rotate. M switches between map and 3D.`);
+  cv.setAttribute('aria-label',eye?$('name').textContent:`Mountain view. ${!result?instruction:''} Pinch to zoom. Drag two fingers to pan. Shift and arrow keys rotate. M switches between map and 3D.`);
   act('expand',icon(expanded?'shrink':'expand')+(expanded?'Exit full view':'Full view'),focusMode);
  }
  function refresh(scroll=false){
   updateScore();tools();panel();paint();
   if(scroll&&innerWidth<=900&&!expanded)window.scrollTo(0,0);
  }
- function mapMode(on){setView(on);zoom=1;pan=[0,0];tools();if(!animating)panel();paint()}
+ function mapMode(on){resetGesture();setView(on);zoom=1;pan=[0,0];tools();if(!animating)panel();paint()}
+ function resetView(){
+  resetGesture();
+  if(flat||landing){zoom=1;pan=[0,0];if(landing){yaw=-.43;elev=.58}}
+  else resetCamera();
+  tools();if(!animating)panel();paint();updateScore();
+ }
  function focusMode(){
   expanded=!expanded;$('field').classList.toggle('expanded',expanded);document.body.style.overflow=expanded?'hidden':'';
   tools();fit();
  }
  function magnify(f,x=cw/2,y=ch/2){
-  const next=clamp(zoom*f,.78,3),s=next/zoom;zoom=next;
-  pan=pan.map((p,i)=>clamp(zoom<=1?0:p*s+(i?y/ch-.5:x/cw-.5)*(1-s),-.45*zoom,.45*zoom));
+  terrainZoom({zoom,pan},f,[x,y],[x,y],.515);
+  if(zoom<=1)pan=[0,0];
   tools();paint();
  }
  function changed(){
@@ -3838,7 +4394,7 @@ function back(){leaveEye();refresh()}
   pins[index]=p;which=index;trace=null;
  }
  function tap(x,y){
-  if(eye||animating)return;
+  if(landing||eye||animating)return;
   const a=hit(x,y);
   if(phase===0&&!result){if(a)pick(a.index);return}
   if(result){
@@ -3855,46 +4411,26 @@ function back(){leaveEye();refresh()}
   return markers.find(a=>Math.abs(a.x-x)<a.m+5&&Math.abs(a.y-y)<21)||
   markers.find(a=>Math.hypot(x-a.p[0],y-a.p[1])<11);
  }
- function xy(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
- function scheduleDraw(){
-  if(!layoutFrame)layoutFrame=requestAnimationFrame(()=>{layoutFrame=0;paint(!!drag)});
- }
- cv.onpointerdown=e=>{
-  if(eye||animating||drag||e.button>0)return;
-  const [x,y]=xy(e),a=hit(x,y);
-  cv.setPointerCapture(e.pointerId);
-  drag={id:e.pointerId,x,y,u:yaw,v:elev,pan:pan.slice(),moved:false,handle:!result&&a?.index>=10?a.index-10:-1,panning:e.shiftKey||flat};
-  if(drag.handle>=0){
-   const p=pins[drag.handle],base=pt([p[0],p[1],p[2]-H]);drag.ox=base[0]-x;drag.oy=base[1]-y;
-  }
- };
- cv.onpointermove=e=>{
-  const [x,y]=xy(e);
-  if(!drag||drag.id!==e.pointerId){
-   if(!eye&&e.pointerType==='mouse')cv.style.cursor=hit(x,y)?'pointer':'';
-   return;
-  }
-  const dx=x-drag.x,dy=y-drag.y;
-  if(!drag.moved&&Math.hypot(dx,dy)<5)return;
-  drag.moved=true;
-  if(drag.handle>=0){
-   const p=world(x+drag.ox,y+drag.oy);if(p){put(p,drag.handle);compose();panel()}
-   return;
-  }
-  if(drag.panning){
-   if(flat&&zoom===1)return;
-   pan=[clamp(drag.pan[0]+dx/cw,-zoom*.5,zoom*.5),clamp(drag.pan[1]+dy/ch,-zoom*.5,zoom*.5)];
-  }else{yaw=drag.u-dx*.009;elev=clamp(drag.v+dy*.006,.14,1.51)}
-  scheduleDraw();
- };
- cv.onpointerup=e=>{
-  if(drag?.id!==e.pointerId)return;
-  const {moved,handle}=drag;drag=null;
-  if(!moved)tap(...xy(e));else if(handle>=0)changed();else scheduleDraw();
- };
- cv.onpointercancel=()=>{drag=null;scheduleDraw()};
+ const resetGesture=bindTerrain({
+  cy:.515,enabled:()=>!eye&&!animating,tap,
+  hover(x,y){if(!eye)cv.style.cursor=hit(x,y)?'pointer':''},
+  pin(x,y){
+   const a=hit(x,y);
+   if(landing||result||!a||a.index<10)return;
+   const index=a.index-10,p=pins[index],previous=which;
+   const base=pt([p[0],p[1],p[2]-H]);
+   return {
+    move(u,v){
+     const point=world(u+base[0]-x,v+base[1]-y);
+     if(point){put(point,index);compose();panel()}
+    },
+    restore(){pins[index]=p;which=previous;trace=null;panel();compose()}
+   };
+  },
+  finish(){tools();paint();updateScore()}
+ });
  cv.onwheel=e=>{
-  if(eye||e.ctrlKey||animating)return;
+  if(landing||eye||e.ctrlKey||animating)return;
   e.preventDefault();magnify(Math.exp(-clamp(e.deltaY,-210,210)*.0014),...xy(e));
  };
  document.addEventListener('pointerdown',()=>lastKey=false);
@@ -3906,7 +4442,7 @@ function back(){leaveEye();refresh()}
   if(e.key.toLowerCase()==='m'){mapMode(!flat);return}
   if(e.key.toLowerCase()==='c'&&phase!==0){toggleContours();return}
   if(e.target!==cv)return;
-  if(phase===0&&/^[a-f]$/i.test(e.key)){pick(letters.indexOf(e.key.toUpperCase()));return}
+  if(!landing&&phase===0&&/^[a-f]$/i.test(e.key)){pick(letters.indexOf(e.key.toUpperCase()));return}
   const x=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft'),y=Number(e.key==='ArrowUp')-Number(e.key==='ArrowDown');
   if((x||y||e.key==='Enter')&&!result&&phase>0&&phase<4&&!e.shiftKey){
    e.preventDefault();let p=pins[which]||[80,80];
@@ -3919,13 +4455,14 @@ function back(){leaveEye();refresh()}
  function atlas(){
   const e=pop('Choose a mountain');
   const done=maps.filter((m,i)=>db['r'+i]?.best!==undefined).length;
-  const daily=Math.floor(Date.now()/86400000)%maps.length;
+  const daily=today();
   add(e,'muted',`${done} of ${maps.length} mountains complete. ${storageOK?'This browser saves your progress.':'Progress lasts only while this tab is open.'} Today’s pick rotates at midnight UTC.`,'p');
-  btn(e,'secondary',icon('flag')+'Today’s pick: '+names[daily],()=>launch(daily,true));
+  btn(e,'secondary',icon('flag')+'Today’s mountain: '+names[daily],()=>launch(daily,true));
+  if(!practice&&!landing)btn(e,'link',icon('reset')+'Restart '+names[range],restartMountain).id='restart';
   const list=add(e,'cards','');list.style.marginTop='15px';
   names.forEach((name,i)=>{
    const saved=db['r'+i],line=saved?.run?.phase<4?'Resume '+stages[saved.run.phase]:saved?.best!==undefined?'Best: '+saved.best+' / 1,000':'Not started';
-   btn(list,'card',`<span class="tiny">${pad(i+1)}</span><span>${name}</span><small>${line}</small>`,()=>launch(i,true),null,i===range);
+   btn(list,'card',`<span class="tiny">${pad(i+1)}</span><span>${name}</span><small>${line}</small>`,()=>launch(i,true),null,!practice&&i===range);
   });
  }
  function guide(){
@@ -3944,18 +4481,18 @@ function back(){leaveEye();refresh()}
     'Tap to add up to two bends. Drag a bend to move it. With two bends, select one and tap its new spot. A dashed stretch means the beacon went out of sight.',
     'Your best of up to three attempts counts. A gap costs 10 points plus 0.95 per metre out of sight, rounded up. Viewing an example after three attempts keeps your best score.']
   ];
-  add(e,'helpIntro','Four puzzles, 250 points each. Take as long as you like.','p');
+  add(e,'helpIntro',practice?'Practice is unscored. Switch skills at any time. Hints and retries are free.':'Play four puzzles on one mountain for up to 1,000 points, or practice one skill on separate terrain.','p');
   const order=phase<4?[phase,...stages.map((_,i)=>i).filter(i=>i!==phase)]:[0,1,2,3];
   for(const i of order){
    const [task,tip,score]=rules[i];
-   const group=add(e,'rule',`<summary>${i+1}. ${stages[i]}</summary><p>${task}</p><p>${tip}</p><p><strong>Scoring:</strong> ${score}</p>`,'details');
+   const group=add(e,'rule',`<summary>${practice?'':i+1+'. '}${stages[i]}</summary><p>${task}</p><p>${tip}</p>`+(practice?'':`<p><strong>Scoring:</strong> ${score}</p>`),'details');
    group.open=i===phase;
   }
-  add(e,'rule',`<summary>Hints and progress</summary><p>Hints lower the maximum for this puzzle by up to 50 points. You’ll see the cost before you decide. Hints never change a score you already earned.</p><p>Finish puzzles in order to avoid spoilers. You can review a completed step without changing your score. Select the Sightline logo to go home. Restart this mountain clears the current run.</p>`,'details');
-  add(e,'rule',`<summary>Map and keyboard controls</summary><p>Drag to rotate. Scroll or use + and − to zoom. Shift-drag to pan. On the map, zoom in first, then drag. Each view remembers its own contour setting.</p><p>Press M for the map or 3D. With the terrain focused, use A–F to choose towers, Enter to place a pin, and arrow keys to move it 5 m. Shift + arrows rotates the view. Esc closes a dialog or close-up.</p>`,'details');
-  btn(e,'secondary',icon('flag')+'Practice in Field School',()=>openSchool('resume'));
+  if(!practice)add(e,'rule',`<summary>Hints and progress</summary><p>Each puzzle is worth up to 250 points. Hints lower that maximum by up to 50 points. You’ll see the cost first.</p><p>Finish puzzles in order to avoid spoilers. You can review a completed step without changing your score. Select the Sightline logo to go home. To start over, select Mountains, then Restart.</p>`,'details');
+  add(e,'rule',`<summary>Touch, mouse and keyboard controls</summary><p><strong>Touch:</strong> Drag the terrain to rotate or tilt it. Pinch to zoom. Slide two fingers together to pan. On a zoomed map, one finger also pans. Tap to select or place a pin. Drag a pin or bend to move it.</p><p><strong>Mouse:</strong> Drag to rotate, scroll to zoom and Shift-drag to pan. Use + and − to zoom or reset to fit the terrain.</p><p><strong>Keyboard:</strong> Press M for the map or 3D. With the terrain focused, use A–F to choose towers, Enter to place a pin, and arrow keys to move it 5 m. Shift + arrows rotates the view. Esc closes a dialog or close-up.</p>`,'details');
+  btn(e,'secondary',icon('flag')+'Guided practice',()=>openSchool('resume'));
   btn(e,'secondary',icon(enabled?'sound':'muted')+(enabled?'Mute sound':'Turn on sound'),()=>{toggleSound();close()});
-  btn(e,'primary','Back to game',close);
+  btn(e,'primary',landing?'Back to home':practice?'Back to practice':'Back to game',close);
  }
  act('north',$('north').innerHTML,()=>{yaw=0;pan=[0,0];paint()});
  act('close',icon('close'),close);
@@ -3972,9 +4509,8 @@ function back(){leaveEye();refresh()}
   if(e.target===$('modal')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))close();
  });
  new ResizeObserver(fit).observe(cv);
- fit();launch(maps[db.last]?db.last:0,true);
- if(location.hash==='#study-guide')openSchool('study');
- else if(document.body.dataset.entry==='school')openSchool('resume');
+ fit();routePage();
+ if(!academy.open&&document.body.dataset.entry==='school')openSchool('resume');
 function summary(){
  const sum=total(record);
  heading(names[range],`<span class="scoreBig">${sum}</span> / 1,000 &nbsp; · &nbsp; Personal best ${db['r'+range].best}`,`Mountain ${pad(range+1)}`);
@@ -3990,7 +4526,7 @@ function summary(){
  sub('Play '+names[range]+' again',restartMountain,'reset');
 }
 async function share(){
- const value=`I scored ${total(record)}/1,000 on ${names[range]} in Sightline.\n`+stages.map((s,i)=>s+': '+record[i]+'/250').join('\n')+`\nTry mountain ${pad(range+1)}: ${names[range]}\nhttps://eitan-shteinberg.github.io/sightline/`;
+ const value=`I scored ${total(record)}/1,000 on ${names[range]} in Sightline.\n`+stages.map((s,i)=>s+': '+record[i]+'/250').join('\n')+`\nTry mountain ${pad(range+1)}: ${names[range]}\nhttps://eitan-shteinberg.github.io/sightline/${scoredLink(range)}`;
  try{await navigator.clipboard.writeText(value);note('Score and game link copied. No answers included.')}
  catch{const e=pop('Copy score');add(e,'','Couldn’t copy automatically. Select and copy the text below.','p');add(e,'metric',value,'pre')}
 }
