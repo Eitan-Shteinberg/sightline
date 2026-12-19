@@ -706,18 +706,27 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
 }
 .landing .shell{max-width:1360px}
 .landing #atlas,.landing #score,.landing #steps,.landing #panel,.landing .foot,.landing #field .meta,
-.landing #home .homeArrow,.landing #zoomTools,.landing .contourToggle,.landing #placeName{display:none}
+.landing #home .homeArrow,.landing #placeName{display:none}
 .landing main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);align-items:center;gap:var(--air);padding:clamp(18px,3.6vh,42px) 0}
 .landing #view{height:clamp(315px,min(45svh,37vw),540px);touch-action:pan-y}
 .landing #view.zoomed{touch-action:none}
 #view.locked{touch-action:pan-y pinch-zoom}
 .landing .board{background:radial-gradient(ellipse at 46% 44%,var(--cp-surface),var(--cp-bg) 55%,color-mix(in srgb,var(--cp-bg) 87%,var(--cp-border-strong)))}
 .landing .plate{justify-content:flex-end}
-.landing .boardnav{align-items:center}
+.landing .boardnav{align-items:center;gap:8px}
+.landing #mode .contourToggle{width:auto}
+.landing #mode .contourToggle span{display:inline}
 .landing #north{width:41px;height:41px}
 .landing #north svg{width:35px;height:35px}
 #previewHint{display:none}
-.landing #previewHint{display:flex;gap:6px;align-items:center;color:var(--cp-text-muted);font-size:13px;background:var(--cp-panel-strong);padding:6px 9px;border-radius:10px}
+.landing #previewHint{margin-right:auto;display:block;color:var(--cp-text-muted);font-size:13px;background:var(--cp-panel-strong);padding:6px 9px;border-radius:10px}
+@container (max-width:600px){
+ .landing .zoomExtra,.landing #mode .contourToggle svg{display:none}
+}
+@container (max-width:440px){
+ .landing #nav{top:9px;align-items:flex-end}
+ .landing #previewHint{position:absolute;top:5px;left:0}
+}
 .landing .brand{cursor:default}
 .landing .brand:hover:not(:disabled){background:none}
 #welcome{padding-right:clamp(0px,2.8vw,38px)}
@@ -1243,7 +1252,7 @@ function sky(){
 }
 let treeBuffer;
 function trees(){
- if((flat||contours)&amp;&amp;!eye)return;
+ if((flat||contours&amp;&amp;!cam.preview)&amp;&amp;!eye)return;
  if(!treeBuffer||treeBuffer.length!==depth.length)treeBuffer=new Float32Array(depth.length);
  treeBuffer.set(depth);
  const sunSide=cam.A*.88-cam.B*.48;
@@ -1314,7 +1323,7 @@ function triangle(a,b,c,wall=0){
  const da=dz/det,db=-cz/det,dc=-bz/det,dd=az/det
  const r=t[i],gr=t[i+1],bl=t[i+2],ra=t[j]-r,rb=t[k]-r,ga=t[j+1]-gr,gb=t[k+1]-gr,ba=t[j+2]-bl,bb=t[k+2]-bl,fa=Z-z,fb=Q-z
  const ax=a%S,ay=(a/S)|0,ux=b%S-ax,uy=((b/S)|0)-ay,vx=c%S-ax,vy=((c/S)|0)-ay;
- const rock=rockMask[a],detail=!flat&amp;&amp;!contours&amp;&amp;w&gt;=550;
+ const rock=rockMask[a],detail=!flat&amp;&amp;(!contours||cam.preview)&amp;&amp;w&gt;=550;
  const H1=heights[a],H2=heights[b]-H1,H3=heights[c]-H1,show=contours&amp;&amp;!eye
  const grad=Math.sqrt((da*H2+dc*H3)**2+(db*H2+dd*H3)**2)
  for(let sy=y1;sy&lt;=y2;sy++){
@@ -1334,7 +1343,9 @@ function triangle(a,b,c,wall=0){
    }
    if(show){
     const hv=H1+l*H2+m*H3,band=Math.round(hv/4)
-    let f=1-.48*clamp((band%2===0?1.35:1)-abs(hv-4*band)/(grad+.00001))
+    const distance=abs(hv-4*band)/(grad+.00001),major=band%2===0;
+    const f=cam.preview?1-(major?.64:.48)*clamp(.5+(major?.67:.43)*w/cw-distance)
+                       :1-.48*clamp((major?1.35:1)-distance);
     R*=f;G*=f;B*=f
    }else if(eye){
      const fog=min(.60,.00245/max(d,.0001));R+=(186-R)*fog;G+=(210-G)*fog;B+=(216-B)*fog
@@ -1387,7 +1398,17 @@ function text(s,x,y,size,color,mono=false,weight=650){
  ct.fillStyle=color;ct.font=`${weight} ${size}px ${mono?'Consolas, monospace':'"Segoe UI",sans-serif'}`;ct.textAlign='center';ct.textBaseline='middle';ct.fillText(s,x,y);
 }
 
-const touchScreen=matchMedia('(any-pointer: coarse)');
+// A touchscreen on a laptop doesn't mean the player is using it.
+let touchInput=matchMedia('(pointer: coarse) and (hover: none) and (max-width: 900px)').matches&amp;&amp;!matchMedia('(any-pointer: fine)').matches;
+function trackInput(onChange){
+ const update=touch=&gt;{
+  if(touchInput===touch)return;
+  touchInput=touch;onChange();
+ };
+ document.addEventListener('pointerdown',e=&gt;update(e.pointerType==='touch'),true);
+ document.addEventListener('pointermove',e=&gt;{if(e.pointerType==='mouse')update(false)},{passive:true});
+ document.addEventListener('wheel',()=&gt;update(false),{passive:true,capture:true});
+}
 function xy(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 function terrainZoom(start,factor,from,to,cy){
  zoom=clamp(start.zoom*factor,.78,3);
@@ -1544,10 +1565,14 @@ function tools(){
  for(const name of ['Orbit','Map','Side'])button('tools',name==='Orbit'?'3D':name==='Side'?'Side view':name,()=&gt;switchView(name),viewMode===name);
  button('tools','Contours',()=&gt;{contours=!contours;tools();paint()},contours);
  if(zoom!==1||pan.some(Boolean))button('tools','Reset',()=&gt;switchView(viewMode));
- $('where').textContent=flat?(contours?'20 m contours':'North up')+(zoom&gt;1?' · Drag to pan':touchScreen.matches?' · Pinch to zoom':' · 800 m wide'):
-  touchScreen.matches?'Drag to rotate · Pinch to zoom':'Drag sideways to rotate, up or down to tilt';
+ gestureHint();
  $('north').style.transform=`rotate(${flat?0:yaw}rad)`;
 }
+function gestureHint(){
+ $('where').textContent=flat?(contours?'20 m contours':'North up')+(zoom&gt;1?' · Drag to pan':touchInput?' · Pinch to zoom':' · 800 m wide'):
+  touchInput?'Drag to rotate · Pinch to zoom':'Drag sideways to rotate, up or down to tilt';
+}
+trackInput(gestureHint);
 function camera(){
  let a=flat?0:yaw,e=flat?pi/2:elev,center=[80,80,flat?0:13],focal=0;
  if(eye){const [u,v]=eye;center=u;a=Math.atan2(u[0]-v[0],v[1]-u[1]);e=Math.atan2(u[2]-v[2],len(u,v));focal=min(w*.88,h*1.37)}
@@ -2144,7 +2169,7 @@ function sky(){
 }
 let treeBuffer;
 function trees(){
- if((flat||contours)&amp;&amp;!eye)return;
+ if((flat||contours&amp;&amp;!cam.preview)&amp;&amp;!eye)return;
  if(!treeBuffer||treeBuffer.length!==depth.length)treeBuffer=new Float32Array(depth.length);
  treeBuffer.set(depth);
  const sunSide=cam.A*.88-cam.B*.48;
@@ -2215,7 +2240,7 @@ function triangle(a,b,c,wall=0){
  const da=dz/det,db=-cz/det,dc=-bz/det,dd=az/det
  const r=t[i],gr=t[i+1],bl=t[i+2],ra=t[j]-r,rb=t[k]-r,ga=t[j+1]-gr,gb=t[k+1]-gr,ba=t[j+2]-bl,bb=t[k+2]-bl,fa=Z-z,fb=Q-z
  const ax=a%S,ay=(a/S)|0,ux=b%S-ax,uy=((b/S)|0)-ay,vx=c%S-ax,vy=((c/S)|0)-ay;
- const rock=rockMask[a],detail=!flat&amp;&amp;!contours&amp;&amp;w&gt;=550;
+ const rock=rockMask[a],detail=!flat&amp;&amp;(!contours||cam.preview)&amp;&amp;w&gt;=550;
  const H1=heights[a],H2=heights[b]-H1,H3=heights[c]-H1,show=contours&amp;&amp;!eye
  const grad=Math.sqrt((da*H2+dc*H3)**2+(db*H2+dd*H3)**2)
  for(let sy=y1;sy&lt;=y2;sy++){
@@ -2235,7 +2260,9 @@ function triangle(a,b,c,wall=0){
    }
    if(show){
     const hv=H1+l*H2+m*H3,band=Math.round(hv/4)
-    let f=1-.48*clamp((band%2===0?1.35:1)-abs(hv-4*band)/(grad+.00001))
+    const distance=abs(hv-4*band)/(grad+.00001),major=band%2===0;
+    const f=cam.preview?1-(major?.64:.48)*clamp(.5+(major?.67:.43)*w/cw-distance)
+                       :1-.48*clamp((major?1.35:1)-distance);
     R*=f;G*=f;B*=f
    }else if(eye){
      const fog=min(.60,.00245/max(d,.0001));R+=(186-R)*fog;G+=(210-G)*fog;B+=(216-B)*fog
@@ -2812,7 +2839,7 @@ function sky(){
 }
 let treeBuffer;
 function trees(){
- if((flat||contours)&&!eye)return;
+ if((flat||contours&&!cam.preview)&&!eye)return;
  if(!treeBuffer||treeBuffer.length!==depth.length)treeBuffer=new Float32Array(depth.length);
  treeBuffer.set(depth);
  const sunSide=cam.A*.88-cam.B*.48;
@@ -2843,7 +2870,7 @@ function trees(){
  }
 }
 function resolution(lo){
- const factor=lo?min(dpr,.84,730/cw):dpr
+ const factor=lo?(landing?min(dpr,1.5,1280/cw):min(dpr,.84,730/cw)):dpr
  let X=Math.round(cw*factor),Y=Math.round(ch*factor)
  if(X!==w||Y!==h){
   layer.width=w=X;layer.height=h=Y;depth=new Float32Array(w*h)
@@ -2883,7 +2910,7 @@ function triangle(a,b,c,wall=0){
  const da=dz/det,db=-cz/det,dc=-bz/det,dd=az/det
  const r=t[i],gr=t[i+1],bl=t[i+2],ra=t[j]-r,rb=t[k]-r,ga=t[j+1]-gr,gb=t[k+1]-gr,ba=t[j+2]-bl,bb=t[k+2]-bl,fa=Z-z,fb=Q-z
  const ax=a%S,ay=(a/S)|0,ux=b%S-ax,uy=((b/S)|0)-ay,vx=c%S-ax,vy=((c/S)|0)-ay;
- const rock=rockMask[a],detail=!flat&&!contours&&w>=550;
+ const rock=rockMask[a],detail=!flat&&(!contours||cam.preview)&&w>=550;
  const H1=heights[a],H2=heights[b]-H1,H3=heights[c]-H1,show=contours&&!eye
  const grad=Math.sqrt((da*H2+dc*H3)**2+(db*H2+dd*H3)**2)
  for(let sy=y1;sy<=y2;sy++){
@@ -2903,7 +2930,9 @@ function triangle(a,b,c,wall=0){
    }
    if(show){
     const hv=H1+l*H2+m*H3,band=Math.round(hv/4)
-    let f=1-.48*clamp((band%2===0?1.35:1)-abs(hv-4*band)/(grad+.00001))
+    const distance=abs(hv-4*band)/(grad+.00001),major=band%2===0;
+    const f=cam.preview?1-(major?.64:.48)*clamp(.5+(major?.67:.43)*w/cw-distance)
+                       :1-.48*clamp((major?1.35:1)-distance);
     R*=f;G*=f;B*=f
    }else if(eye){
      const fog=min(.60,.00245/max(d,.0001));R+=(186-R)*fog;G+=(210-G)*fog;B+=(216-B)*fog
@@ -2944,7 +2973,17 @@ function raster(){
  stoneBase();trees();gc.putImageData(tex,0,0)
 }
 
-const touchScreen=matchMedia('(any-pointer: coarse)');
+// A touchscreen on a laptop doesn't mean the player is using it.
+let touchInput=matchMedia('(pointer: coarse) and (hover: none) and (max-width: 900px)').matches&&!matchMedia('(any-pointer: fine)').matches;
+function trackInput(onChange){
+ const update=touch=>{
+  if(touchInput===touch)return;
+  touchInput=touch;onChange();
+ };
+ document.addEventListener('pointerdown',e=>update(e.pointerType==='touch'),true);
+ document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')update(false)},{passive:true});
+ document.addEventListener('wheel',()=>update(false),{passive:true,capture:true});
+}
 function xy(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 function terrainZoom(start,factor,from,to,cy){
  zoom=clamp(start.zoom*factor,.78,3);
@@ -3218,7 +3257,7 @@ function home(){
   btn('skills','skill',art+icon('arrow')+`<strong>${name}</strong><span>${skills[i]}</span>`+caption,()=>playSkill(i)).dataset.skill=name;
  });
  loadTerrain(daily,maps[daily]);record=[];archive=[];phase=0;initRound();
- yaw=-.43;elev=.58;contours=false;tools();fit();
+ yaw=-.43;elev=.58;tools();fit();
  $('dailyName').focus({preventScroll:true});
  rollover=setTimeout(refreshDay,86400000-Date.now()%86400000+100);
 }
@@ -3341,11 +3380,15 @@ const completed=i=>db['r'+i]?.bestGoals!==undefined||db['r'+i]?.best!==undefined
 const goalsMet=rows=>rows.filter(row=>row?.met).length;
 const goalsText=rows=>rows.some(row=>!row)?'Some results unavailable':`${goalsMet(rows)} of 4 goals met`;
 const contourPrefs=db.contours??={terrain:false,map:true};
+const previewContours={terrain:true,map:true};
 function setView(on){
- flat=on;contours=landing?on:flat?contourPrefs.map:contourPrefs.terrain;
+ flat=on;contours=(landing?previewContours:contourPrefs)[flat?'map':'terrain'];
 }
 function toggleContours(){
- contours=!contours;contourPrefs[flat?'map':'terrain']=contours;save();tools();paint();
+ contours=!contours;
+ (landing?previewContours:contourPrefs)[flat?'map':'terrain']=contours;
+ if(!landing)save();
+ tools();paint();
 }
 const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const baseTheme=document.documentElement.dataset.theme;
@@ -3465,12 +3508,12 @@ function camera(){
  }
  const A=Math.cos(yaw1),B=Math.sin(yaw1),C=Math.cos(e),D=Math.sin(e);
  const mx=w*(persp?.5:.5+pan[0]),my=h*(persp?(viewing?.profile?.355:.486):.515+pan[1]);
- cam={A,B,C,D,mx,my,scale,center,persp,focal};
+ cam={A,B,C,D,mx,my,scale,center,persp,focal,preview:landing};
 }
 function fit(){
  const b=cv.getBoundingClientRect();cw=b.width;ch=b.height;
  if(!cw||!ch)return;
- dpr=min(2,window.devicePixelRatio||1,1850/cw);
+ dpr=landing?min(3,max(2,window.devicePixelRatio||1),2560/cw):min(2,window.devicePixelRatio||1,1850/cw);
  cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);ready=true;paint();
 }
 function picture(p,q){
@@ -4316,6 +4359,28 @@ function photoComparison(){
  paint();
 }
 function back(){leaveEye();refresh()}
+ function gestureHint(){
+  const zoomHint=touchInput?'Pinch to zoom':'Scroll to zoom';
+  const zoomExtra=`<span class="zoomExtra"> · ${zoomHint}</span>`;
+  if(landing){
+   $('previewHint').innerHTML=flat?(zoom>1?'Drag to pan':zoomHint):
+    touchInput?`<span class="zoomExtra">Drag to rotate · </span>${zoomHint}`:'Drag to rotate'+zoomExtra;
+   cv.setAttribute('aria-label',`${names[range]} preview. ${flat?'Zoom in and drag to pan.':'Drag to rotate.'} ${zoomHint}. M switches map or 3D. C toggles contours.`);
+   return;
+  }
+  const orbit=touchInput?'Drag to rotate · Pinch to zoom':'Drag to rotate';
+  const mapHint=touchInput?'North up · '+(zoom>1?'Drag to pan':'Pinch to zoom'):'North up · 800 m wide<span class="extra"> · Zoom in to pan</span>';
+  const hidden=$('hiddenMarks')?.textContent||'';
+  $('gesture').innerHTML=eye?icon('eye')+'You on the left · Target on the right':flat?icon('atlas')+mapHint:
+   `<span class="inline orbit">${icon('turn')}${orbit}</span><span class="extra">${touchInput?'· Two fingers to pan':'· Scroll to zoom · Shift-drag to pan'}</span><span class="occlusion" hidden>${icon('hide')}<span id="hiddenMarks"></span></span>`;
+  if(hidden&&$('hiddenMarks')){
+   $('hiddenMarks').textContent=hidden;
+   $('hiddenMarks').parentNode.hidden=false;
+  }
+  const instruction=phase===0?'Use A through F to choose towers.':phase<4?'Press Enter to place a pin. Use arrow keys to move it.':'';
+  cv.setAttribute('aria-label',eye?$('name').textContent:`Mountain view. ${!result?instruction:''} ${zoomHint}. ${touchInput?'Drag two fingers':'Shift-drag'} to pan. Shift and arrow keys rotate. M switches between map and 3D.`);
+ }
+ trackInput(gestureHint);
  function tools(){
   lighting();
   const t=$('mode');t.replaceChildren();$('zoomTools').replaceChildren();$('nav').hidden=!!eye;$('tray').hidden=!eye;
@@ -4342,26 +4407,15 @@ function back(){leaveEye();refresh()}
    const seg=add(t,'seg','');
    btn(seg,'',icon('cube')+'3D',()=>mapMode(false),'3D terrain',!flat);
    btn(seg,'',icon('atlas')+'Map',()=>mapMode(true),'Topographic map',flat);
-   if(landing){
-    if(zoom!==1||pan[0]||pan[1])ic(t,'reset','Reset preview',resetView);
-    $('previewHint').innerHTML=touchScreen.matches?(flat&&zoom>1?'Drag to pan':'Pinch to zoom'):flat?icon('layers')+'20 m contours':icon('turn')+'Drag to rotate';
-    cv.setAttribute('aria-label',`${names[range]} preview. Drag to rotate, pinch to zoom. Arrow keys rotate, M switches map or 3D.`);
-    return;
-   }
    btn(t,'btn contourToggle',icon('layers')+'<span>Contours</span>',toggleContours,'Toggle contours',contours);
-   ic('zoomTools','reset',flat?'Reset map':'Reset 3D view',resetView);
+   ic('zoomTools','reset',landing?'Reset preview':flat?'Reset map':'Reset 3D view',resetView);
    ic('zoomTools','minus','Zoom out',()=>magnify(.82));
    ic('zoomTools','plus','Zoom in',()=>magnify(1.22));
   }
+  gestureHint();
+  if(landing)return;
   $('gesture').classList.remove('hasHidden');
-  const touch=touchScreen.matches;
-  const orbit=touch?'Drag to rotate · Pinch to zoom':'Drag to rotate';
-  const mapHint=touch?'North up · '+(zoom>1?'Drag to pan':'Pinch to zoom'):'North up · 800 m wide<span class="extra"> · Zoom in to pan</span>';
-  $('gesture').innerHTML=eye?icon('eye')+'You on the left · Target on the right':flat?icon('atlas')+mapHint:
-   `<span class="inline orbit">${icon('turn')}${orbit}</span><span class="extra">${touch?'· Two fingers to pan':'· Scroll to zoom · Shift-drag to pan'}</span><span class="occlusion" hidden>${icon('hide')}<span id="hiddenMarks"></span></span>`;
   $('note').innerHTML=phase===4?'':icon('info')+(eye?'The dot marks the smallest gap or the deepest obstruction.':night()?result?'Light stops at the first ridge it hits.':'Short beams show direction only.':contours?'Contours: 20 m apart in height. Bold lines: 40 m.':phase===3?'Your mast stays 15 m above the ground.':'Masts stand 15 m above ground. Trees don’t block light.');
-  const instruction=phase===0?'Use A through F to choose towers.':phase<4?'Press Enter to place a pin. Use arrow keys to move it.':'';
-  cv.setAttribute('aria-label',eye?$('name').textContent:`Mountain view. ${!result?instruction:''} Pinch to zoom. Drag two fingers to pan. Shift and arrow keys rotate. M switches between map and 3D.`);
   act('expand',icon(expanded?'shrink':'expand')+(expanded?'Exit full view':'Full view'),focusMode);
  }
  function refresh(scroll=false){
@@ -4428,7 +4482,7 @@ function back(){leaveEye();refresh()}
   finish(){tools();paint();saveProgress()}
  });
  cv.onwheel=e=>{
-  if(landing||eye||e.ctrlKey||animating)return;
+  if(eye||e.ctrlKey||e.metaKey||animating)return;
   e.preventDefault();magnify(Math.exp(-clamp(e.deltaY,-210,210)*.0014),...xy(e));
  };
  document.addEventListener('pointerdown',()=>lastKey=false);
@@ -4438,7 +4492,7 @@ function back(){leaveEye();refresh()}
   if(e.key==='Escape'){if(eye)back();else if(expanded)focusMode();return}
   if(eye||animating)return;
   if(e.key.toLowerCase()==='m'){mapMode(!flat);return}
-  if(e.key.toLowerCase()==='c'&&phase!==0){toggleContours();return}
+  if(e.key.toLowerCase()==='c'&&(landing||phase!==0)){toggleContours();return}
   if(e.target!==cv)return;
   if(!landing&&phase===0&&/^[a-f]$/i.test(e.key)){pick(letters.indexOf(e.key.toUpperCase()));return}
   const x=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft'),y=Number(e.key==='ArrowUp')-Number(e.key==='ArrowDown');
