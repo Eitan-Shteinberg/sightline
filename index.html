@@ -108,6 +108,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,29vw,448px);ga
 .lighting button{min-width:77px}
 .night .lighting button[aria-pressed=true]{color:var(--cp-warning);background:color-mix(in srgb,var(--cp-warning) 13%,var(--cp-surface))}
 .night .lighting button[aria-pressed=true] svg{fill:currentColor}
+.night .relayKey .hide{border-color:var(--cp-warning);color:var(--cp-warning)}
+.night #trailLight:not(:empty){display:block;font-size:16px;letter-spacing:-.25px;font-weight:650;color:var(--cp-warning)}
+.night #placeName:has(#trailLight:not(:empty)) #name{display:none}
 .lighting[hidden]{display:none}
 .board:has(#tray:not([hidden])) .lighting{bottom:auto;top:20px}
 .board{container-type:inline-size}
@@ -116,7 +119,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,29vw,448px);ga
  .lighting button{min-width:0}
  .board .lighting button{padding:0 9px}
  .board .lighting svg{display:none}
- .board:has(#tray:not([hidden])) .lighting{display:none}
+ .board:has(#tray:not([hidden])) .lighting{top:9px;left:12px;transform:none}
+ .board:has(#tray:not([hidden])) #placeName{display:none}
+ .board:has(#tray:not([hidden])) .plate{justify-content:flex-end}
 }
 @container (max-width:480px){
  .board .lighting{left:calc(50% - 32px);bottom:9px}
@@ -872,9 +877,9 @@ header .brand .homeArrow{width:14px;height:14px;stroke:var(--cp-text-soft);strok
 <div id="field">
  <div class="board">
   <canvas id="view" tabindex="0" aria-label="Interactive mountain. Arrow keys rotate. M switches map. Enter places a pin, arrows move it, Shift plus arrows rotates."></canvas>
-  <div class="plate"><div id="placeName"><div class="tiny" id="index"></div><div class="name" id="name"></div></div><div class="controls" id="mode"></div></div>
+  <div class="plate"><div id="placeName"><div class="tiny" id="index"></div><div class="name" id="name"></div><span id="trailLight"></span></div><div class="controls" id="mode"></div></div>
   <div class="boardnav" id="nav"><button id="north" title="Face north" aria-label="Face north"><svg viewBox="0 0 44 44"><text x="22" y="11" text-anchor="middle">N</text><path d="M22 13 30 33 22 28 14 33Z"/><path d="M22 13V28L30 33Z" opacity=".55"/></svg></button><span id="previewHint"></span><div class="controls" id="zoomTools"></div></div>
-  <div class="lighting seg" id="lighting" role="group" aria-label="Sightlines lighting" hidden></div>
+  <div class="lighting seg" id="lighting" role="group" aria-label="Terrain lighting" hidden></div>
   <div id="tray" class="tray" hidden></div>
  </div>
  <div class="meta"><button class="link" id="focusHome"></button><div class="inline" id="gesture"></div><div id="sceneTools"><span id="metaActions"></span><button class="link" id="expand"></button></div></div>
@@ -1323,7 +1328,7 @@ function triangle(a,b,c,wall=0){
  const da=dz/det,db=-cz/det,dc=-bz/det,dd=az/det
  const r=t[i],gr=t[i+1],bl=t[i+2],ra=t[j]-r,rb=t[k]-r,ga=t[j+1]-gr,gb=t[k+1]-gr,ba=t[j+2]-bl,bb=t[k+2]-bl,fa=Z-z,fb=Q-z
  const ax=a%S,ay=(a/S)|0,ux=b%S-ax,uy=((b/S)|0)-ay,vx=c%S-ax,vy=((c/S)|0)-ay;
- const rock=rockMask[a],detail=!flat&amp;&amp;(!contours||cam.preview)&amp;&amp;w&gt;=550;
+ const rock=rockMask[a],detail=(cam.persp||!flat&amp;&amp;(!contours||cam.preview))&amp;&amp;w&gt;=550;
  const H1=heights[a],H2=heights[b]-H1,H3=heights[c]-H1,show=contours&amp;&amp;!eye
  const grad=Math.sqrt((da*H2+dc*H3)**2+(db*H2+dd*H3)**2)
  for(let sy=y1;sy&lt;=y2;sy++){
@@ -1346,7 +1351,10 @@ function triangle(a,b,c,wall=0){
     const distance=abs(hv-4*band)/(grad+.00001),major=band%2===0;
     const f=cam.preview?1-(major?.64:.48)*clamp(.5+(major?.67:.43)*w/cw-distance)
                        :1-.48*clamp((major?1.35:1)-distance);
-    R*=f;G*=f;B*=f
+    if(cam.night){
+     const stroke=(major?.86:.58)*clamp(.5+(major?.70:.42)*w/cw-distance);
+     R=mix(R,255,stroke);G=mix(G,255,stroke);B=mix(B,255,stroke);
+    }else{R*=f;G*=f;B*=f}
    }else if(eye){
      const fog=min(.60,.00245/max(d,.0001));R+=(186-R)*fog;G+=(210-G)*fog;B+=(216-B)*fog
    }
@@ -2240,7 +2248,7 @@ function triangle(a,b,c,wall=0){
  const da=dz/det,db=-cz/det,dc=-bz/det,dd=az/det
  const r=t[i],gr=t[i+1],bl=t[i+2],ra=t[j]-r,rb=t[k]-r,ga=t[j+1]-gr,gb=t[k+1]-gr,ba=t[j+2]-bl,bb=t[k+2]-bl,fa=Z-z,fb=Q-z
  const ax=a%S,ay=(a/S)|0,ux=b%S-ax,uy=((b/S)|0)-ay,vx=c%S-ax,vy=((c/S)|0)-ay;
- const rock=rockMask[a],detail=!flat&amp;&amp;(!contours||cam.preview)&amp;&amp;w&gt;=550;
+ const rock=rockMask[a],detail=(cam.persp||!flat&amp;&amp;(!contours||cam.preview))&amp;&amp;w&gt;=550;
  const H1=heights[a],H2=heights[b]-H1,H3=heights[c]-H1,show=contours&amp;&amp;!eye
  const grad=Math.sqrt((da*H2+dc*H3)**2+(db*H2+dd*H3)**2)
  for(let sy=y1;sy&lt;=y2;sy++){
@@ -2263,7 +2271,10 @@ function triangle(a,b,c,wall=0){
     const distance=abs(hv-4*band)/(grad+.00001),major=band%2===0;
     const f=cam.preview?1-(major?.64:.48)*clamp(.5+(major?.67:.43)*w/cw-distance)
                        :1-.48*clamp((major?1.35:1)-distance);
-    R*=f;G*=f;B*=f
+    if(cam.night){
+     const stroke=(major?.86:.58)*clamp(.5+(major?.70:.42)*w/cw-distance);
+     R=mix(R,255,stroke);G=mix(G,255,stroke);B=mix(B,255,stroke);
+    }else{R*=f;G*=f;B*=f}
    }else if(eye){
      const fog=min(.60,.00245/max(d,.0001));R+=(186-R)*fog;G+=(210-G)*fog;B+=(216-B)*fog
    }
@@ -2910,7 +2921,7 @@ function triangle(a,b,c,wall=0){
  const da=dz/det,db=-cz/det,dc=-bz/det,dd=az/det
  const r=t[i],gr=t[i+1],bl=t[i+2],ra=t[j]-r,rb=t[k]-r,ga=t[j+1]-gr,gb=t[k+1]-gr,ba=t[j+2]-bl,bb=t[k+2]-bl,fa=Z-z,fb=Q-z
  const ax=a%S,ay=(a/S)|0,ux=b%S-ax,uy=((b/S)|0)-ay,vx=c%S-ax,vy=((c/S)|0)-ay;
- const rock=rockMask[a],detail=!flat&&(!contours||cam.preview)&&w>=550;
+ const rock=rockMask[a],detail=(cam.persp||!flat&&(!contours||cam.preview))&&w>=550;
  const H1=heights[a],H2=heights[b]-H1,H3=heights[c]-H1,show=contours&&!eye
  const grad=Math.sqrt((da*H2+dc*H3)**2+(db*H2+dd*H3)**2)
  for(let sy=y1;sy<=y2;sy++){
@@ -2933,7 +2944,10 @@ function triangle(a,b,c,wall=0){
     const distance=abs(hv-4*band)/(grad+.00001),major=band%2===0;
     const f=cam.preview?1-(major?.64:.48)*clamp(.5+(major?.67:.43)*w/cw-distance)
                        :1-.48*clamp((major?1.35:1)-distance);
-    R*=f;G*=f;B*=f
+    if(cam.night){
+     const stroke=(major?.86:.58)*clamp(.5+(major?.70:.42)*w/cw-distance);
+     R=mix(R,255,stroke);G=mix(G,255,stroke);B=mix(B,255,stroke);
+    }else{R*=f;G*=f;B*=f}
    }else if(eye){
      const fog=min(.60,.00245/max(d,.0001));R+=(186-R)*fog;G+=(210-G)*fog;B+=(216-B)*fog
    }
@@ -3392,17 +3406,17 @@ function toggleContours(){
 }
 const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const baseTheme=document.documentElement.dataset.theme;
-const night=()=>!landing&&phase===0&&db.night===true;
+const night=()=>!landing&&db.night===true;
 const nightSky=document.createElement('canvas'),spill=document.createElement('canvas');
 let pulseFrame=0,lastPulse=0,beamStops=null,beamPaths=[],nightBackdrop=null;
 function lighting(){
  const on=night(),el=$('lighting');
  document.documentElement.dataset.theme=on?'dark':baseTheme;
  document.documentElement.classList.toggle('night',on);
- el.hidden=landing||phase!==0;
+ el.hidden=landing;
  for(const b of el.children)b.setAttribute('aria-pressed',String(b.dataset.light===(on?'night':'day')));
  cancelAnimationFrame(pulseFrame);pulseFrame=0;
- if(on&&motion()&&!document.hidden)pulseFrame=requestAnimationFrame(lightFrame);
+ if(on&&motion()&&!document.hidden&&phase!==1)pulseFrame=requestAnimationFrame(lightFrame);
 }
 function lightFrame(t){
  if(!night()||document.hidden||!motion()){pulseFrame=0;return}
@@ -3415,7 +3429,14 @@ for(const key of ['day','night']){
  const title=key==='day'?'Day':'Night';
  btn('lighting','',icon(key)+title,()=>{
   if(night()===(key==='night'))return;
-  db.night=key==='night';save();tools();paint();
+  db.night=key==='night';save();
+  photos=[];
+  if(phase===1){
+   cameraPhotos();
+   if($('photo'))$('photo').querySelector('img').src=photos[photo];
+  }
+  if(eye&&animating)stopMotion();
+  tools();paint();
  },title+' mode').dataset.light=key;
 }
 document.addEventListener('visibilitychange',lighting);
@@ -3487,7 +3508,10 @@ function initRound(){
  scout=0;
  stopMotion();selected=[];pins=[];history=[];which=0;aidUsed=false;result=null;trace=null;showGuide=false;photo=0;
  resetCamera();viewing=null;comparison=null;
- if(phase===1&&!photos.length)photos=level.pair.map(id=>picture(aim,sites[id]));
+ if(phase===1)cameraPhotos();
+}
+function cameraPhotos(){
+ if(!photos.length)photos=level.pair.map(id=>picture(aim,sites[id]));
 }
 function resetCamera(){
  zoom=1;setView(false);eye=null;pan=[0,0];elev=.69;
@@ -3508,7 +3532,7 @@ function camera(){
  }
  const A=Math.cos(yaw1),B=Math.sin(yaw1),C=Math.cos(e),D=Math.sin(e);
  const mx=w*(persp?.5:.5+pan[0]),my=h*(persp?(viewing?.profile?.355:.486):.515+pan[1]);
- cam={A,B,C,D,mx,my,scale,center,persp,focal,preview:landing};
+ cam={A,B,C,D,mx,my,scale,center,persp,focal,preview:landing,night:night()};
 }
 function fit(){
  const b=cv.getBoundingClientRect();cw=b.width;ch=b.height;
@@ -3519,7 +3543,12 @@ function fit(){
 function picture(p,q){
  const prior=[cw,ch,dpr,eye,viewing];cw=840;ch=368;dpr=1;eye=[p,q];viewing=null;
  resolution(false);camera();raster();
- const out=document.createElement('canvas');out.width=w;out.height=h;let c=out.getContext('2d');c.drawImage(layer,0,0);reticle(c,w*.5,h*.486,g.sight(p,q).clear,1.15);
+ if(night())shadeNight();
+ const out=document.createElement('canvas');out.width=w;out.height=h;const c=out.getContext('2d');
+ c.drawImage(layer,0,0);
+ const clear=g.sight(p,q).clear;
+ if(night()&&clear)halo(w*.5,h*.486,34,'#ffbe3e',.85,c);
+ reticle(c,w*.5,h*.486,clear,1.15);
  [cw,ch,dpr,eye,viewing]=prior;return out.toDataURL('image/png');
 }
 function paint(low=false){
@@ -3587,18 +3616,7 @@ function skyPlate(){
   c.lineTo(cw,ch);c.closePath();c.fillStyle=['#142944','#102039','#091729'][j];c.fill();
  }
 }
-// The light field is rebuilt only when the camera or terrain changes.
-function moonlight(){
- skyPlate();
- const b=sites[0],q=toPoint(b),r=cam.scale*17;
- const clear=eye?g.sight(eye[0],eye[1]).clear:cameraClear(b);
- const patch=spill.getContext('2d');
- const left=eye?0:max(0,Math.floor(q[0]-r*1.6)),top=eye?0:max(0,Math.floor(q[1]-r*1.6));
- const width=eye?0:max(0,min(w-left,Math.ceil(q[0]+r*1.6)-left));
- const height=eye?0:max(0,min(h-top,Math.ceil(q[1]+r*1.6)-top));
- const light=width&&height&&clear?patch.createImageData(width,height):null;
- spill.width=light?width:0;spill.height=light?height:0;
- spill.offset=[left*cw/w,top*ch/h,width*cw/w,height*ch/h];
+function shadeNight(){
  for(let i=0;i<pix.length;i++){
   const px=pix[i];if(!px)continue;
   const R=px&255,G=(px>>8)&255,B=(px>>16)&255;
@@ -3606,12 +3624,33 @@ function moonlight(){
   let rr=4+lum*18+shine*97,gg=12+lum*67+shine*88,bb=28+lum*110+shine*73;
   if(eye&&depth[i]===-10000){
    const sky=B>R+6,glow=clamp((R-88)/165);
-   rr=sky?5+glow*18:8+glow*18;gg=sky?12+glow*37:18+glow*27;bb=sky?33+glow*57:34+glow*45;
+   rr=sky?5+glow*45:12+glow*33;gg=sky?12+glow*68:24+glow*47;bb=sky?33+glow*92:45+glow*59;
    if(sky&&((i*1664525+1013904223)>>>0)%1549<2){rr+=98;gg+=118;bb+=125}
+  }else if(eye){
+   const haze=clamp(.00245/max(depth[i],.0001));
+   rr+=lum*12+18*haze;gg+=lum*20+28*haze;bb+=lum*20+35*haze;
   }
   pix[i]=hex(rr,gg,bb);
  }
+ gc.putImageData(tex,0,0);
+}
+function moonlight(){
+ if(animating||phase===1)nightBackdrop=null;
+ shadeNight();
+ beamPaths=[];spill.width=0;
+ if(eye)return;
+ skyPlate();
+ // Camera practice stores the hidden camera in slot zero, not a beacon.
+ if(phase===1)return;
+ const b=sites[0],q=toPoint(b),r=cam.scale*17;
+ const patch=spill.getContext('2d');
+ const left=max(0,Math.floor(q[0]-r*1.6)),top=max(0,Math.floor(q[1]-r*1.6));
+ const width=max(0,min(w-left,Math.ceil(q[0]+r*1.6)-left));
+ const height=max(0,min(h-top,Math.ceil(q[1]+r*1.6)-top));
+ const light=width&&height&&cameraClear(b)?patch.createImageData(width,height):null;
  if(light){
+  spill.width=width;spill.height=height;
+  spill.offset=[left*cw/w,top*ch/h,width*cw/w,height*ch/h];
   for(let y=0;y<height;y++)for(let x=0;x<width;x++){
    const i=(y+top)*w+x+left,d=depth[i]-q[2];
    const dx=(x+left-q[0])/cam.scale,dy=(y+top-q[1])/cam.scale;
@@ -3623,8 +3662,7 @@ function moonlight(){
   }
   patch.putImageData(light,0,0);
  }
- gc.putImageData(tex,0,0);
- if(!eye){
+ if(phase===0){
   const origin=pt(b);
   beamPaths=ids.map(i=>{
    const start=pt(sites[i]),dx=origin[0]-start[0],dy=origin[1]-start[1],length=Math.hypot(dx,dy);
@@ -3633,11 +3671,30 @@ function moonlight(){
   });
  }
 }
-function halo(x,y,r,color,intensity){
- const grad=ct.createRadialGradient(x,y,0,x,y,r);
+function halo(x,y,r,color,intensity,ctx=ct){
+ const grad=ctx.createRadialGradient(x,y,0,x,y,r);
  grad.addColorStop(0,color);grad.addColorStop(.24,color+'87');grad.addColorStop(.62,color+'26');grad.addColorStop(1,color+'00');
- ct.save();ct.globalCompositeOperation='lighter';ct.globalAlpha=intensity;ct.fillStyle=grad;ct.fillRect(x-r,y-r,r*2,r*2);ct.restore();
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=intensity;ctx.fillStyle=grad;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.restore();
 }
+function relayLight(x,y){
+ const pulse=motion()?.5+.5*Math.cos(2*pi*performance.now()/1450):.75;
+ halo(x,y,16+10*pulse,'#94cfff',.48+.52*pulse);
+ circle(x,y,7+4*pulse,'transparent','#a6e5ff',1.3);
+ circle(x,y,3+1.4*pulse,white,black,1.3);
+}
+function lantern(p,clear){
+ const [x,y]=pt(p),size=cw<520?.84:1;
+ ct.save();ct.translate(x,y);ct.scale(size,size);
+ halo(0,0,32,'#ffbe3e',.92);
+ circle(0,0,10,black,white,1.6);
+ block(-4,-5,8,10,2,sun);
+ line([-5,-6],[5,-6],white,1.7);line([-5,6],[5,6],white,1.7);
+ line([0,-3],[0,3],white,2.5);
+ ct.restore();
+ const status=clear?'Beacon in sight':'Beacon hidden';
+ if($('trailLight').textContent!==status)$('trailLight').textContent=status;
+}
+const linkColor=good=>night()?(good?'#a6e5ff':'#ff9160'):(good?green:red);
 function beaconLight(x,y,s){
  const a=motion()?performance.now()/2450%1:.12,p=.5+.5*Math.cos(2*pi*a),pulse=p*p;
  ct.save();
@@ -3735,7 +3792,7 @@ function compose(pulseOnly=false){
    ct.shadowColor=black;ct.shadowBlur=flat?18:48;ct.shadowOffsetY=(flat?4:20)*dpr;ct.globalAlpha=dark?.6:.21;ct.fill();ct.restore();
   }
   ct.drawImage(layer,0,0,cw,ch);
-  if(night()&&!animating){
+  if(night()&&!animating&&phase!==1){
    nightBackdrop??=document.createElement('canvas');
    if(nightBackdrop.width!==cv.width||nightBackdrop.height!==cv.height){nightBackdrop.width=cv.width;nightBackdrop.height=cv.height}
    nightBackdrop.getContext('2d').drawImage(cv,0,0);
@@ -3743,9 +3800,9 @@ function compose(pulseOnly=false){
  }
  if(eye){
   let [a,b]=eye,q=pt(b),test=g.sight(a,b);
-  if(night()){
-   if(test.clear)beaconLight(q[0],q[1],cw<500?.85:1.3);
-   else halo(q[0],q[1],min(cw*.19,110),'#94cfff',.51);
+  if(night()&&test.clear){
+   if(b===sites[0])beaconLight(q[0],q[1],cw<500?.85:1.3);
+   else halo(q[0],q[1],cw<500?22:35,'#ffbe3e',.85);
   }
   reticle(ct,q[0],q[1],test.clear,cw<500?.82:1.12);
   if(viewing?.profile&&!pulseOnly)profile(a,b,test);
@@ -3754,7 +3811,8 @@ function compose(pulseOnly=false){
  $('north').firstElementChild.style.transform=`rotate(${flat?0:yaw}rad)`;
  if(landing)return;
  const sx=cam.scale*cw/w,bar=[200,100,50,25].find(m=>m/5*sx<cw*.18)||20,L=bar/5*sx;
- const left=cw<570?59:81,base=ch-(cw<570?19:28);
+ const compactScale=cw<560;
+ const left=compactScale?16:81,base=ch-(compactScale?63:28);
  if(phase!==0||cw>=560){
   const pen=night()?white:ink;
   ct.save();ct.globalAlpha=.85;block(left-6,base-23,L+12,31,6,night()?black:paper);ct.restore();
@@ -3776,7 +3834,8 @@ function mark(p,k,kind='tower',index=-1){
  let tx=x,ty=y,m=k.length>1?(compact?35:43):r;
  const overlaps=(X,Y,protect)=>X<m+4||X>cw-m-4||Y<r+4||Y>ch-r-4||
   (Y<(compact?65:91)&&(X<150+m||X>cw-m-(compact?186:240)))||
-  (phase===0&&Y>ch-(compact?62:82))||
+  (Y>ch-(compact?62:82))||
+  (phase!==0&&cw<560&&Y>ch-102&&X<100+m)||
   (Y>ch-(compact?65:84)&&(X<155+m||X>cw-m-(compact?124:160)))||
   markers.some(t=>Math.abs(t.x-X)<m+t.m+6&&Math.abs(t.y-Y)<r*2+6)||
   occupied.some(t=>Math.abs(t[0]-X)<m+7&&Math.abs(t[1]-Y)<r+7)||
@@ -3784,13 +3843,13 @@ function mark(p,k,kind='tower',index=-1){
    const u=clamp(((X-start[0])*dx+(Y-start[1])*dy)/max(1,length*length),0,t);
    return abs(start[0]+dx*u-X)<m+4&&abs(start[1]+dy*u-Y)<r+4;
   });
- outer:for(const protect of night()?[true,false]:[false])for(const d of [flat?24:34,45,60,83,111,145]){
+ outer:for(const protect of night()&&phase===0?[true,false]:[false])for(const d of [flat?24:34,45,60,83,111,145]){
   if(protect&&d>65)break;
   for(const t of [0,.69,-.69,1.57,-1.57,2.4,-2.4,pi]){
    let X=x+d*Math.sin(t),Y=y-d*Math.cos(t);if(!overlaps(X,Y,protect)){tx=X;ty=Y;break outer}
   }
  }
- const fill=kind==='gold'||night()&&kind==='active'?sun:kind==='active'?rose:kind==='hit'?green:kind==='miss'?red:kind==='avoid'?paper:black;
+ const fill=kind==='gold'||night()&&kind==='active'?sun:kind==='active'?rose:kind==='hit'?green:kind==='miss'?red:kind==='avoid'&&!night()?paper:black;
  if(!flat&&seen){let base=pt([p[0],p[1],p[2]-H]);line(a,base,black,4);line(a,base,white,1.6)}
  if(!seen){
   hiddenMarks.push(k==='BEACON'?'Beacon':k==='CAMERA'?'Camera':k);
@@ -3811,19 +3870,30 @@ function mark(p,k,kind='tower',index=-1){
  if(!night()){
   if(kind==='gold'){ct.shadowColor=sun;ct.shadowBlur=17;circle(x,y,10,sun);ct.shadowBlur=0}
   circle(x,y,4.7,fill,white,1.6);
- }else if(kind==='gold')beaconLight(x,y,cw<520?.82:1.15);
- else circle(x,y,2.7,'#f7fcff','#a6e5ff',1.1);
+ }else if(kind==='gold'&&index===0)beaconLight(x,y,cw<520?.82:1.15);
+ else if(phase===2&&index===10)relayLight(x,y);
+ else{
+  const target=phase===1&&level.pair.includes(index),lamp=target||kind==='gold'?'#ffbe3e':kind==='avoid'?'#ff7948':'#a6e5ff';
+  if(phase!==0)halo(x,y,target?22:14,lamp,target?.9:.58);
+  circle(x,y,phase===0?2.7:4,'#f7fcff',lamp,1.4);
+ }
  ct.shadowColor=black;ct.shadowBlur=8;ct.shadowOffsetY=2;
- block(tx-m-2,ty-r-2,2*m+4,2*r+4,r+2,kind==='avoid'?rose:white);
+ const warning=night()?'#ff7948':rose;
+ block(tx-m-2,ty-r-2,2*m+4,2*r+4,r+2,kind==='avoid'?warning:white);
  ct.restore();block(tx-m,ty-r,2*m,2*r,r,fill);
- const caption=night()&&(kind==='active'||kind==='hit'||kind==='miss')?black:kind==='active'?fg:kind==='avoid'?rose:kind==='gold'?black:white;
+ const caption=night()&&(kind==='active'||kind==='hit'||kind==='miss')?black:kind==='active'?fg:kind==='avoid'?warning:kind==='gold'?black:white;
  text(k,tx,ty+.5,k.length>1?(compact?10:12):(compact?14:16),caption,false,730);
  markers.push({x:tx,y:ty,m,p:a,index});
 }
 function signal(a,b,how=1,want=true){
  if(how<=0)return;
- const info=g.sight(a,b),p=pt(a),q=pt(vec(a,b,clamp(how))),good=info.clear===want,col=good?green:red;
- line(p,q,black,5);line(p,q,white,3.4);line(p,q,col,2.5,info.clear?[]:[6,5]);
+ const info=g.sight(a,b),p=pt(a),q=pt(vec(a,b,clamp(how))),good=info.clear===want;
+ const col=linkColor(good);
+ if(night()){
+  ct.save();ct.shadowColor=col;ct.shadowBlur=10;
+  line(p,q,col,3,info.clear?[]:[6,5]);ct.restore();
+ }
+ line(p,q,black,5);if(!night())line(p,q,white,3.4);line(p,q,col,2.5,info.clear?[]:[6,5]);
  if(how<1)circle(q[0],q[1],5,sun,white,1.5);
  if(!info.clear&&how>=info.t){
   const z=pt(info.p),t=pt(vec(a,b,info.t));
@@ -3844,7 +3914,7 @@ function overlay(){
   ct.strokeStyle=white;ct.lineWidth=3;ct.strokeRect(X,Y,size,size);
   ct.strokeStyle=black;ct.setLineDash([5,5]);ct.lineWidth=2;ct.strokeRect(X,Y,size,size);ct.setLineDash([]);
  }
- if(night()){
+ if(phase===0&&night()){
   if(checked&&!beamStops)beamStops=ids.map(i=>beamEnd(sites[i],sites[0],result.links[i-1]));
   ids.forEach((i,j)=>projector(i,progress*3-j*.4));
  }else if(phase===0&&checked)ids.forEach((i,j)=>signal(sites[i],sites[0],progress*3-j*.4));
@@ -3859,7 +3929,7 @@ function overlay(){
   previous.forEach((t,j)=>{const p=pt(t.pins[0]);ct.save();if(!cameraClear(t.pins[0]))ct.globalAlpha=.4;circle(p[0],p[1],9,black,white);text(String(j+1),p[0],p[1],11,white,true);ct.restore()});
   if(pin)level.relay.forEach((i,j)=>{
    if(checked)signal(pin,sites[i],progress*2.5-j*.5,j!==3);
-   else{line(pt(pin),pt(sites[i]),black,2.5,[5,5]);line(pt(pin),pt(sites[i]),j===3?rose:white,1.5,[5,5])}
+   else{line(pt(pin),pt(sites[i]),black,2.5,[5,5]);line(pt(pin),pt(sites[i]),j===3&&!night()?rose:white,1.5,[5,5])}
   });
  }
  if(route){
@@ -3867,7 +3937,8 @@ function overlay(){
   if(history.length&&!result)paintTrail(history.at(-1).trail,.36,1);
   paintTrail(path,1,checked?progress:0);
   if(checked&&progress<1){
-   const p=path.samples[Math.round(progress*(path.samples.length-1))];signal(p,sites[0]);circle(...pt(p).slice(0,2),6,sun,black,2);
+   const p=path.samples[Math.floor(progress*(path.samples.length-1))];signal(p,sites[0]);
+   if(!night())circle(...pt(p).slice(0,2),6,sun,black,2);
   }
  }
  if(phase!==1)mark(sites[0],'BEACON','gold',0);
@@ -3877,6 +3948,10 @@ function overlay(){
  });
  if(phase===1&&checked)mark(aim,'CAMERA','gold');
  pins.forEach((p,j)=>mark(p,relay?'R':route?String(j+1):'P',which===j?'active':'tower',10+j));
+ if(route&&night()&&checked&&progress<1){
+  const i=Math.floor(progress*(result.trail.samples.length-1));
+  lantern(result.trail.samples[i],result.trail.flags[i]);
+ }
 }
 function profile(a,b,test){
  const graph=$('profile');if(!graph)return;
@@ -3886,7 +3961,7 @@ function profile(a,b,test){
  const low=min(...terrain)-1,high=max(...terrain,a[2],b[2])+2,X=t=>10+t*(W-20),Y=v=>K-7-(v-low)/(high-low)*(K-12);
  c.beginPath();c.moveTo(X(0),Y(low));terrain.forEach((z,j)=>c.lineTo(X(j/400),Y(z)));c.lineTo(X(1),Y(low));c.closePath();c.fillStyle=muted;c.globalAlpha=.45;c.fill();c.globalAlpha=1;
  for(const [i,p] of [[0,a],[1,b]])line([X(i),Y(p[2])],[X(i),Y(low)],night()?white:ink,1.5,[],c);
- const blind=phase===2&&viewing?.id===level.relay[3],col=test.clear!==blind?(night()?colorOf('success'):green):(night()?colorOf('accent'):rose);
+ const blind=phase===2&&viewing?.id===level.relay[3],col=linkColor(test.clear!==blind);
  line([X(0),Y(a[2])],[X(1),Y(b[2])],col,2.5,test.clear?[]:[6,4],c);
  const xx=X(test.t),yy=Y(test.p[2]);line([xx,yy],[xx,Y(mix(a[2],b[2],test.t))],rose,3,[],c);circle(xx,yy,4,rose,paper,1.5,c);
  $('gap').textContent=(blind?test.clear?'Exposed · ':'Hidden · ':test.clear?'Clear by ':'Blocked by ')+gap(test.gap);
@@ -3913,16 +3988,22 @@ function draftTrail(){return trace??=trail(pins,false)}
 function paintTrail(path,alpha,part){
  ct.save();ct.globalAlpha=alpha;
  const points=path.samples.map(pt);
+ // Keep the tower labels off the path, especially short stretches without a signal.
+ if(alpha===1)for(let i=0;i<points.length;i+=max(1,Math.floor(points.length/48)))occupied.push(points[i]);
  const stroke=(a,b,c,sz,dash=[])=>{
   ct.lineWidth=sz;ct.strokeStyle=c;ct.setLineDash(dash);ct.beginPath();
   for(let j=a;j<=b;j++)ct.lineTo(points[j][0],points[j][1]);
   ct.stroke();ct.setLineDash([]);
  };
- stroke(0,points.length-1,black,5);stroke(0,points.length-1,white,2.8,[6,4]);
+ const end=Math.floor((points.length-1)*part);
+ stroke(0,points.length-1,black,5);
+ if(!night()||end<points.length-1)stroke(night()?end:0,points.length-1,white,2.8,[6,4]);
  if(part){
-  let a=0;const end=Math.floor((points.length-1)*part);
+  let a=0;
   for(let j=1;j<=end;j++)if(j===end||path.flags[j]!==path.flags[j+1]){
-   stroke(a,j,path.flags[j]?green:red,3.4,path.flags[j]?[]:[4,3]);a=j;
+   const visible=path.flags[j],col=linkColor(visible);
+   if(night()){ct.shadowColor=col;ct.shadowBlur=4}
+   stroke(a,j,col,3.4,visible?[]:night()?[6,7]:[4,3]);a=j;
   }
  }
  ct.restore();
@@ -4088,12 +4169,14 @@ function inspect(i,compare=false){
  viewing={id:i,profile:true};eye=[a,b];
  if(phase===2&&history.length>1)comparison=[history.at(-2).pins[0],a];
  compareT=1;tools();panel();paint();
+ if(innerWidth<=900&&!expanded)window.scrollTo(0,0);
  if(compare&&comparison)runCompare();
 }
 function walk(){
  leaveEye();viewing={id:0,profile:true,walk:true};compareT=0;
  eye=[result.trail.samples[0],sites[0]];
  tools();panel();paint();
+ if(innerWidth<=900&&!expanded)window.scrollTo(0,0);
  if(motion())runCompare();
 }
 function moveEye(t){
@@ -4371,7 +4454,7 @@ function back(){leaveEye();refresh()}
   const orbit=touchInput?'Drag to rotate · Pinch to zoom':'Drag to rotate';
   const mapHint=touchInput?'North up · '+(zoom>1?'Drag to pan':'Pinch to zoom'):'North up · 800 m wide<span class="extra"> · Zoom in to pan</span>';
   const hidden=$('hiddenMarks')?.textContent||'';
-  $('gesture').innerHTML=eye?icon('eye')+'You on the left · Target on the right':flat?icon('atlas')+mapHint:
+  $('gesture').innerHTML=eye?icon('eye')+(cw<=620?$('name').textContent:'You on the left · Target on the right'):flat?icon('atlas')+mapHint:
    `<span class="inline orbit">${icon('turn')}${orbit}</span><span class="extra">${touchInput?'· Two fingers to pan':'· Scroll to zoom · Shift-drag to pan'}</span><span class="occlusion" hidden>${icon('hide')}<span id="hiddenMarks"></span></span>`;
   if(hidden&&$('hiddenMarks')){
    $('hiddenMarks').textContent=hidden;
@@ -4415,7 +4498,16 @@ function back(){leaveEye();refresh()}
   gestureHint();
   if(landing)return;
   $('gesture').classList.remove('hasHidden');
-  $('note').innerHTML=phase===4?'':icon('info')+(eye?'The dot marks the smallest gap or the deepest obstruction.':night()?result?'Light stops at the first ridge it hits.':'Short beams show direction only.':contours?'Contours: 20 m apart in height. Bold lines: 40 m.':phase===3?'Your mast stays 15 m above the ground.':'Masts stand 15 m above ground. Trees don’t block light.');
+  $('trailLight').textContent='';
+  const nightNote=[
+   result?'Light stops at the first ridge it hits.':'Short beams show direction only.',
+   'The lights mark the two towers. Compare the skylines.',
+   result?'Blue links meet the goal. Orange links need a change.':'Dashed lines show the targets. Test the relay to check the links.',
+   result?'Solid blue: in sight. Dashed orange: hidden.':'Your mast stays 15 m above the ground.'
+  ];
+  $('note').innerHTML=phase===4?'':icon('info')+(eye?'The dot marks the smallest gap or the deepest obstruction.':
+   night()&&result&&phase>=2?nightNote[phase]:contours?'Contours: 20 m apart in height. Bold lines: 40 m.':night()?nightNote[phase]:
+   phase===3?'Your mast stays 15 m above the ground.':'Masts stand 15 m above ground. Trees don’t block light.');
   act('expand',icon(expanded?'shrink':'expand')+(expanded?'Exit full view':'Full view'),focusMode);
  }
  function refresh(scroll=false){
@@ -4541,6 +4633,7 @@ function back(){leaveEye();refresh()}
    group.open=i===phase;
   }
   if(!practice)add(e,'rule',`<summary>Hints and progress</summary><p>Hints are free. The scorecard marks where you used one, but you can still meet every goal.</p><p>Play in order to avoid spoilers. Select a finished puzzle to review it. Select the Sightline logo to go home. To start over, select Mountains, then Restart.</p>`,'details');
+  add(e,'rule','<summary>Day and Night</summary><p>Switch lighting at any time. Your pins, answers and goals stay the same. Night carries over to the next puzzle and practice round.</p><p>In Camera, look for the tower lights in both photos. In Relay, the blinking light marks your pin, not a successful connection. In Route, follow the lantern on replay: dashed stretches mean the beacon is hidden.</p>','details');
   add(e,'rule',`<summary>Touch, mouse and keyboard controls</summary><p><strong>Touch:</strong> Drag the terrain to rotate or tilt it. Pinch to zoom. Slide two fingers together to pan. On a zoomed map, one finger also pans. Tap to select or place a pin. Drag a pin or bend to move it.</p><p><strong>Mouse:</strong> Drag to rotate, scroll to zoom and Shift-drag to pan. Use + and − to zoom or reset to fit the terrain.</p><p><strong>Keyboard:</strong> Press M for the map or 3D. With the terrain focused, use A–F to choose towers, Enter to place a pin, and arrow keys to move it 5 m. Shift + arrows rotates the view. Esc closes a dialog or close-up.</p>`,'details');
   btn(e,'secondary',icon('flag')+'Guided practice',()=>openSchool('resume'));
   btn(e,'secondary',icon(enabled?'sound':'muted')+(enabled?'Mute sound':'Turn on sound'),()=>{toggleSound();close()});
