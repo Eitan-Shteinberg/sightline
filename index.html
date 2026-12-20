@@ -1600,13 +1600,13 @@ function fit(){
 }
 const pt=p=&gt;{const [x,y]=toPoint(p);return [x*cw/w,y*ch/h]};
 function mark(p,key,dx,dy,tone=black){
- const [x,y]=pt(p),small=cw&lt;=500,r=small?12:15;
+ const [x,y]=pt(p),small=cw&lt;=500,r=small?10.5:15;
  if(x&lt;0||x&gt;cw||y&lt;0||y&gt;ch)return;
  const X=clamp(x+dx*(small?.73:1),r+4,cw-r-4),Y=clamp(y+dy*(small?.73:1),r+4,ch-r-4);
  if(!flat&amp;&amp;m.type!=='slope')line([x,y],pt([p[0],p[1],p[2]-H]),white,2);
  line([x,y],[X,Y],black,3);line([x,y],[X,Y],white,1.3);
- circle(x,y,4,tone,white,1.5);circle(X,Y,r,tone,white,2);
- text(key,X,Y,small?13:15,tone===accent?fg:tone===amber?black:white);
+ circle(x,y,4,tone,white,1.5);circle(X,Y,r,tone,white,small?1.5:2);
+ text(key,X,Y,small?12:15,tone===accent?fg:tone===amber?black:white);
 }
 function leg(p,q,col,dashed=false){
  line(pt(p),pt(q),black,4);line(pt(p),pt(q),col,2.5,dashed?[5,4]:[]);
@@ -3829,15 +3829,21 @@ function compose(pulseOnly=false){
  }
 }
 function mark(p,k,kind='tower',index=-1){
- const a=pt(p),[x,y]=a,compact=cw<550,r=compact?13.5:16.5,seen=cameraClear(p);
+ const a=pt(p),[x,y]=a,compact=cw<550,seen=cameraClear(p);
  if(x<0||y<0||x>cw||y>ch)return;
- let tx=x,ty=y,m=k.length>1?(compact?35:43):r;
+ const beacon=k==='BEACON',small=(compact||innerWidth<=900&&innerHeight<=540)&&(beacon||/^[A-F]$/.test(k));
+ const r=small?(beacon?9:10.5):compact?13.5:16.5;
+ const m=small&&beacon?23:k.length>1?(compact?35:43):r;
+ const size=small?(beacon?9.5:12):k.length>1?(compact?10:12):(compact?14:16);
+ const captionText=small&&beacon?'Beacon':k;
+ const border=small?1.5:2;
+ let tx=x,ty=y;
  const overlaps=(X,Y,protect)=>X<m+4||X>cw-m-4||Y<r+4||Y>ch-r-4||
   (Y<(compact?65:91)&&(X<150+m||X>cw-m-(compact?186:240)))||
   (Y>ch-(compact?62:82))||
   (phase!==0&&cw<560&&Y>ch-102&&X<100+m)||
   (Y>ch-(compact?65:84)&&(X<155+m||X>cw-m-(compact?124:160)))||
-  markers.some(t=>Math.abs(t.x-X)<m+t.m+6&&Math.abs(t.y-Y)<r*2+6)||
+  markers.some(t=>Math.abs(t.x-X)<m+t.m+6&&Math.abs(t.y-Y)<r+t.r+6)||
   occupied.some(t=>Math.abs(t[0]-X)<m+7&&Math.abs(t[1]-Y)<r+7)||
   protect&&beamPaths.some(({start,dx,dy,length,t})=>{
    const u=clamp(((X-start[0])*dx+(Y-start[1])*dy)/max(1,length*length),0,t);
@@ -3849,7 +3855,10 @@ function mark(p,k,kind='tower',index=-1){
    let X=x+d*Math.sin(t),Y=y-d*Math.cos(t);if(!overlaps(X,Y,protect)){tx=X;ty=Y;break outer}
   }
  }
- const fill=kind==='gold'||night()&&kind==='active'?sun:kind==='active'?rose:kind==='hit'?green:kind==='miss'?red:kind==='avoid'&&!night()?paper:black;
+ markers.push({x:tx,y:ty,m,r,p:a,index,hitWidth:small?(beacon?40:22):m+5,hitHeight:small?22:21});
+ const verdict=kind==='hit'||kind==='miss';
+ let fill=kind==='gold'||night()&&kind==='active'?sun:kind==='active'?rose:kind==='hit'?green:kind==='miss'?red:kind==='avoid'&&!night()?paper:black;
+ if(small&&verdict&&!dark)fill=`color-mix(in srgb, ${fill} 74%, ${black})`;
  if(!flat&&seen){let base=pt([p[0],p[1],p[2]-H]);line(a,base,black,4);line(a,base,white,1.6)}
  if(!seen){
   hiddenMarks.push(k==='BEACON'?'Beacon':k==='CAMERA'?'Camera':k);
@@ -3860,9 +3869,8 @@ function mark(p,k,kind='tower',index=-1){
   ct.globalAlpha=.87;ct.lineWidth=1.8;ct.strokeStyle=kind==='tower'?white:fill;
   ct.setLineDash([4,4]);ct.stroke();ct.setLineDash([]);
   ct.shadowColor=black;ct.shadowBlur=4;
-  text(k,tx,ty+.5,k.length>1?(compact?10:12):(compact?14:16),kind==='gold'?sun:white,false,700);
+  text(captionText,tx,ty+.5,size,kind==='gold'?sun:white,false,700);
   ct.restore();
-  markers.push({x:tx,y:ty,m,p:a,index});
   return;
  }
  line(a,[tx,ty],black,3.1);line(a,[tx,ty],white,1.25);
@@ -3877,13 +3885,12 @@ function mark(p,k,kind='tower',index=-1){
   if(phase!==0)halo(x,y,target?22:14,lamp,target?.9:.58);
   circle(x,y,phase===0?2.7:4,'#f7fcff',lamp,1.4);
  }
- ct.shadowColor=black;ct.shadowBlur=8;ct.shadowOffsetY=2;
+ ct.shadowColor=black;ct.shadowBlur=small?4:8;ct.shadowOffsetY=small?1:2;
  const warning=night()?'#ff7948':rose;
- block(tx-m-2,ty-r-2,2*m+4,2*r+4,r+2,kind==='avoid'?warning:white);
+ block(tx-m-border,ty-r-border,2*(m+border),2*(r+border),r+border,kind==='avoid'?warning:white);
  ct.restore();block(tx-m,ty-r,2*m,2*r,r,fill);
- const caption=night()&&(kind==='active'||kind==='hit'||kind==='miss')?black:kind==='active'?fg:kind==='avoid'?warning:kind==='gold'?black:white;
- text(k,tx,ty+.5,k.length>1?(compact?10:12):(compact?14:16),caption,false,730);
- markers.push({x:tx,y:ty,m,p:a,index});
+ const caption=small&&verdict?fg:night()&&(kind==='active'||verdict)?black:kind==='active'?fg:kind==='avoid'?warning:kind==='gold'?black:white;
+ text(captionText,tx,ty+.5,size,caption,false,730);
 }
 function signal(a,b,how=1,want=true){
  if(how<=0)return;
@@ -4552,8 +4559,17 @@ function back(){leaveEye();refresh()}
   put(p);chime();changed();
  }
  function hit(x,y){
-  return markers.find(a=>Math.abs(a.x-x)<a.m+5&&Math.abs(a.y-y)<21)||
-  markers.find(a=>Math.hypot(x-a.p[0],y-a.p[1])<11);
+  // Keep touch targets independent of the artwork. Resolve overlapping padding by proximity.
+  let closest,distance=Infinity;
+  for(const marker of markers){
+   if(marker.index<0||marker.index===0&&phase!==2)continue;
+   const dx=Math.abs(marker.x-x),dy=Math.abs(marker.y-y);
+   const label=dx<marker.hitWidth&&dy<marker.hitHeight?Math.hypot(dx,dy):Infinity;
+   const mast=Math.hypot(x-marker.p[0],y-marker.p[1]);
+   const d=min(label,mast<11?mast:Infinity);
+   if(d<distance){closest=marker;distance=d}
+  }
+  return closest;
  }
  const resetGesture=bindTerrain({
   cy:.515,enabled:()=>!eye&&!animating,tap,
